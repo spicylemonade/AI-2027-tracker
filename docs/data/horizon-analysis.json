@@ -515,6 +515,14 @@
           1.5306,
           2.551
         ]
+      },
+      "GPT-6.2 Astra": {
+        "aeci": 176.4,
+        "date": "2026-11-17",
+        "hours": 22.1486,
+        "low": 9.2395,
+        "high": 53.094,
+        "scoreSd": null
       }
     },
     "acrossFits": {
@@ -783,7 +791,8 @@
       "Anthropic Model 4, AECI": -8.1429,
       "Anthropic Model 5, AECI": -2.2857,
       "Anthropic Model 6, AECI": -4.1429,
-      "Anthropic Model 7, AECI": -6.4286
+      "Anthropic Model 7, AECI": -6.4286,
+      "GPT-6.2 Astra, AECI": 6.0
     },
     "lagWeeksFromRange": {
       "Mythos Preview (early), measured": [
@@ -841,6 +850,10 @@
       "Anthropic Model 7, AECI": [
         -14.1429,
         1.5714
+      ],
+      "GPT-6.2 Astra, AECI": [
+        -1.4286,
+        15.0
       ]
     },
     "lagWeeksWithAuthorsFactor": {
@@ -857,7 +870,8 @@
       "Anthropic Model 4, AECI": -9.4286,
       "Anthropic Model 5, AECI": -3.7143,
       "Anthropic Model 6, AECI": -5.2857,
-      "Anthropic Model 7, AECI": -7.5714
+      "Anthropic Model 7, AECI": -7.5714,
+      "GPT-6.2 Astra, AECI": 4.5714
     }
   },
   "solCheck": {

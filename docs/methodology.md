@@ -4,7 +4,7 @@ Updated December 10, 2026. The tracker uses the December 4 AECI fit, the Novembe
 
 ## Summary
 
-A p80 horizon is the amount of human work in a software task an agent can complete with 80% success. METR's last published TH1.1 p80 is 3.10 h for Claude Mythos Preview (early). The tracker estimates later models from capability indexes. All AECI scores below are approximate readings from the December paper.
+A p80 horizon is the amount of human work in a software task an agent can complete with 80% success. METR's last published TH1.1 p80 is 3.10 h for Claude Mythos Preview (early). The tracker estimates later models from capability indexes. The Claude scores are approximate readings from the December paper. Anthropic published the GPT-6.2 Astra score directly.
 
 | Model | Index | Score | p80 estimate | 90% range |
 |---|---|---|---:|---:|
@@ -21,6 +21,7 @@ A p80 horizon is the amount of human work in a software task an agent can comple
 | Anthropic Model 6 (internal) | AECI | 183.59 | 61.1 h | 22.7–171 h |
 | Claude Mythos 5.2 | AECI | 179.44 | 34.0 h | 13.9–96.4 h |
 | Anthropic Model 7 (internal) | AECI | 186.32 | 89.8 h | 32.3–297 h |
+| GPT-6.2 Astra | AECI | 176.4 | 22.1 h | 9.2–53.1 h |
 
 The AI 2027 scenario reaches 67.9 h on December 10 after scaling to TH1.1. The comparison for each model uses the curve at that model's date.
 
@@ -45,7 +46,7 @@ The three optional uneven-progress paths illustrate slower improvement on certai
 
 **Reading the paper.** [Figure 1](https://www.anthropic.com/research/working-papers/2026-04/recursive-self-improvement-and-the-pace-of-ai-progress.pdf#page=2) provides 21 observations. The extraction script maps the marker centers to dates using the January 2024 and January 2027 ticks and to AECI using the 110 and 200 ticks. The stored hundredths preserve the graph coordinates for replication. They overstate the precision of the underlying index. The three hollow markers, Opus 5, Mythos 5.1 and Model 5, belong in the model history even though the authors excluded them from their trend.
 
-[Figure 2](https://www.anthropic.com/research/working-papers/2026-04/recursive-self-improvement-and-the-pace-of-ai-progress.pdf#page=5) uses evenly spaced year ticks. We keep its median line vertices, sample the band edges and uneven paths every five points, and interpolate at 300. Fitted paths start on November 10 slightly below the measured Model 7 score. Only the crossing month is meaningful. The task-horizon view translates the median paths using the same log fit as the models. This conversion is the tracker's extrapolation. The paper projects AECI and discusses **50%** success as an illustration. It provides no p80 forecasts.
+[Figure 2](https://www.anthropic.com/research/working-papers/2026-04/recursive-self-improvement-and-the-pace-of-ai-progress.pdf#page=5) uses evenly spaced year ticks. We keep its median line vertices, sample the band edges and uneven paths every five points, and interpolate at 300. Fitted paths start on November 10 slightly below the measured Model 7 score. Only the crossing month is meaningful. The task-horizon view shows only the blue rising-elasticity median, translated using the same log fit as the models. This conversion is the tracker's extrapolation. The paper projects AECI and discusses **50%** success as an illustration. It provides no p80 forecasts.
 
 ## ECI estimate
 
@@ -127,6 +128,8 @@ AECI is Anthropic's fork of ECI, built mostly on internal benchmarks. Anthropic 
 
 **Dates and names.** All observations use the paper's December 4 scale. [Kaplan's chart](https://www.anthropic.com/research/measuring-capabilities-pacing-frontier) confirms the November point at 186.3 and supplies the same-fit Opus 4.7 and 4.8 scores used in the interpolation check. The [December risk update](https://anthropic.com/dec-2026-aird-risk-update) explains that the August report's Model 2 is now Model 2 early. Both snapshots appear in Figure 1. A later snapshot of the former Model 3 became [Mythos 5.2](https://www.anthropic.com/claude-fable-and-mythos-5-2). We show Mythos 5.2 once per view. Figure 1 omits Model 1 and a separate Model 3 score, so we cannot assign either a point on this fit.
 
+**GPT-6.2 Astra.** [Kaplan’s Figure 2](https://www.anthropic.com/research/measuring-capabilities-pacing-frontier) reports 176.4 AECI for this model at public settings. Both views use [November 17, 2026](https://deploymentsafety.openai.com/gpt-6-2-astra-sol), its public release date. The square marks this observation. The hours come from the tracker’s eight-Claude fit. Anthropic tested Claude at its best internal settings, so this comparison is approximate. No model-specific error bar was published for Astra. Its 90% prediction interval uses the Student-t calculation below with the score fixed. It omits both score error and uncertainty about applying a Claude fit to OpenAI models. The separate GPT-6 Astra point uses Epoch ECI.
+
 **Refits.** Each refit moves the whole scale. We refit the calibration each time. The December results show how much even the task estimates can change.
 
 | Fit | Line slope | Opus 5 score → p80 | Opus 5.5 score → p80 |
@@ -142,7 +145,7 @@ This comparison uses the seven calibrators common to all four fits. Adding Mytho
 
 The [frozen input](data/aeci-2026-12-04.json) stores the lower and upper distances in points as `localError`. The extracted 2048 × 1317 image has about 8.62 pixels per point. A marker can hide the end of a bar. We use 1.5 points for obscured lower ends on Mythos 5, Mythos 5.2, Model 4 and Model 5, and 3.8 points for the upper end of Mythos 5.2 obscured by Model 4. These choices approximate the extent of the occlusion. Model 7's local distances are about 3.0 below and 5.0 above.
 
-For each model the script draws 40,000 standard normal values and scales each side by its distance divided by 1.96. It predicts log hours at each perturbed score and adds Student-t prediction error with six degrees of freedom. The 5th and 95th percentiles give the reported range. It is conditional on this calibration and does not account for different refits or METR sampling error. The shaded projection bands in the AECI view describe a different quantity.
+For each Claude estimate the script draws 40,000 standard normal values and scales each side by its distance divided by 1.96. It predicts log hours at each perturbed score and adds Student-t prediction error with six degrees of freedom. The 5th and 95th percentiles give the reported range. It is conditional on this calibration and does not account for different refits or METR sampling error. The shaded projection bands in the AECI view describe a different quantity.
 
 **How it compares with ECI.** On the same seven Claude models both fits have R² about 0.972. Leave-one-out error factors are 1.55 for AECI and 1.52 for ECI. The seven-model AECI fit predicts Mythos Preview (early) at 4.56 h against a measured 3.10 h. In five forward tests, actual divided by predicted was 1.38, 1.05, 0.55, 0.42 and 0.68. Three of five fell inside the 90% range.
 
@@ -197,10 +200,11 @@ A constant factor is an approximation. The TH1.1 ÷ TH1.0 ratio across 15 models
 | Model 5, AECI | 2.3 ahead | 10.0 ahead to 6.1 behind | 3.7 ahead |
 | Model 6, AECI | 4.1 ahead | 11.3 ahead to 4.1 behind | 5.3 ahead |
 | Model 7, AECI | 6.4 ahead | 14.1 ahead to 1.6 behind | 7.6 ahead |
+| GPT-6.2 Astra, AECI | 6.0 behind | 1.4 ahead to 15.0 behind | 4.6 behind |
 
 The ranges for Mythos Preview and Model 4 lie above the curve, the latter by just one day at the lower bound. That difference is too small to interpret given uncertainty about the conversion. The measured early Mythos Preview range includes the curve.
 
-Task horizons use public dates for named models and first internal deployment dates for numbered models. The AECI view uses internal dates throughout, following Figure 1. For example, Mythos 5.2 plots on September 22 in AECI points and November 9 in task hours.
+Task horizons use public dates for named models and first internal deployment dates for numbered models. The AECI view uses internal dates for Claude, following Figure 1, and the public date for GPT-6.2 Astra. For example, Mythos 5.2 plots on September 22 in AECI points and November 9 in task hours.
 
 ## Other evidence checked
 

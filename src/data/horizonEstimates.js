@@ -135,6 +135,13 @@ export default {
       "internalDate": "2026-11-10",
       "aeci": 186.32,
       "internal": true
+    },
+    {
+      "model": "GPT-6.2 Astra",
+      "provider": "OpenAI",
+      "publicDate": "2026-11-17",
+      "aeci": 176.4,
+      "releaseSource": "https://openai.com/index/introducing-gpt-6-2-astra-sol/"
     }
   ],
   "eci": {
@@ -204,6 +211,11 @@ export default {
       "hours": 89.7612,
       "low": 32.3332,
       "high": 296.5514
+    },
+    "GPT-6.2 Astra": {
+      "hours": 22.1486,
+      "low": 9.2395,
+      "high": 53.094
     }
   },
   "backtest": {
@@ -226,7 +238,8 @@ export default {
     "Anthropic Model 4, AECI": -8.1429,
     "Anthropic Model 5, AECI": -2.2857,
     "Anthropic Model 6, AECI": -4.1429,
-    "Anthropic Model 7, AECI": -6.4286
+    "Anthropic Model 7, AECI": -6.4286,
+    "GPT-6.2 Astra, AECI": 6.0
   },
   "lagWeeksFromRange": {
     "Mythos Preview (early), measured": [
@@ -284,6 +297,10 @@ export default {
     "Anthropic Model 7, AECI": [
       -14.1429,
       1.5714
+    ],
+    "GPT-6.2 Astra, AECI": [
+      -1.4286,
+      15.0
     ]
   }
 };

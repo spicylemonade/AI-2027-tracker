@@ -17,7 +17,7 @@ import {
 } from './data/metrProgress';
 import {
   AECI_EXTRAPOLATED_P80_POINTS, AECI_FIT, AECI_SOURCE, AECI_MEDIANS,
-  AECI_BASELINE, aeciFromLogHours, aeciLogHours,
+  HORIZON_PROJECTION, aeciFromLogHours, aeciLogHours,
 } from './data/aeciProgress';
 import { AeciPoints, ModelDetails, ProjectionLines, ProjectionSummary } from './AeciChart';
 import horizonEstimates from './data/horizonEstimates';
@@ -516,7 +516,7 @@ const MetrProgressChart = ({ scoreView }) => {
   const [showAeciExtrapolations, setShowAeciExtrapolations] = useState(true);
   const [showUncertainty, setShowUncertainty] = useState(false);
   const [projections, setProjections] = useState({
-    rising: true, constant: true, pace: scoreView, band: scoreView, uneven: false,
+    rising: true, constant: scoreView, pace: scoreView, band: scoreView, uneven: false,
   });
   const chartSvgRef = useRef(null);
   const dragStateRef = useRef(null);
@@ -677,8 +677,7 @@ const MetrProgressChart = ({ scoreView }) => {
     { id: 'published', label: 'METR published', color: c.published, active: showPublishedMetr, toggle: () => setShowPublishedMetr(v => !v) },
     { id: 'extrapolated', label: 'ECI estimate', color: c.extrapolated, active: showEciExtrapolations, toggle: () => setShowEciExtrapolations(v => !v) },
     { id: 'aeci', label: 'AECI estimate', color: c.aeci, active: showAeciExtrapolations, toggle: () => setShowAeciExtrapolations(v => !v) },
-    { id: 'projections', label: 'Anthropic projections', color: c.constant, active: projections.rising,
-      toggle: () => setProjections(previous => ({ ...previous, rising: !previous.rising, constant: !previous.constant })) },
+    projectionToggle(HORIZON_PROJECTION.id, 'Anthropic projection'),
     { id: 'uncertainty', label: 'Uncertainty', color: c.label, active: showUncertainty, toggle: () => setShowUncertainty(v => !v) },
   ];
 
@@ -699,6 +698,7 @@ const MetrProgressChart = ({ scoreView }) => {
   const frontierFit = METR_PROGRESS_SNAPSHOT.frontierExtrapolation;
   const { lagWeeks, backtest } = horizonEstimates;
   const model7 = AECI_EXTRAPOLATED_P80_POINTS.find(p => p.label === 'Model 7');
+  const astra62 = AECI_EXTRAPOLATED_P80_POINTS.find(p => p.model === 'GPT-6.2 Astra');
   const sourceLinkClass = 'underline decoration-current/30 hover:decoration-current';
   const formatBounds = (low, high) => `${formatCompactMetrHours(low)}–${formatCompactMetrHours(high)}`;
   // Estimates this uncertain don't merit three significant figures.
@@ -709,8 +709,8 @@ const MetrProgressChart = ({ scoreView }) => {
     <div className="space-y-4">
       <p className="text-[13px] leading-relaxed text-neutral-600 dark:text-neutral-400">
         {scoreView ? <>
-          When could Anthropic’s capability index reach 300? The curves show simulated paths from November 2026.
-          Triangles mark internal models. Dots mark named Claude models at their internal release dates.
+          The curves project Anthropic’s capability index from November 2026. Triangles mark internal models,
+          dots show named Claude models at internal release and the square shows GPT-6.2 Astra at public release.
         </> : <>
           Task length at 80% success on METR’s software tasks, measured in human work time. Filled triangles mark
           internal models. <span className="whitespace-nowrap">Updated {TODAY_REFERENCE_DATE}.</span>
@@ -731,8 +731,8 @@ const MetrProgressChart = ({ scoreView }) => {
               opacity: t.active ? 1 : 0.9,
             }}
           >
-            {t.id === 'projections'
-              ? <span className="h-2 w-3 border-t-2 border-b-2" style={{ borderTopColor: c.rising, borderBottomColor: c.constant }} />
+            {!scoreView && t.id === HORIZON_PROJECTION.id
+              ? <span className="w-4 border-t-2 border-dashed" />
               : <span className="h-[7px] w-[7px] rounded-full" style={{ backgroundColor: t.color, opacity: t.active ? 1 : 0.4 }} />}
             {t.label}
           </button>
@@ -767,7 +767,7 @@ const MetrProgressChart = ({ scoreView }) => {
           role="img"
           aria-label={scoreView
             ? "Anthropic AECI models and projected paths to 300 from 2024 through 2030"
-            : "Task horizons at 80% success, published METR measurements, index estimates and Anthropic projections"}
+            : "Task horizons at 80% success, published METR measurements, index estimates and Anthropic’s rising compute elasticity projection"}
           viewBox={`0 0 ${W} ${H}`}
           className="block h-auto w-full select-none cursor-grab active:cursor-grabbing"
           tabIndex={0}
@@ -883,9 +883,14 @@ const MetrProgressChart = ({ scoreView }) => {
             METR’s last published p80 was for an early Mythos Preview. Later points are tracker estimates.
           </p>
           <p>
-            The blue and orange dashes translate <a className={sourceLinkClass} href={AECI_SOURCE.blog}>Anthropic’s projections</a>{' '}
-            into hours using the same fit. Across {AECI_BASELINE.cases} simulations, the median date to reach 300 AECI
-            was <span className="whitespace-nowrap">{formatMonthYear(AECI_BASELINE.month + '-01')}.</span>{' '}
+            <a className={sourceLinkClass} href={AECI_SOURCE.kaplan}>Anthropic reports {astra62.aeci} AECI</a> for{' '}
+            <strong>GPT-6.2 Astra</strong> (square) using public settings. The tracker’s Claude-based fit translates
+            that to about {roundEstimate(astra62.hours)} hours. Claude scores use internal settings, which limits direct comparisons.
+          </p>
+          <p>
+            The blue dashed line shows <a className={sourceLinkClass} href={AECI_SOURCE.blog}>Anthropic’s rising compute
+            elasticity scenario</a> in estimated hours. Its median reaches 300 AECI in{' '}
+            <span className="whitespace-nowrap">{formatMonthYear(HORIZON_PROJECTION.median.at(-1)[0])}.</span>{' '}
             <a href="#aeci" className={`font-medium ${activeColors.accentGreen} hover:underline`}>See full projections →</a>
           </p>
         </div>
@@ -909,13 +914,13 @@ const MetrProgressChart = ({ scoreView }) => {
               <strong>Testing.</strong> Predicting each model from earlier ones only, the ECI fit was typically off by a factor of
               about {backtest.rmseFactor.toFixed(1)}, and its ranges held {Math.round(backtest.coverage * backtest.tests)} of {backtest.tests} results.
               The last 7 came in below prediction, though Mythos Preview (early), which has no Epoch score, came in about 1.35× above
-              on an interpolated one. Other reasonable fits put Astra anywhere from about 4 to 14 h. AECI has fewer measured models,
+              on an interpolated one. Other reasonable fits put GPT-6 Astra anywhere from about 4 to 14 h. AECI has fewer measured models,
               and 3 of its 5 forward tests fell inside the range.
             </li>
             <li>
               <strong>Why ECI and AECI differ.</strong> They agree within 2 points on the Claude models METR has measured and both
               score, and split by up to 9 points only on later models, so METR&apos;s data can&apos;t show which is right. ECI does
-              include long-running agentic tests. Seven of Astra’s 24 benchmarks fall in this group, including MirrorCode and FrontierSWE. Indexes built
+              include long-running agentic tests. Seven of GPT-6 Astra’s 24 benchmarks fall in this group, including MirrorCode and FrontierSWE. Indexes built
               only from software or agentic benchmarks predicted METR worse than the full ECI. AECI relies mostly on Anthropic&apos;s
               internal benchmarks. Each refit changes earlier scores too. We use the December 4 fit throughout
               and approximate local score uncertainty from the <a className={sourceLinkClass} href={AECI_SOURCE.riskUpdate}>December risk update</a>.
@@ -930,9 +935,9 @@ const MetrProgressChart = ({ scoreView }) => {
               <strong>Acceleration.</strong>{' '}
               <a className={sourceLinkClass} href={AECI_SOURCE.kaplan}>Anthropic’s December 4 data</a> show
               a change from 15.3 to 32.3 AECI points per year around October 2025. The{' '}
-              <a className={sourceLinkClass} href={AECI_SOURCE.url + '#page=5'}>paper’s two median paths</a>{' '}
-              assume that the contribution of compute to research either rises (blue) or stays constant (orange).
-              Converting these paths to task hours involves extrapolating far beyond METR’s measurements.
+              <a className={sourceLinkClass} href={AECI_SOURCE.url + '#page=5'}>blue projection</a> assumes that
+              a given percentage increase in compute contributes more to research over time.
+              Converting this path to task hours involves extrapolating far beyond METR’s measurements.
             </li>
           </ul>
           <p className="mt-2">

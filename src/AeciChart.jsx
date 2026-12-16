@@ -57,57 +57,63 @@ export const ProjectionLines = ({ sx, sy, colors, active, scoreView, compact }) 
 
 // Offsets separate the late-2026 cluster without moving observations in time or score.
 const horizonLabels = {
+  'GPT-6.2 Astra': [12, 5],
   'Mythos Preview': [-10, 1], 'Mythos 5': [-38, -7], 'Opus 5': [54, 28],
   'Model 2 early': [-46, -15], 'Model 2': [-44, -15], 'Mythos 5.1': [52, 29],
   'Opus 5.5': [46, 26], 'Model 4': [-35, -6], 'Model 5': [32, -6],
   'Mythos 5.2': [24, 6], 'Model 6': [-34, -13], 'Model 7': [-28, -18],
 };
 const scoreLabels = {
+  'GPT-6.2 Astra': [16, 38],
   '3 Opus': [4, -18], 'Opus 4': [-5, -14], 'Opus 4.6': [-7, -15],
   'Model 2': [-22, -27], 'Model 4': [-16, -39], 'Model 7': [-9, -55],
   'Model 5': [14, 25], 'Model 6': [18, 13],
 };
 
 const closeUpLabels = {
+  'GPT-6.2 Astra': [16, 10],
   'Model 2 early': [-12, -9], 'Model 2': [-12, -9], 'Model 4': [-12, -15],
   'Model 5': [33, 3], 'Model 6': [-12, -11], 'Model 7': [-12, -13],
   'Mythos Preview': [-8, -12], 'Mythos 5': [-10, -6], 'Opus 5': [10, 18],
   'Opus 5.5': [18, 24], 'Mythos 5.1': [12, 16], 'Mythos 5.2': [12, 12],
 };
 const smallLabels = {
+  'GPT-6.2 Astra': [-47, 0],
   'Model 2': [-30, -17], 'Model 4': [-28, -29], 'Model 7': [-11, -38],
   'Mythos Preview': [-8, 0],
 };
 const smallCloseUpLabels = {
+  'GPT-6.2 Astra': [-12, 54],
   'Model 2 early': [-12, -3], 'Model 2': [-10, -6], 'Model 4': [-9, -4],
-  'Model 5': [11, 21], 'Model 6': [-8, -9], 'Model 7': [-6, -11],
+  'Model 5': [9, 6], 'Model 6': [-8, -9], 'Model 7': [-6, -11],
 };
 
 export const AeciPoints = ({ sx, sy, colors, scoreView, compact, zoomed, uncertainty, Bar, formatHours, left, right }) => {
   const models = scoreView ? AECI_MODELS : AECI_EXTRAPOLATED_P80_POINTS;
   const points = models.map(p => ({
-    ...p, x: sx(scoreView ? p.internalDate : p.releaseDate), y: sy(p.aeci),
+    ...p, x: sx(scoreView ? p.scoreDate : p.releaseDate), y: sy(p.aeci),
   }));
   const labels = compact ? (zoomed ? smallCloseUpLabels : smallLabels)
     : zoomed ? closeUpLabels : scoreView ? scoreLabels : horizonLabels;
   return <g data-series={scoreView ? 'aeci' : 'aeci-horizon'}>
     {uncertainty && points.map(p =>
       <Bar key={p.model} x={p.x} low={p.low} high={p.high} color={colors.aeci} estimated />)}
-    {points.map(({ label, x, y, internal, aeci }) => {
+    {points.map(({ label, x, y, internal, aeci, provider }) => {
       if (x < left || x > right) return null;
       let offset = labels[label];
-      if (scoreView && compact && !zoomed) offset = internal ? scoreLabels[label] : null;
-      if (!scoreView && zoomed && !compact && label === 'Model 5') offset = [-12, -1];
+      if (scoreView && compact && !zoomed) offset = internal || provider ? scoreLabels[label] : null;
+      if (!scoreView && zoomed && label === 'Model 5') offset = [-10, -1];
       if (!offset) return null;
       let [dx, dy] = offset;
-      const text = label === 'Model 7' && scoreView ? `Model 7 · ${aeci.toFixed(1)}` : label;
+      const text = label === 'Model 7' && scoreView ? `Model 7 · ${aeci.toFixed(1)}`
+        : provider && dx > 0 && right - x < 82 ? label.replace(' Astra', '') : label;
       const labelWidth = text.length * 5.7 + 4;
       if (dx < 0 && x + dx - labelWidth < left) dx = 8;
       if (dx > 0) dx = Math.max(5, Math.min(dx, right - x - labelWidth));
       if (dx > 0 && x + dx + labelWidth > right) dx = -10;
-      const color = scoreView && !internal ? colors.label : colors.aeci;
+      const color = scoreView && !internal && !provider ? colors.label : colors.aeci;
       return <g key={label} pointerEvents="none">
-        {Math.abs(dy) >= 5 && <line x1={x} y1={y} x2={x + dx} y2={y + dy}
+        {(Math.abs(dy) >= 5 || Math.abs(dx) >= 20) && <line x1={x} y1={y} x2={x + dx} y2={y + dy}
           stroke={color} opacity="0.55" strokeWidth="0.9" />}
         <text x={x + dx + Math.sign(dx) * 3} y={y + dy + 3.5} textAnchor={dx < 0 ? 'end' : dx > 0 ? 'start' : 'middle'}
           fill={color} stroke={colors.bg} strokeWidth="3" paintOrder="stroke"
@@ -118,11 +124,13 @@ export const AeciPoints = ({ sx, sy, colors, scoreView, compact, zoomed, uncerta
     })}
     {points.map(p => {
       const { x, y } = p;
-      const date = scoreView || p.internal ? 'Internal on ' + p.internalDate : 'Released on ' + p.publicDate;
+      const date = (scoreView && p.internalDate) || p.internal ? 'Internal on ' + p.internalDate : 'Released on ' + p.publicDate;
       const horizon = scoreView ? '' : ` Estimated p80 ≈${formatHours(p.hours)} (90% range ${formatHours(p.low)}–${formatHours(p.high)}).`;
       return <g key={p.model} data-model={p.label}>
-        <title>{`${p.model} · ≈${p.aeci} AECI. ${date}.${horizon} ${p.note}`}</title>
-        {scoreView && !p.internal
+        <title>{`${p.model} · ${p.approximate ? '≈' : ''}${p.aeci} AECI. ${date}.${horizon} ${p.note}`}</title>
+        {p.provider
+          ? <rect x={x - 4} y={y - 4} width="8" height="8" fill={colors.aeci} stroke={colors.bg} />
+          : scoreView && !p.internal
           ? <circle cx={x} cy={y} r={zoomed ? 4 : 3.4} fill={colors.label} stroke={colors.bg} strokeWidth="1" />
           : <polygon points={`${x},${y - 5} ${x + 4.7},${y + 3.5} ${x - 4.7},${y + 3.5}`}
               fill={p.internal ? colors.aeci : colors.bg} stroke={p.internal ? colors.bg : colors.aeci}
@@ -168,13 +176,18 @@ export const ProjectionSummary = ({ colors, StatBlock, uneven }) => (
 
 export const ModelDetails = () => (
   <details className="text-[12px] leading-relaxed text-neutral-600 dark:text-neutral-400">
-    <summary className="cursor-pointer font-medium">Anthropic model scores, dates and task estimates</summary>
+    <summary className="cursor-pointer font-medium">AECI scores, dates and task estimates</summary>
     <p className="mt-3">
-      These scores come from the <a className={link} href={AECI_SOURCE.url + '#page=2'}>December 4 AECI fit</a>.
-      The AECI graph uses internal dates throughout. The task graph uses public release dates where available.
-      The tracker estimates the task duration at 80% success. Parentheses show the 90% range.
+      Claude scores come from the <a className={link} href={AECI_SOURCE.url + '#page=2'}>December 4 AECI fit</a>.
+      The AECI graph uses Claude’s internal release dates. The task graph uses public release dates where available.
       Anthropic’s <a className={link} href={AECI_SOURCE.riskUpdate}>December risk update</a> identifies Mythos 5.2
       as a later snapshot of METR’s Model 3. The two Model 2 points are separate snapshots.
+    </p>
+    <p className="mt-2">
+      <a className={link} href={AECI_SOURCE.kaplan}>Anthropic’s Figure 2</a> uses public settings for GPT-6.2 Astra
+      and internal settings for Claude. Both charts place Astra at public release. Parentheses show the tracker’s
+      90% range for task hours at 80% success. For GPT-6.2 Astra, the range holds the score fixed and excludes
+      uncertainty from applying a Claude calibration to an OpenAI model.
     </p>
     <table className="mt-3 w-full text-right tabular-nums text-[11px] sm:text-[12px]">
       <thead><tr><th className="text-left">Model</th><th>Internal date</th><th>≈ AECI</th><th>Est. hours</th></tr></thead>
@@ -185,10 +198,12 @@ export const ModelDetails = () => (
             <th scope="row" className="py-1.5 pr-1 text-left font-medium">
               {p.model.replace('Anthropic ', '').replace(' (internal)', '')}
               {p.internal && <span className="block text-purple-700 dark:text-purple-300">Internal only</span>}
-              {p.publicDate && <span className="block font-normal">Public {p.publicDate}</span>}
+              {p.publicDate && <span className="block font-normal">Public {p.releaseSource
+                ? <a className={link} href={p.releaseSource}>{p.publicDate}</a>
+                : p.publicDate}</span>}
             </th>
-            <td className="whitespace-nowrap">{p.internalDate}</td>
-            <td>{p.aeci.toFixed(2)}</td>
+            <td className="whitespace-nowrap">{p.internalDate ?? '—'}</td>
+            <td>{p.approximate ? p.aeci.toFixed(2) : p.aeci}</td>
             <td>{estimate ? <>
               {estimate.hours.toFixed(1)}
               <span className="block whitespace-nowrap">({Math.round(estimate.low)}–{Math.round(estimate.high)})</span>

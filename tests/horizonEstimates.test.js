@@ -45,6 +45,9 @@ test('the score component of each interval uses local error widths around the De
     assert.equal(row.aeci, aeci);
     localError.forEach((side, i) => close(side / 1.96, row.scoreSd[i]));
   }
+  const astra = analysis.aeci.estimates['GPT-6.2 Astra'];
+  assert.equal(astra.scoreSd, null);
+  close(astra.low * astra.high, astra.hours ** 2, 0.005);
   const m7 = estimates.aeci['Anthropic Model 7 (internal)'];
   assert.deepEqual([m7.low, m7.hours, m7.high].map(Math.round), [32, 90, 297]);
 });

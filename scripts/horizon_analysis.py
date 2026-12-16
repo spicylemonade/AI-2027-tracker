@@ -324,6 +324,17 @@ for row in AECI["models"]:
     low, high = aeci_interval(model, x, sd)
     aeci_estimates[model] = {"aeci": x, "date": row.get("publicDate", row["internalDate"]),
                              "hours": float(np.exp(predict(AFIT, x))), "low": low, "high": high, "scoreSd": sd}
+# Kaplan reports public OpenAI scores without local error bars. Keep each score
+# fixed and include only the Claude regression's prediction error in its interval.
+for row in AECI["comparisons"]:
+    x = row["aeci"]
+    center = predict(AFIT, x)
+    half = stats.t.ppf(0.5 + LEVEL / 2, AFIT["n"] - 2) * prediction_se(AFIT, x)
+    aeci_estimates[row["model"]] = {
+        "aeci": x, "date": row["publicDate"], "hours": math.exp(center),
+        "low": math.exp(center - half), "high": math.exp(center + half), "scoreSd": None,
+    }
+
 across = {}
 aeci_fits["December (Anthropic Institute Working Paper 2026-04)"] = {"scores": scores}
 for label, fit in aeci_fits.items():
@@ -470,7 +481,7 @@ results = round_floats(results)
 site = {
     "asOf": AS_OF, "level": LEVEL,
     "aeciSource": {k: AECI[k] for k in ("asOf", "published", "url", "blog", "riskUpdate", "kaplan")},
-    "aeciModels": [{k: v for k, v in row.items() if k != "localError"} for row in AECI["models"]],
+    "aeciModels": [{k: v for k, v in row.items() if k != "localError"} for row in AECI["models"] + AECI["comparisons"]],
     "eci": {k: {x: results["eci"]["estimates"][k][x] for x in ("hours", "low", "high")} for k in ["GPT-6 Astra"]},
     "aeci": {k: {x: results["aeci"]["estimates"][k][x] for x in ("hours", "low", "high")} for k in results["aeci"]["estimates"]},
     "backtest": {"tests": results["backtest"]["tests"], "coverage": results["backtest"]["eci"]["coverageMonteCarlo"], "rmseFactor": results["backtest"]["eci"]["rmseFactor"]},

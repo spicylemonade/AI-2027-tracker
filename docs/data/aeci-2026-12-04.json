@@ -7,8 +7,11 @@
   "blog": "https://www.anthropic.com/research/acceleration-in-ai-capabilities",
   "riskUpdate": "https://anthropic.com/dec-2026-aird-risk-update",
   "kaplan": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+  "comparisons": [
+    { "model": "GPT-6.2 Astra", "provider": "OpenAI", "publicDate": "2026-11-17", "aeci": 176.4, "releaseSource": "https://openai.com/index/introducing-gpt-6-2-astra-sol/" }
+  ],
   "opusForInterpolation": { "Claude Opus 4.7": 161.1, "Claude Opus 4.8": 164.4 },
-  "digitization": "Internal dates and approximate scores from marker centers in Figure 1. Opus 4.7 and 4.8 for the ECI sensitivity check are from Kaplan's Figure 2 on the same fit. localError is the approximate downside and upside in points from the December risk update's local 95% bars, used only as uncertainty proxies. See docs/methodology.md.",
+  "digitization": "Internal dates and approximate scores from marker centers in Figure 1. OpenAI comparison scores and Opus 4.7 and 4.8 for the ECI sensitivity check are from Kaplan's Figure 2 on the same fit. localError is the approximate downside and upside in points from the December risk update's local 95% bars, used only as uncertainty proxies. See docs/methodology.md.",
   "models": [
     { "model": "Claude 3 Opus", "internalDate": "2024-02-29", "aeci": 124.16, "metrId": "claude_3_opus_inspect" },
     { "model": "Claude 3.5 Sonnet", "internalDate": "2024-06-16", "aeci": 130, "metrId": "claude_3_5_sonnet_20240620_inspect" },

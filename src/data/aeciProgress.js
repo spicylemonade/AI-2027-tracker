@@ -6,10 +6,12 @@ import { PUBLISHED_METR_P80_POINTS } from './metrProgress.js';
 // All scores use the paper's December 4 fit. A new fit changes the historical scores too.
 export const AECI_MODELS = estimates.aeciModels.map(p => ({
   ...p,
-  approximate: true,
-  aeciSource: 'digitized',
+  approximate: !p.provider,
+  aeciSource: p.provider ? 'reported' : 'digitized',
+  scoreDate: p.internalDate ?? p.publicDate,
   label: p.model.replace(/^(Claude |Anthropic )/, '').replace(' (internal)', ''),
-  note: p.model === 'Claude Mythos 5.2' ? 'A later snapshot of METR’s Model 3.' : '',
+  note: p.provider ? 'Public settings. The tracker holds this AECI score fixed when estimating the range.'
+    : p.model === 'Claude Mythos 5.2' ? 'A later snapshot of METR’s Model 3.' : '',
 }));
 export const AECI_SOURCE = { ...estimates.aeciSource, models: AECI_MODELS };
 export const AECI_CALIBRATION_POINTS = AECI_MODELS.filter(p => p.metrId).map(p => ({
@@ -33,6 +35,7 @@ export const AECI_MEDIANS = [
   { id: 'rising', label: 'Rising compute elasticity', share: 94, cases: 108, ...paths.rising },
   { id: 'constant', label: 'Constant compute elasticity', share: 44, cases: 108, ...paths.constant },
 ];
+export const HORIZON_PROJECTION = AECI_MEDIANS.find(p => p.id === 'rising');
 export const AECI_UNEVEN = [
   { id: 'slow2', label: '2% slow', points: paths.slow2 },
   { id: 'slow10', label: '10% slow', points: paths.slow10 },
