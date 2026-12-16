@@ -9,14 +9,19 @@ import {
   SCENARIO_LOG10_OFFSET,
   ECI_EXTRAPOLATED_P80_POINTS,
   ECI_FIT,
+  EPOCH_REFERENCE_DATE,
   METR_PROGRESS_DOMAIN,
   METR_PROGRESS_SNAPSHOT,
   PUBLISHED_METR_P80_POINTS,
   TODAY_REFERENCE_DATE,
 } from './data/metrProgress';
-import { AECI_EXTRAPOLATED_P80_POINTS, AECI_FIT } from './data/aeciProgress';
+import {
+  AECI_EXTRAPOLATED_P80_POINTS, AECI_FIT, AECI_SOURCE, AECI_MEDIANS,
+  AECI_BASELINE, aeciFromLogHours, aeciLogHours,
+} from './data/aeciProgress';
+import { AeciPoints, ModelDetails, ProjectionLines, ProjectionSummary } from './AeciChart';
 import horizonEstimates from './data/horizonEstimates';
-import { buildDateTicks, buildHorizonTicks, panViewport, wheelViewport, zoomViewport } from './data/chartViewport';
+import { buildDateTicks, buildHorizonTicks, buildScoreTicks, panViewport, wheelViewport, zoomViewport } from './data/chartViewport';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 
@@ -479,13 +484,40 @@ const BlogCard = ({ post }) => {
     );
 };
 
-const MetrProgressChart = () => {
+const ProgressChart = () => {
+  const { hash } = useLocation();
+  const scoreView = hash === '#aeci';
+  return (
+    <section id="progress" className="mb-16 scroll-mt-20">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-2">
+        <h3 className="text-xl font-semibold tracking-tight">
+          {scoreView ? 'Anthropic’s AECI projections' : 'Task-Horizon Progress'}
+        </h3>
+        <nav aria-label="Chart view" className="inline-flex rounded-lg bg-black/[.06] p-1 text-[13px] font-medium dark:bg-white/10">
+          {['Task horizons', 'AECI to 300'].map((label, i) => {
+            const selected = scoreView === Boolean(i);
+            return <a key={label} href={i ? '#aeci' : '#horizons'} aria-current={selected ? 'page' : undefined}
+              className={`rounded-md px-3 py-1 transition-colors ${selected
+                ? 'bg-white shadow-sm dark:bg-neutral-700'
+                : 'text-neutral-600 hover:text-black dark:text-neutral-400 dark:hover:text-white'}`}>{label}</a>;
+          })}
+        </nav>
+      </div>
+      <MetrProgressChart key={scoreView ? 'scores' : 'hours'} scoreView={scoreView} />
+    </section>
+  );
+};
+
+const MetrProgressChart = ({ scoreView }) => {
   const { activeColors, isDarkMode } = useTheme();
   const [showDanielCurve, setShowDanielCurve] = useState(true);
   const [showPublishedMetr, setShowPublishedMetr] = useState(true);
   const [showEciExtrapolations, setShowEciExtrapolations] = useState(true);
   const [showAeciExtrapolations, setShowAeciExtrapolations] = useState(true);
   const [showUncertainty, setShowUncertainty] = useState(false);
+  const [projections, setProjections] = useState({
+    rising: true, constant: true, pace: scoreView, band: scoreView, uneven: false,
+  });
   const chartSvgRef = useRef(null);
   const dragStateRef = useRef(null);
 
@@ -497,21 +529,32 @@ const MetrProgressChart = () => {
     published: isDarkMode ? '#64d2ff' : '#0071e3',
     extrapolated: isDarkMode ? '#30d158' : '#28a745',
     aeci: isDarkMode ? '#bf8cff' : '#8050b0',
-    label: isDarkMode ? '#86868b' : '#86868b',
+    rising: isDarkMode ? '#77b2ff' : '#235fb6',
+    constant: isDarkMode ? '#ffad66' : '#b95012',
+    uneven: isDarkMode ? '#43cfaa' : '#06775e',
+    pace: isDarkMode ? '#b6b6c1' : '#626272',
+    label: isDarkMode ? '#aaaab2' : '#63636b',
     text: isDarkMode ? '#f5f5f7' : '#1d1d1f',
     today: isDarkMode ? '#48484a' : '#c7c7cc',
   }), [isDarkMode]);
 
-  const W = 880;
-  const H = 420;
-  const pad = { t: 16, r: 20, b: 44, l: 58 };
+  const [W, setWidth] = useState(880);
+  useEffect(() => {
+    const observer = new ResizeObserver(([entry]) => setWidth(Math.max(340, Math.round(entry.contentRect.width))));
+    observer.observe(chartSvgRef.current);
+    return () => observer.disconnect();
+  }, []);
+  const compact = W < 680;
+  const H = compact ? 365 : 420;
+  const pad = { t: 16, r: 24, b: 44, l: scoreView ? 48 : 58 };
   const iW = W - pad.l - pad.r;
   const iH = H - pad.t - pad.b;
 
-  const fullXMin = parseUtcDate(METR_PROGRESS_DOMAIN.startDate);
-  const fullXMax = parseUtcDate(METR_PROGRESS_DOMAIN.endDate);
-  const fullYMinLog = Math.log10(METR_PROGRESS_DOMAIN.minHours);
-  const fullYMaxLog = Math.log10(METR_PROGRESS_DOMAIN.maxHours);
+  // AECI is affine in log hours, so both views use the same pan and zoom math.
+  const fullXMin = parseUtcDate(scoreView ? '2024-01-01' : METR_PROGRESS_DOMAIN.startDate);
+  const fullXMax = parseUtcDate(scoreView ? '2031-01-01' : METR_PROGRESS_DOMAIN.endDate);
+  const fullYMinLog = scoreView ? aeciLogHours(110) : Math.log10(METR_PROGRESS_DOMAIN.minHours);
+  const fullYMaxLog = scoreView ? aeciLogHours(325) : Math.log10(METR_PROGRESS_DOMAIN.maxHours);
   const fullViewBounds = useMemo(() => ({
     xMin: fullXMin,
     xMax: fullXMax,
@@ -539,16 +582,21 @@ const MetrProgressChart = () => {
   const sx = (d) => sxTimestamp(parseUtcDate(d));
   const syLog = (logHours) => pad.t + ((1 - ((logHours - yMinLog) / (yMaxLog - yMinLog))) * iH);
   const sy = (h) => syLog(Math.log10(h));
-  const danielCurve = useMemo(() => buildDanielCurveForViewport({
+  const syAeci = (score) => syLog(aeciLogHours(score));
+  const danielCurve = useMemo(() => scoreView ? [] : buildDanielCurveForViewport({
     ...viewBounds,
     yMinLog: viewBounds.yMinLog - SCENARIO_LOG10_OFFSET,
     yMaxLog: viewBounds.yMaxLog - SCENARIO_LOG10_OFFSET,
-  }), [viewBounds]);
+  }), [viewBounds, scoreView]);
   const danielCurvePath = danielCurve.map((p, i) =>
     `${i === 0 ? 'M' : 'L'}${sxTimestamp(p.timestamp)},${syLog(p.logHours + SCENARIO_LOG10_OFFSET)}`).join(' ');
 
-  const yTicks = buildHorizonTicks(yMinLog, yMaxLog);
-  const xTicks = buildDateTicks(xMin, xMax);
+  const yTicks = scoreView
+    ? buildScoreTicks(aeciFromLogHours(yMinLog), aeciFromLogHours(yMaxLog), 11)
+      .map(score => ({ logHours: aeciLogHours(score), label: score }))
+    : buildHorizonTicks(yMinLog, yMaxLog);
+  const xTicks = buildDateTicks(xMin, xMax, compact ? 5 : 8);
+  const zoomedToModels = xMax - xMin < 500 * 86400000;
   const todayX = sx(TODAY_REFERENCE_DATE);
   const danielCurveTodayY = sy(METR_PROGRESS_SNAPSHOT.danielCurveToday.hours);
   const isZoomed = viewBounds.xMin !== fullViewBounds.xMin
@@ -615,11 +663,22 @@ const MetrProgressChart = () => {
     }
   };
 
-  const toggles = [
+  const projectionToggle = (id, label) => ({
+    id, label, color: c[id] || c.label, active: projections[id],
+    toggle: () => setProjections(previous => ({ ...previous, [id]: !previous[id] })),
+  });
+  const toggles = scoreView ? [
+    ...AECI_MEDIANS.map(p => projectionToggle(p.id, p.label)),
+    projectionToggle('pace', '2026 pace'),
+    projectionToggle('uneven', 'Uneven progress'),
+    projectionToggle('band', 'Middle 50%'),
+  ] : [
     { id: 'daniel', label: 'AI 2027 scenario', color: c.curve, active: showDanielCurve, toggle: () => setShowDanielCurve(v => !v) },
     { id: 'published', label: 'METR published', color: c.published, active: showPublishedMetr, toggle: () => setShowPublishedMetr(v => !v) },
     { id: 'extrapolated', label: 'ECI estimate', color: c.extrapolated, active: showEciExtrapolations, toggle: () => setShowEciExtrapolations(v => !v) },
     { id: 'aeci', label: 'AECI estimate', color: c.aeci, active: showAeciExtrapolations, toggle: () => setShowAeciExtrapolations(v => !v) },
+    { id: 'projections', label: 'Anthropic projections', color: c.constant, active: projections.rising,
+      toggle: () => setProjections(previous => ({ ...previous, rising: !previous.rising, constant: !previous.constant })) },
     { id: 'uncertainty', label: 'Uncertainty', color: c.label, active: showUncertainty, toggle: () => setShowUncertainty(v => !v) },
   ];
 
@@ -639,8 +698,7 @@ const MetrProgressChart = () => {
   );
   const frontierFit = METR_PROGRESS_SNAPSHOT.frontierExtrapolation;
   const { lagWeeks, backtest } = horizonEstimates;
-  const aeciOpus55 = AECI_EXTRAPOLATED_P80_POINTS.find(p => p.model === 'Claude Opus 5.5');
-  const aeciModel4 = AECI_EXTRAPOLATED_P80_POINTS.find(p => p.model === 'Anthropic Model 4 (internal)');
+  const model7 = AECI_EXTRAPOLATED_P80_POINTS.find(p => p.label === 'Model 7');
   const sourceLinkClass = 'underline decoration-current/30 hover:decoration-current';
   const formatBounds = (low, high) => `${formatCompactMetrHours(low)}–${formatCompactMetrHours(high)}`;
   // Estimates this uncertain don't merit three significant figures.
@@ -648,17 +706,16 @@ const MetrProgressChart = () => {
   const formatRange = (low, high) => `${roundEstimate(low)}–${roundEstimate(high)} h`;
 
   return (
-    <div className="space-y-6">
-      <div>
-        <h3 className={`text-xl font-semibold tracking-tight ${activeColors.textPrimary}`}>
-          Task-Horizon Progress
-        </h3>
-        <p className={`mt-1 text-[13px] leading-relaxed ${activeColors.textSecondary} max-w-2xl`}>
-          How long a task, in human time, AI agents can complete with 80% success on METR&apos;s software tasks.
-          Data as of {TODAY_REFERENCE_DATE}.
-        </p>
-      </div>
-
+    <div className="space-y-4">
+      <p className="text-[13px] leading-relaxed text-neutral-600 dark:text-neutral-400">
+        {scoreView ? <>
+          When could Anthropic’s capability index reach 300? The curves show simulated paths from November 2026.
+          Triangles mark internal models. Dots mark named Claude models at their internal release dates.
+        </> : <>
+          Task length at 80% success on METR’s software tasks, measured in human work time. Filled triangles mark
+          internal models. <span className="whitespace-nowrap">Updated {TODAY_REFERENCE_DATE}.</span>
+        </>}
+      </p>
       <div className="flex flex-wrap gap-1.5">
         {toggles.map((t) => (
           <button
@@ -666,39 +723,51 @@ const MetrProgressChart = () => {
             type="button"
             onClick={t.toggle}
             aria-pressed={t.active}
-            className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[12px] font-medium transition-all duration-200"
+            className="inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-[12px] font-medium transition-all duration-200"
             style={{
-              color: t.active ? t.color : (isDarkMode ? '#86868b' : '#86868b'),
+              color: t.active ? t.color : c.label,
               backgroundColor: t.active ? (isDarkMode ? `${t.color}14` : `${t.color}0a`) : 'transparent',
               border: `1px solid ${t.active ? `${t.color}40` : (isDarkMode ? '#38383d' : '#d2d2d7')}`,
-              opacity: t.active ? 1 : 0.7,
+              opacity: t.active ? 1 : 0.9,
             }}
           >
-            <span className="h-[7px] w-[7px] rounded-full" style={{ backgroundColor: t.color, opacity: t.active ? 1 : 0.4 }} />
+            {t.id === 'projections'
+              ? <span className="h-2 w-3 border-t-2 border-b-2" style={{ borderTopColor: c.rising, borderBottomColor: c.constant }} />
+              : <span className="h-[7px] w-[7px] rounded-full" style={{ backgroundColor: t.color, opacity: t.active ? 1 : 0.4 }} />}
             {t.label}
           </button>
         ))}
-        <button
-          type="button"
-          onClick={() => setViewBounds(fullViewBounds)}
-          disabled={!isZoomed}
-          className={`inline-flex items-center rounded-full border px-3 py-1 text-[12px] font-medium transition-all duration-200 ${
-            isZoomed ? activeColors.textPrimary : activeColors.textSecondary
-          }`}
-          style={{
-            borderColor: isDarkMode ? '#38383d' : '#d2d2d7',
-            opacity: isZoomed ? 1 : 0.45,
-          }}
-        >
-          Reset view
-        </button>
+        <div className="flex gap-1.5 sm:ml-auto">
+          <button type="button"
+            className={`rounded-full border px-2 py-1 text-[12px] font-medium ${activeColors.borderMuted}`}
+            onClick={() => setViewBounds({
+              xMin: parseUtcDate('2026-01-01'), xMax: parseUtcDate('2027-01-15'),
+              yMinLog: aeciLogHours(150), yMaxLog: aeciLogHours(198),
+            })}>Zoom to 2026</button>
+          <button
+            type="button"
+            onClick={() => setViewBounds(fullViewBounds)}
+            disabled={!isZoomed}
+            className={`inline-flex items-center rounded-full border px-2 py-1 text-[12px] font-medium transition-all duration-200 ${
+              isZoomed ? activeColors.textPrimary : activeColors.textSecondary
+            }`}
+            style={{
+              borderColor: isDarkMode ? '#38383d' : '#d2d2d7',
+              opacity: isZoomed ? 1 : 0.45,
+            }}
+          >
+            Reset view
+          </button>
+        </div>
       </div>
 
       <div className="overflow-hidden rounded-2xl" style={{ border: `1px solid ${isDarkMode ? '#38383d' : '#d2d2d7'}` }}>
         <svg
           ref={chartSvgRef}
           role="img"
-          aria-label="Task horizons at 80% success, with published METR uncertainty and separate exploratory ECI and AECI estimates"
+          aria-label={scoreView
+            ? "Anthropic AECI models and projected paths to 300 from 2024 through 2030"
+            : "Task horizons at 80% success, published METR measurements, index estimates and Anthropic projections"}
           viewBox={`0 0 ${W} ${H}`}
           className="block h-auto w-full select-none cursor-grab active:cursor-grabbing"
           tabIndex={0}
@@ -736,29 +805,21 @@ const MetrProgressChart = () => {
           ))}
 
           <g clipPath="url(#metr-chart-clip)">
-            <line x1={todayX} y1={pad.t} x2={todayX} y2={H - pad.b} stroke={c.today} strokeWidth="1" strokeDasharray="3 4" />
+            <ProjectionLines sx={sx} sy={syAeci} colors={c} active={projections} scoreView={scoreView} compact={compact} />
+            {!scoreView && <line x1={todayX} y1={pad.t} x2={todayX} y2={H - pad.b} stroke={c.today} strokeWidth="1" strokeDasharray="3 4" />}
 
-            {showDanielCurve && (
+            {!scoreView && showDanielCurve && (
               <>
                 <path data-scenario-curve="true" data-start-time={danielCurve[0]?.timestamp}
                   data-end-time={danielCurve[danielCurve.length - 1]?.timestamp}
                   d={danielCurvePath} fill="none" stroke={c.curve} strokeWidth="2.5" strokeDasharray="7 4" strokeLinecap="round" opacity="0.85" />
-                <circle cx={todayX} cy={danielCurveTodayY} r="4" fill={c.curve} />
-                <text
-                  x={todayX - 10}
-                  y={danielCurveTodayY - 18}
-                  textAnchor="end"
-                  fill={c.curve}
-                  fontSize="9"
-                  fontWeight="600"
-                  opacity="0.85"
-                >
-                  AI 2027
-                </text>
+                <circle cx={todayX} cy={danielCurveTodayY} r="4" fill={c.curve}>
+                  <title>AI 2027 scenario on {TODAY_REFERENCE_DATE} · {roundEstimate(METR_PROGRESS_SNAPSHOT.danielCurveToday.hours)} h</title>
+                </circle>
               </>
             )}
 
-            {showPublishedMetr && (
+            {!scoreView && showPublishedMetr && (
               <>
                 {PUBLISHED_METR_P80_POINTS.map((p) => (
                   <g key={p.id}>
@@ -768,106 +829,118 @@ const MetrProgressChart = () => {
                   </g>
                 ))}
                 {PUBLISHED_METR_P80_POINTS.filter((p) => p.showLabel).map((p) => (
-                  <text key={`${p.id}-l`} x={sx(p.releaseDate) + (p.labelDx || 0)} y={sy(p.hours) + (p.labelDy || 0)} fill={c.published} fontSize="9" fontWeight="600" opacity="0.85">{p.chartLabel || p.label}</text>
+                  <text key={`${p.id}-l`} x={sx(p.releaseDate) + (compact && zoomedToModels ? 7 : p.labelDx || 0)}
+                    y={sy(p.hours) + (compact && zoomedToModels ? 15 : p.labelDy || 0)} fill={c.published} fontSize="9"
+                    stroke={c.bg} strokeWidth="2.5" paintOrder="stroke" fontWeight="600">{p.chartLabel || p.label}</text>
                 ))}
               </>
             )}
 
-            {showEciExtrapolations && ECI_EXTRAPOLATED_P80_POINTS.map((p) => {
+            {!scoreView && showEciExtrapolations && ECI_EXTRAPOLATED_P80_POINTS.map((p) => {
               const px = sx(p.releaseDate), py = sy(p.hours);
               return (
                 <g key={p.id}>
                   <title>{`${p.model}: about ${formatCompactMetrHours(p.hours)} p80, 90% range ${formatBounds(p.low, p.high)}. Epoch ECI ${p.eci}.`}</title>
                   {showUncertainty && <UncertaintyBar x={px} low={p.low} high={p.high} color={c.extrapolated} estimated />}
                   <polygon points={`${px},${py - 5.5} ${px + 5.5},${py} ${px},${py + 5.5} ${px - 5.5},${py}`} fill={c.extrapolated} opacity="0.9" />
-                  <text x={px + (p.labelDx || 0)} y={py + (p.labelDy || 0)} fill={c.extrapolated} fontSize="9" fontWeight="600" opacity="0.85">{p.label}</text>
+                  <line x1={px} x2={px} y1={py + 6} y2={py + (compact && !zoomedToModels ? 39 : 30)}
+                    stroke={c.extrapolated} opacity="0.5" />
+                  <text x={px + (compact && !zoomedToModels ? 7 : 0)} y={py + (compact && !zoomedToModels ? 50 : 41)} textAnchor="middle" fill={c.extrapolated} fontSize="10" fontWeight="600">{p.label}</text>
                 </g>
               );
             })}
 
-            {showAeciExtrapolations && AECI_EXTRAPOLATED_P80_POINTS.map((p) => {
-              const px = sx(p.releaseDate), py = sy(p.hours);
-              return <g key={p.id}>
-                <title>{`${p.model}: about ${formatCompactMetrHours(p.hours)} p80, 90% range ${formatBounds(p.low, p.high)}. AECI ${p.aeci}.${p.internal ? ' Unreleased; plotted when it reached most Anthropic staff.' : ''}${p.note || ''}`}</title>
-                {showUncertainty && <UncertaintyBar x={px} low={p.low} high={p.high} color={c.aeci} estimated />}
-                <polygon points={`${px},${py - 4.5} ${px + 4.5},${py + 3.5} ${px - 4.5},${py + 3.5}`} fill={p.internal ? c.aeci : c.bg} stroke={c.aeci} strokeWidth="1.5" />
-                <text x={px + p.labelDx} y={py + p.labelDy} fill={c.aeci} fontSize="9" fontWeight="600">{p.label}</text>
-              </g>;
-            })}
+            {(scoreView || showAeciExtrapolations) && (
+              <AeciPoints sx={sx} sy={syAeci} colors={c} scoreView={scoreView} compact={compact}
+                zoomed={zoomedToModels} left={pad.l} right={W - pad.r} uncertainty={!scoreView && showUncertainty}
+                Bar={UncertaintyBar} formatHours={formatCompactMetrHours} />
+            )}
           </g>
 
-          {todayX >= pad.l && todayX <= W - pad.r && <text x={todayX} y={H - pad.b + 34} fill={c.label} fontSize="9" textAnchor="middle" fontWeight="600">AS OF</text>}
-          <text x={W / 2} y={H - 6} fill={c.label} fontSize="10" textAnchor="middle" fontWeight="500">Release date</text>
-          <text transform={`translate(14 ${H / 2}) rotate(-90)`} fill={c.label} fontSize="10" textAnchor="middle" fontWeight="500">p80 human task horizon (log)</text>
+          {!scoreView && todayX >= pad.l && todayX <= W - pad.r && <text x={todayX} y={H - pad.b + 34} fill={c.label} fontSize="9" textAnchor="middle" fontWeight="600">AS OF</text>}
+          <text x={W / 2} y={H - 6} fill={c.label} fontSize="10" textAnchor="middle" fontWeight="500">{scoreView ? 'Internal release date and projection year' : 'Release date'}</text>
+          <text transform={`translate(14 ${H / 2}) rotate(-90)`} fill={c.label} fontSize="10" textAnchor="middle" fontWeight="500">{scoreView ? 'AECI points' : 'p80 human task horizon (log)'}</text>
         </svg>
       </div>
-      <p className={`-mt-4 text-[11px] ${activeColors.textSecondary}`}>
-        Drag to pan, scroll to zoom, Shift+scroll through dates. Double-click to reset.
+      <p className={`text-[11px] ${activeColors.textSecondary}`}>
+        Drag to pan. Scroll or use +/− to zoom. Double-click to reset.
       </p>
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <StatBlock label="AI 2027 scenario" value={`${roundEstimate(METR_PROGRESS_SNAPSHOT.danielCurveToday.hours)} h`} sub={`${formatMonthYear(TODAY_REFERENCE_DATE)} level`} />
-        <StatBlock label="Epoch ECI estimate" value={`≈${roundEstimate(frontierFit.hours)} h`}
-          sub={<>{frontierFit.model}<br />90% range {formatRange(frontierFit.low, frontierFit.high)}</>} />
-        <StatBlock label="AECI estimate" value={`≈${roundEstimate(aeciOpus55.hours)} h`}
-          sub={<>Claude Opus 5.5<br />90% range {formatRange(aeciOpus55.low, aeciOpus55.high)}</>} />
-      </div>
+      {scoreView ? <ProjectionSummary colors={c} StatBlock={StatBlock} uneven={projections.uneven} /> : <>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <StatBlock label="AI 2027 scenario" value={`${roundEstimate(METR_PROGRESS_SNAPSHOT.danielCurveToday.hours)} h`} sub={`${formatMonthYear(TODAY_REFERENCE_DATE)} level`} />
+          <StatBlock label="Epoch ECI estimate" value={`≈${roundEstimate(frontierFit.hours)} h`}
+            sub={<>{frontierFit.model}<br />90% range {formatRange(frontierFit.low, frontierFit.high)}</>} />
+          <StatBlock label="AECI estimate" value={`≈${roundEstimate(model7.hours)} h`}
+            sub={<>Model 7 (internal)<br />90% range {formatRange(model7.low, model7.high)}</>} />
+        </div>
+        <div className="space-y-2 text-[13px] leading-relaxed text-neutral-600 dark:text-neutral-400">
+          <p>
+            <strong>Model 7</strong> scored about {model7.aeci.toFixed(1)} AECI on Anthropic’s{' '}
+            <a className={sourceLinkClass} href={AECI_SOURCE.url + '#page=2'}>December 4 scale</a>.
+            Its estimated task horizon puts it about {Math.round(-lagWeeks['Anthropic Model 7, AECI'])} weeks ahead
+            of the AI 2027 curve at its November 10 internal release. The 90% range includes the curve.
+            METR’s last published p80 was for an early Mythos Preview. Later points are tracker estimates.
+          </p>
+          <p>
+            The blue and orange dashes translate <a className={sourceLinkClass} href={AECI_SOURCE.blog}>Anthropic’s projections</a>{' '}
+            into hours using the same fit. Across {AECI_BASELINE.cases} simulations, the median date to reach 300 AECI
+            was <span className="whitespace-nowrap">{formatMonthYear(AECI_BASELINE.month + '-01')}.</span>{' '}
+            <a href="#aeci" className={`font-medium ${activeColors.accentGreen} hover:underline`}>See full projections →</a>
+          </p>
+        </div>
 
-      <p className={`text-[13px] leading-relaxed ${activeColors.textSecondary}`}>
-        METR&apos;s last published p80 is Mythos Preview (early), so everything after April 2026 is an estimate from a
-        capability index, not a measurement. GPT-6 Astra lands about {Math.round(lagWeeks['GPT-6 Astra, ECI'])} weeks behind the
-        AI 2027 curve. Anthropic&apos;s models land from about level with it to {Math.round(-lagWeeks['Claude Mythos Preview, AECI'])} weeks
-        ahead, with Model 4 about {Math.round(-lagWeeks['Anthropic Model 4, AECI'])} weeks ahead. Every 90% range includes the curve
-        except Mythos Preview&apos;s. Unreleased models (filled triangles) have the widest ranges, up to{' '}
-        {formatRange(aeciModel4.low, aeciModel4.high)} for Model 4, whose score rests on only 15 benchmarks.
-      </p>
-
-      <details className={`text-[12px] leading-relaxed ${activeColors.textSecondary}`}>
-        <summary className="cursor-pointer font-medium">How these estimates work</summary>
-        <p className="mt-2">
-          METR&apos;s time horizon has effectively been discontinued, so it&apos;s been hard to track AECI&lt;&gt;ECI&lt;&gt;METR{' '}
-          <span className="whitespace-nowrap">(-_-;)</span>
-        </p>
-        <ul className="mt-2 list-disc space-y-2 pl-5">
-          <li>
-            <strong>Method.</strong> Each estimate regresses METR&apos;s published p80 on a capability index:{' '}
-            <a href="https://epoch.ai/eci" target="_blank" rel="noopener noreferrer" className={sourceLinkClass}>Epoch&apos;s ECI</a>{' '}
-            across {ECI_FIT.n} models (R² {ECI_FIT.rSquared.toFixed(2)}), and Anthropic&apos;s AECI across {AECI_FIT.n} Claude models
-            from one fit (R² {AECI_FIT.rSquared.toFixed(2)}). Ranges are 90% predictive intervals. METR treats measurements
-            above 16 h as unreliable, so its tasks could not currently confirm the higher estimates.
-          </li>
-          <li>
-            <strong>Testing.</strong> Predicting each model from earlier ones only, the ECI fit was typically off by a factor of
-            about {backtest.rmseFactor.toFixed(1)}, and its ranges held {Math.round(backtest.coverage * backtest.tests)} of {backtest.tests} results.
-            The last 7 came in below prediction, though Mythos Preview (early), which has no Epoch score, came in about 1.45× above
-            on an interpolated one. Other reasonable fits put Astra anywhere from about 4 to 14 h. AECI has fewer measured models,
-            and 3 of its 5 forward tests fell inside the range.
-          </li>
-          <li>
-            <strong>Why ECI and AECI differ.</strong> They agree within 2 points on the Claude models METR has measured and both
-            score, and split by up to 6 points only on later models, so METR&apos;s data can&apos;t show which is right. ECI does
-            include long-running agentic tests: 7 of Astra&apos;s 24 benchmarks, such as MirrorCode and FrontierSWE. Indexes built
-            only from software or agentic benchmarks predicted METR worse than the full ECI. AECI relies mostly on Anthropic&apos;s
-            internal benchmarks and is vendor-run. Its p80 estimates stayed within about 10% across Anthropic&apos;s July, September
-            and October refits, even as raw scores moved several points.
-          </li>
-          <li>
-            <strong>AI 2027 line.</strong> The scenario curve is on METR&apos;s older TH1.0 scale. It is scaled by 0.78 to match
-            TH1.1 at Claude 3.7 Sonnet, the best model when the scenario was published. Its authors make the same adjustment in{' '}
-            <a href="https://blog.aifutures.org/p/q25-2026-timelines-update-uplift" target="_blank" rel="noopener noreferrer" className={sourceLinkClass}>their own grading</a>{' '}
-            using 2/3, which would move every point about 2 weeks further ahead.
-          </li>
-          <li>
-            <strong>Acceleration.</strong>{' '}
-            <a href="https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/" target="_blank" rel="noopener noreferrer" className={sourceLinkClass}>METR estimates</a>{' '}
-            Anthropic&apos;s AECI has grown about 1.9× as fast since October 2025 (95% CI 1.5–2.8×). Its comparison across methods
-            runs from 0.99× to 1.90×, and Anthropic redacted most of the evidence METR found most informative.
-          </li>
-        </ul>
-        <p className="mt-2">
-          <a href="https://github.com/spicylemonade/AI-2027-tracker/blob/master/docs/methodology.md" target="_blank" rel="noopener noreferrer" className={sourceLinkClass}>Full methodology and data</a>
-        </p>
-      </details>
+        <details className={`text-[12px] leading-relaxed ${activeColors.textSecondary}`}>
+          <summary className="cursor-pointer font-medium">How these estimates work</summary>
+          <p className="mt-2">
+            METR&apos;s time horizon has effectively been discontinued, so it&apos;s been hard to track AECI&lt;&gt;ECI&lt;&gt;METR{' '}
+            <span className="whitespace-nowrap">(-_-;)</span>
+          </p>
+          <ul className="mt-2 list-disc space-y-2 pl-5">
+            <li>
+              <strong>Method.</strong> We fit the log of METR’s published p80 hours separately to{' '}
+              <a href="https://epoch.ai/eci" target="_blank" rel="noopener noreferrer" className={sourceLinkClass}>Epoch&apos;s ECI</a>{' '}
+              across {ECI_FIT.n} models as of {EPOCH_REFERENCE_DATE} (R² {ECI_FIT.rSquared.toFixed(2)}) and to
+              Anthropic’s AECI across {AECI_FIT.n} Claude models as of {AECI_SOURCE.asOf} (R² {AECI_FIT.rSquared.toFixed(2)}).
+              Ranges are 90% predictive intervals. METR treats measurements
+              above 16 h as unreliable, so its tasks could not currently confirm the higher estimates.
+            </li>
+            <li>
+              <strong>Testing.</strong> Predicting each model from earlier ones only, the ECI fit was typically off by a factor of
+              about {backtest.rmseFactor.toFixed(1)}, and its ranges held {Math.round(backtest.coverage * backtest.tests)} of {backtest.tests} results.
+              The last 7 came in below prediction, though Mythos Preview (early), which has no Epoch score, came in about 1.35× above
+              on an interpolated one. Other reasonable fits put Astra anywhere from about 4 to 14 h. AECI has fewer measured models,
+              and 3 of its 5 forward tests fell inside the range.
+            </li>
+            <li>
+              <strong>Why ECI and AECI differ.</strong> They agree within 2 points on the Claude models METR has measured and both
+              score, and split by up to 9 points only on later models, so METR&apos;s data can&apos;t show which is right. ECI does
+              include long-running agentic tests. Seven of Astra’s 24 benchmarks fall in this group, including MirrorCode and FrontierSWE. Indexes built
+              only from software or agentic benchmarks predicted METR worse than the full ECI. AECI relies mostly on Anthropic&apos;s
+              internal benchmarks. Each refit changes earlier scores too. We use the December 4 fit throughout
+              and approximate local score uncertainty from the <a className={sourceLinkClass} href={AECI_SOURCE.riskUpdate}>December risk update</a>.
+            </li>
+            <li>
+              <strong>AI 2027 line.</strong> The scenario curve is on METR&apos;s older TH1.0 scale. It is scaled by 0.78 to match
+              TH1.1 at Claude 3.7 Sonnet, the best model when the scenario was published. Its authors make the same adjustment in{' '}
+              <a href="https://blog.aifutures.org/p/q25-2026-timelines-update-uplift" target="_blank" rel="noopener noreferrer" className={sourceLinkClass}>their own grading</a>{' '}
+              using 2/3, which would move every point about 1–2 weeks further ahead.
+            </li>
+            <li>
+              <strong>Acceleration.</strong>{' '}
+              <a className={sourceLinkClass} href={AECI_SOURCE.kaplan}>Anthropic’s December 4 data</a> show
+              a change from 15.3 to 32.3 AECI points per year around October 2025. The{' '}
+              <a className={sourceLinkClass} href={AECI_SOURCE.url + '#page=5'}>paper’s two median paths</a>{' '}
+              assume that the contribution of compute to research either rises (blue) or stays constant (orange).
+              Converting these paths to task hours involves extrapolating far beyond METR’s measurements.
+            </li>
+          </ul>
+          <p className="mt-2">
+            <a href="https://github.com/spicylemonade/AI-2027-tracker/blob/master/docs/methodology.md" target="_blank" rel="noopener noreferrer" className={sourceLinkClass}>Full methodology and data</a>
+          </p>
+        </details>
+      </>}
+      <ModelDetails />
     </div>
   );
 };
@@ -939,10 +1012,7 @@ const HomePage = ({ predictions, posts }) => {
         </div>
       </section>
 
-      {/* METR CHART */}
-      <section className="mb-16">
-        <MetrProgressChart />
-      </section>
+      <ProgressChart />
 
       {/* RECENTLY EVALUATED */}
       <section className="mb-16">
@@ -1419,7 +1489,14 @@ const AppContent = () => {
   }, []); // predictionsData is constant, so empty dependency array is fine
 
   useEffect(() => {
-    window.scrollTo(0, 0);
+    if (location.pathname === '/' && ['#aeci', '#horizons'].includes(location.hash)) {
+      document.getElementById('progress')?.scrollIntoView();
+    } else {
+      window.scrollTo(0, 0);
+    }
+  }, [location.pathname, location.hash]);
+
+  useEffect(() => {
     // Apply global background and manage .dark class on <html> for Tailwind
     document.body.className = `${activeColors.background} font-sans ${activeColors.textPrimary}`;
     if (isDarkMode) {
@@ -1427,7 +1504,7 @@ const AppContent = () => {
     } else {
       document.documentElement.classList.remove('dark');
     }
-  }, [location.pathname, activeColors, isDarkMode]);
+  }, [activeColors, isDarkMode]);
 
   // SPA Redirect logic from 404.html
   useEffect(() => {

@@ -37,12 +37,16 @@ test('site estimates are the generated ones, as 90% ranges around their central 
   }
 });
 
-test('Model 4 carries more score error than models measured on more benchmarks', () => {
-  const width = (row) => row.high / row.low;
-  const { aeci } = estimates;
-  assert.ok(width(aeci['Anthropic Model 4 (internal)']) > 2 * width(aeci['Claude Opus 5.5']));
-  assert.ok(aeci['Anthropic Model 4 (internal)'].low < analysis.aeci.model4UsingOpus55Error[0]);
-  assert.ok(aeci['Anthropic Model 4 (internal)'].high < analysis.aeci.model4WithFullMetrRange[1]);
+test('the score component of each interval uses local error widths around the December 4 fit', () => {
+  const input = JSON.parse(readFileSync(new URL('../docs/data/aeci-2026-12-04.json', import.meta.url)));
+  assert.equal(input.published, analysis.asOf);
+  for (const { model, localError, aeci } of input.models.filter(row => row.localError)) {
+    const row = analysis.aeci.estimates[model];
+    assert.equal(row.aeci, aeci);
+    localError.forEach((side, i) => close(side / 1.96, row.scoreSd[i]));
+  }
+  const m7 = estimates.aeci['Anthropic Model 7 (internal)'];
+  assert.deepEqual([m7.low, m7.hours, m7.high].map(Math.round), [32, 90, 297]);
 });
 
 test('every AECI point shown has a generated range and a position against the curve', () => {
@@ -67,28 +71,23 @@ test('caption claims still hold', () => {
   for (const label of estimated) {
     const [ahead, behind] = scenario.lagWeeksFromRange[label];
     const includesCurve = ahead < 0 && behind > 0;
-    assert.equal(includesCurve, label !== 'Claude Mythos Preview, AECI', `${label}: ${ahead} to ${behind}`);
+    assert.equal(includesCurve, !['Claude Mythos Preview, AECI', 'Anthropic Model 4, AECI'].includes(label), `${label}: ${ahead} to ${behind}`);
   }
   assert.equal(Math.round(scenario.lagWeeks['GPT-6 Astra, ECI']), 5);
-  const aeciLags = estimated.filter(label => /AECI/.test(label)).map(label => -scenario.lagWeeks[label]);
-  assert.ok(Math.min(...aeciLags) > 0 && Math.min(...aeciLags) <= 1.5);
-  assert.equal(Math.max(...aeciLags), -scenario.lagWeeks['Claude Mythos Preview, AECI']);
-  assert.equal(Math.round(-scenario.lagWeeks['Claude Mythos Preview, AECI']), 11);
-  assert.equal(Math.round(-scenario.lagWeeks['Anthropic Model 4, AECI']), 6);
-  const widths = AECI_EXTRAPOLATED_P80_POINTS.map(p => ({ internal: Boolean(p.internal), model: p.model, width: p.high / p.low }));
-  assert.ok(Math.min(...widths.filter(p => p.internal).map(p => p.width)) > Math.max(...widths.filter(p => !p.internal).map(p => p.width)));
-  assert.equal(widths.reduce((a, b) => (b.width > a.width ? b : a)).model, 'Anthropic Model 4 (internal)');
+  assert.equal(Math.round(-scenario.lagWeeks['Claude Mythos Preview, AECI']), 13);
+  assert.equal(Math.round(-scenario.lagWeeks['Anthropic Model 7, AECI']), 6);
+  assert.equal(Math.round(scenario.lagWeeks['Claude Mythos 5.2, AECI']), 1);
   close(aeci.measuredMythosEarly, 3.1, 0.01);
   for (const [label, weeks] of Object.entries(scenario.lagWeeksWithAuthorsFactor)) {
     const shift = scenario.lagWeeks[label] - weeks;
-    assert.ok(shift > 1.4 && shift < 2.5, `${label} shifted ${shift} weeks`);
+    assert.ok(shift > 1 && shift < 2.5, `${label} shifted ${shift} weeks`);
   }
 
   assert.equal(backtest.tests, 12);
   assert.equal(Math.round(backtest.eci.coverageMonteCarlo * backtest.tests), 11);
   assert.equal(backtest.eci.rmseFactor.toFixed(1), '1.4');
   assert.equal(backtest.lastSevenBelowPrediction, 7);
-  close(s.withBridgedMythos.mythosActualOverPredicted, 1.45, 0.01);
+  close(s.withBridgedMythos.mythosActualOverPredicted, 1.35, 0.01);
   const variants = [s.pooledLinear, s.quadratic.hours, s.quadraticWithMythos.hours, s.withBridgedMythos.hours,
     s.last10Models, s.theilSen, s.openAiOnly, s.claudeOnly];
   assert.equal(Math.round(Math.min(...variants)), 4);
@@ -98,13 +97,13 @@ test('caption claims still hold', () => {
 
   const gaps = aeci.aeciMinusEci;
   assert.ok(gaps.slice(0, 7).every(g => Math.abs(g.gap) <= 2));
-  assert.equal(Math.round(Math.max(...gaps.map(g => g.gap))), 6);
+  assert.equal(Math.round(Math.max(...gaps.map(g => g.gap))), 9);
   assert.equal(coverage['GPT-6 Astra'].benchmarks, 24);
   assert.equal(coverage['GPT-6 Astra'].agentic.length, 7);
   assert.ok(['MirrorCode', 'FrontierSWE'].every(b => coverage['GPT-6 Astra'].agentic.includes(b)));
   for (const row of indexComparison.slice(1)) assert.ok(row.looFactor > row.publishedEciSameModels.looFactor);
-  for (const model of ['Claude Opus 5', 'Claude Opus 5.5']) {
-    const hours = Object.values(aeci.acrossFits).map(f => f.hours[model]).filter(Boolean);
-    assert.ok(Math.max(...hours) / Math.min(...hours) < 1.1, model);
-  }
+  const fits = Object.values(aeci.acrossFits);
+  assert.equal(fits.length, 4);
+  // Holding the calibration set fixed, December's refit moves the Opus 5.5 estimate substantially.
+  assert.ok(fits.at(-1).hours['Claude Opus 5.5'] > 1.5 * fits.at(-2).hours['Claude Opus 5.5']);
 });

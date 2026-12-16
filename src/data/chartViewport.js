@@ -135,3 +135,11 @@ export const buildHorizonTicks = (minLog, maxLog, count = 8) => {
       return { logHours, hours, label: `${(hours * multiplier).toLocaleString('en-US', { maximumFractionDigits: digits })} ${unit}` };
     });
 };
+
+export const buildScoreTicks = (min, max, count = 10) => {
+  const step = niceStep((max - min) / count);
+  const first = Math.ceil(min / step) * step;
+  return Array.from({ length: count + 2 }, (_, i) => first + i * step)
+    .filter(value => value >= min && value <= max)
+    .map(value => Number(value.toPrecision(12)));
+};

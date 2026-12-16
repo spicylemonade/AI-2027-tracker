@@ -1,31 +1,51 @@
-# Task-horizon chart: methodology
+# Task horizons and AECI projections
 
-Data as of 2026-11-05. `scripts/horizon_analysis.py` produces every number below from the frozen inputs in `docs/data`, using a fixed random seed. Full results are in [`docs/data/horizon-analysis.json`](data/horizon-analysis.json).
+Updated December 10, 2026. The tracker uses the December 4 AECI fit, the November 5 Epoch ECI snapshot and METR's TH1.1 results. The [Task horizons](https://ai2027tracker.com/#horizons) view shows the estimates in hours. [AECI to 300](https://ai2027tracker.com/#aeci) shows Anthropic’s models and projections in points. The [analysis output](data/horizon-analysis.json) contains the calibration and validation results.
 
 ## Summary
 
-The chart plots p80 task horizons: how long a task, in human time, AI agents can complete with 80% success on METR's software tasks. METR's last published p80 is Claude Mythos Preview (early), 3.10 h. Everything newer is an estimate from a capability index, not a measurement.
+A p80 horizon is the amount of human work in a software task an agent can complete with 80% success. METR's last published TH1.1 p80 is 3.10 h for Claude Mythos Preview (early). The tracker estimates later models from capability indexes. All AECI scores below are approximate readings from the December paper.
 
 | Model | Index | Score | p80 estimate | 90% range |
 |---|---|---|---:|---:|
 | GPT-6 Astra | Epoch ECI | 169.07 | 9.0 h | 4.2–18.0 h |
-| Claude Mythos Preview | AECI | 165.65 | 5.4 h | 2.9–9.9 h |
-| Claude Mythos 5 | AECI | 168.63 | 8.3 h | 4.7–14.7 h |
-| Claude Opus 5 | AECI | 169.33 | 9.2 h | 5.2–16.5 h |
-| Claude Mythos 5.1 | AECI | 172.51 | 14.8 h | 8.1–26.8 h |
-| Anthropic Model 2 (internal) | AECI | 174.04 | 18.5 h | 7.1–66.7 h |
-| Claude Opus 5.5 | AECI | 174.56 | 19.9 h | 10.6–37.4 h |
-| Anthropic Model 3 (internal) | AECI | 176.98 | 28.5 h | 10.4–137 h |
-| Anthropic Model 4 (internal) | AECI | 178.6 | 36.1 h | 12.6–186 h |
+| Claude Mythos Preview | AECI | 167.95 | 6.7 h | 2.9–17.3 h |
+| Claude Mythos 5 | AECI | 169.91 | 8.9 h | 3.9–21.1 h |
+| Anthropic Model 2 early (internal) | AECI | 172.05 | 12.0 h | 5.2–29.4 h |
+| Claude Opus 5 | AECI | 170.73 | 10.0 h | 4.3–24.5 h |
+| Anthropic Model 2 (internal) | AECI | 175.75 | 20.2 h | 8.3–52.8 h |
+| Claude Mythos 5.1 | AECI | 174.58 | 17.1 h | 7.2–43.6 h |
+| Claude Opus 5.5 | AECI | 177.37 | 25.4 h | 10.2–69.3 h |
+| Anthropic Model 4 (internal) | AECI | 181.81 | 47.5 h | 19.0–134 h |
+| Anthropic Model 5 (internal) | AECI | 179.99 | 36.8 h | 14.6–99.7 h |
+| Anthropic Model 6 (internal) | AECI | 183.59 | 61.1 h | 22.7–171 h |
+| Claude Mythos 5.2 | AECI | 179.44 | 34.0 h | 13.9–96.4 h |
+| Anthropic Model 7 (internal) | AECI | 186.32 | 89.8 h | 32.3–297 h |
 
-The AI 2027 scenario curve is at 36.2 h on the as-of date, on the same TH1.1 scale.
+The AI 2027 scenario reaches 67.9 h on December 10 after scaling to TH1.1. The comparison for each model uses the curve at that model's date.
 
-Four conclusions matter most:
+1. **Model 7 is about six weeks ahead at the central estimate.** Its 90% range includes the scenario curve. All AECI estimates share one calibration, so they provide correlated evidence.
+2. **ECI and AECI diverge for recent models.** They differ by less than two points on the seven measured Claude models both score. The difference grows to nine points for Opus 5.5.
+3. **Coding coverage alone does not explain the gap.** Indexes using only software or agentic benchmarks predicted METR worse than the full ECI.
+4. **The validation set is small.** The ECI ranges held 11 of 12 forward tests. Three of five AECI results fell inside their ranges.
 
-1. **Nearly every estimate's range includes the AI 2027 curve.** The central estimates run from about 5 weeks behind it (Astra) to about 11 weeks ahead (Mythos Preview on AECI), and Mythos Preview's is the one range that stays above the curve. The AECI estimates all share one calibration line, so they aren't independent evidence.
-2. **ECI and AECI disagree only where METR has no data.** They agree within 2 points on the Claude models METR has measured and both score, then split by up to 6.2 points. METR's results can't show which is right, so the chart shows both and names no single headline number.
-3. **ECI's coding coverage is not an obvious weakness.** ECI includes long-running agentic benchmarks, and indexes built only from those benchmarks predicted METR worse than the full ECI.
-4. **The estimates have been checked against held-out results.** The ECI ranges held 11 of 12 forward tests. AECI has too few measured models for a strong test, and 3 of its 5 forward tests fell inside the range.
+## Anthropic's projections to 300
+
+The [Anthropic Institute post](https://www.anthropic.com/research/acceleration-in-ai-capabilities) and [working paper](https://www.anthropic.com/research/working-papers/2026-04/recursive-self-improvement-and-the-pace-of-ai-progress.pdf#page=5) simulate AI research without deliberate efforts to slow progress. Compute elasticity measures the percentage change in research output from a 1% increase in compute, holding other inputs fixed. The two main groups differ in whether that effect changes over time.
+
+| Scenario | Median month at 300 AECI | Cases reaching 300 by end of 2028 |
+|---|---|---|
+| Rising compute elasticity | January 2028 | 94% of 108 |
+| Constant compute elasticity | February 2029 | 44% of 108 |
+| Both groups combined | June 2028 | 69% of 216 |
+
+These are shares of parameter combinations. They do not assign probabilities to future events. [Section 7](https://www.anthropic.com/research/working-papers/2026-04/recursive-self-improvement-and-the-pace-of-ai-progress.pdf#page=30) gives the combined median. The diamond marks that month at 300, with no invented combined path. The two colored curves are pointwise medians. Shading covers the middle half of each group on each date. The dotted reference extends the fitted 2026 pace of 32.3 points per year, reaching 300 in June 2030.
+
+The three optional uneven-progress paths illustrate slower improvement on certain research tasks. When those tasks account for 2% or 10% of initial research spending, the chart implies crossings around June 2028 or April 2029. When the slowest tasks are also the hardest 2%, the crossing moves to roughly October 2030. Only the first crosses by the end of 2028. These examples are separate from the 216 cases.
+
+**Reading the paper.** [Figure 1](https://www.anthropic.com/research/working-papers/2026-04/recursive-self-improvement-and-the-pace-of-ai-progress.pdf#page=2) provides 21 observations. The extraction script maps the marker centers to dates using the January 2024 and January 2027 ticks and to AECI using the 110 and 200 ticks. The stored hundredths preserve the graph coordinates for replication. They overstate the precision of the underlying index. The three hollow markers, Opus 5, Mythos 5.1 and Model 5, belong in the model history even though the authors excluded them from their trend.
+
+[Figure 2](https://www.anthropic.com/research/working-papers/2026-04/recursive-self-improvement-and-the-pace-of-ai-progress.pdf#page=5) uses evenly spaced year ticks. We keep its median line vertices, sample the band edges and uneven paths every five points, and interpolate at 300. Fitted paths start on November 10 slightly below the measured Model 7 score. Only the crossing month is meaningful. The task-horizon view translates the median paths using the same log fit as the models. This conversion is the tracker's extrapolation. The paper projects AECI and discusses **50%** success as an illustration. It provides no p80 forecasts.
 
 ## ECI estimate
 
@@ -63,7 +83,7 @@ ECI clearly beats the release date. The three ECI variants are too close to sepa
 | Gemini 3.1 Pro | 2026-02-19 | 0.94 |
 | GPT-5.4 | 2026-03-05 | 0.45 |
 
-The last 7 all came in below prediction, with a geometric mean of 0.74, which is a warning that the line may run high. Mythos Preview (early) points the other way: it has no Epoch score, and on an interpolated score of 159.1 it came in 1.45× above the line.
+The last 7 all came in below prediction, with a geometric mean of 0.74, which is a warning that the line may run high. Mythos Preview (early) points the other way: it has no Epoch score, and on an interpolated score of 159.6 it came in at 1.35× the prediction.
 
 **Sensitivity of the Astra estimate.** These are alternatives, not a distribution.
 
@@ -72,15 +92,15 @@ The last 7 all came in below prediction, with a geometric mean of 0.74, which is
 | Last 10 models only | 3.6 h | |
 | Quadratic in ECI | 4.1 h | curvature p = 0.083 |
 | 5 points per doubling, from GPT-5.4 | 4.3 h | |
-| Quadratic with interpolated Mythos | 6.1 h | curvature p = 0.26 |
+| Quadratic with interpolated Mythos | 6.0 h | curvature p = 0.24 |
 | Line × recent backtest bias | 6.7 h | |
 | OpenAI models only | 6.8 h | |
 | **Pooled line (shown)** | **9.0 h** | |
 | Drop tasks under 4 minutes | 9.2 h | METR-flagged modelling choice |
-| Add interpolated Mythos to the line | 9.7 h | |
+| Add interpolated Mythos to the line | 9.6 h | |
 | Theil-Sen robust line | 12.0 h | |
 | Drop tasks under 1 minute | 12.1 h | METR-flagged modelling choice |
-| 5 points per doubling, from interpolated Mythos | 12.3 h | |
+| 5 points per doubling, from interpolated Mythos | 11.5 h | |
 | Claude models only | 13.6 h | |
 
 Vendor intercepts (p = 0.89) and a release-date term (p = 0.63) add nothing significant, so the pooled line stays.
@@ -103,44 +123,45 @@ This doesn't prove that better long-horizon coding tests would add nothing. It s
 
 AECI is Anthropic's fork of ECI, built mostly on internal benchmarks. Anthropic says its scores are not directly comparable with Epoch's, so the two never share a fit.
 
-**Fit.** Eight Claude models with a published p80, using scores from one figure on one fit (METR's November 5 assessment):
+**Fit.** The calibration uses eight Claude models with published p80s, including the early Mythos Preview snapshot. The December fit gives ln(p80 hours) = −21.7863 + 0.14107 × AECI, with R² 0.977 and residual SD 0.323.
 
-ln(p80) = −22.6827 + 0.14709 × AECI, with R² 0.989 and residual SD 0.221.
+**Dates and names.** All observations use the paper's December 4 scale. [Kaplan's chart](https://www.anthropic.com/research/measuring-capabilities-pacing-frontier) confirms the November point at 186.3 and supplies the same-fit Opus 4.7 and 4.8 scores used in the interpolation check. The [December risk update](https://anthropic.com/dec-2026-aird-risk-update) explains that the August report's Model 2 is now Model 2 early. Both snapshots appear in Figure 1. A later snapshot of the former Model 3 became [Mythos 5.2](https://www.anthropic.com/claude-fable-and-mythos-5-2). We show Mythos 5.2 once per view. Figure 1 omits Model 1 and a separate Model 3 score, so we cannot assign either a point on this fit.
 
-Model 2 and Model 3 are read from the same figure, and their dates from its x-axis, which shows when each reached most Anthropic employees. Scores read from the figure are good to about 0.1 AECI. Three checks on the reading: Claude 3.5 Sonnet reads 129.96 against its anchor of 130, Model 4 reads 178.67 against METR's 178.6, and Opus 5.5 reads 174.67 against the 174.56 in the Haiku 5.5 system card.
-
-**Refits.** Each refit moves the whole scale. Opus 5.5 went from 169.36 to 174.56 between the September and October fits. Never pool scores across fits. But the p80 estimates hold up, because the calibrators move with it:
+**Refits.** Each refit moves the whole scale. We refit the calibration each time. The December results show how much even the task estimates can change.
 
 | Fit | Line slope | Opus 5 score → p80 | Opus 5.5 score → p80 |
 |---|---:|---:|---:|
 | July | 0.182 | 162.10 → 9.2 h | |
 | September | 0.168 | 165.18 → 10.1 h | 169.36 → 20.3 h |
 | October | 0.149 | 169.33 → 9.8 h | 174.56 → 21.3 h |
+| December | 0.147 | 170.73 → 12.3 h | 177.37 → 32.7 h |
 
-These use the 7 calibrators common to all three fits. The shown estimate for Opus 5.5 is 19.9 h because it also includes Mythos Preview (early).
+This comparison uses the seven calibrators common to all four fits. Adding Mythos Preview (early) lowers Opus 5.5 to the displayed 25.4 h.
 
-**Range for public models.** Because shared scale movement is absorbed by the calibration, the score error uses each model's "local" 95% range from the Opus 5.5 system card rather than its "global" one. For Opus 5.5 that is 167.99–171.24, or SD 0.83, against a global range of 165.23–177.05. The others are SD 1.24 for Mythos Preview, 0.58 for Mythos 5, 0.58 for Opus 5, and 0.66 for Mythos 5.1.
+**Uncertainty.** The paper gives no per-model local ranges. We approximate them with the violet bars in Figure 2.1.1.A of the [December risk update](https://anthropic.com/dec-2026-aird-risk-update). That report uses a slightly later fit. We take only widths relative to each marker, never score levels. Local error measures movement relative to three previous releases. It avoids counting movement of the whole scale twice, but can miss shifts between earlier and later models.
 
-**Range for Models 2 to 4.** Local ranges aren't published for internal models. Borrowing Opus 5.5's error would give Model 4 18.6–69.6 h, which is too narrow: Model 4's score rests on 15 benchmarks against Opus 5.5's 43, and METR's figure shows a much wider range for it, about 170.7–192.8, read here as 95%. So the shared part, measured from Opus 5.5 as global minus local variance, is removed from each side of the range METR's figure shows. For Model 4 that leaves SDs of 3.5 below and 6.2 above, and a range of 12.6–186 h. Using METR's whole range gives 11.6–238 h. Model 2 (166.8–185.8) and Model 3 (169.3–190.6) are handled the same way. METR's figure also shows earlier snapshots of both, which aren't plotted.
+The [frozen input](data/aeci-2026-12-04.json) stores the lower and upper distances in points as `localError`. The extracted 2048 × 1317 image has about 8.62 pixels per point. A marker can hide the end of a bar. We use 1.5 points for obscured lower ends on Mythos 5, Mythos 5.2, Model 4 and Model 5, and 3.8 points for the upper end of Mythos 5.2 obscured by Model 4. These choices approximate the extent of the occlusion. Model 7's local distances are about 3.0 below and 5.0 above.
 
-**How it compares with ECI.** On the same 7 Claude models, AECI fits METR better (R² 0.985, LOO 1.37) than ECI does (R² 0.972, LOO 1.52). That is a small sample, and AECI is vendor-run. The fit on 7 models predicted Mythos Preview (early) at 3.47 h against a measured 3.10 h. Forward tests are weaker: fitting earlier models and predicting the next, the ratios of actual to predicted were 1.08, 1.01, 0.67, 0.53 and 0.89, and only 3 of 5 fell inside the 90% range.
+For each model the script draws 40,000 standard normal values and scales each side by its distance divided by 1.96. It predicts log hours at each perturbed score and adds Student-t prediction error with six degrees of freedom. The 5th and 95th percentiles give the reported range. It is conditional on this calibration and does not account for different refits or METR sampling error. The shaded projection bands in the AECI view describe a different quantity.
+
+**How it compares with ECI.** On the same seven Claude models both fits have R² about 0.972. Leave-one-out error factors are 1.55 for AECI and 1.52 for ECI. The seven-model AECI fit predicts Mythos Preview (early) at 4.56 h against a measured 3.10 h. In five forward tests, actual divided by predicted was 1.38, 1.05, 0.55, 0.42 and 0.68. Three of five fell inside the 90% range.
 
 | Model | AECI | ECI | Gap | METR p80? |
 |---|---:|---:|---:|---|
-| Claude 3 Opus | 124.71 | 125.63 | −0.92 | yes |
+| Claude 3 Opus | 124.16 | 125.63 | -1.47 | yes |
 | Claude 3.5 Sonnet | 130.00 | 130.00 | 0.00 | yes |
-| Claude 3.5 Sonnet (October 2024) | 133.18 | 133.42 | −0.24 | yes |
-| Claude 3.7 Sonnet | 141.73 | 140.99 | 0.74 | yes |
-| Claude Opus 4 | 144.78 | 142.83 | 1.95 | yes |
-| Claude Opus 4.5 | 152.31 | 151.82 | 0.49 | yes |
-| Claude Opus 4.6 | 157.25 | 156.30 | 0.95 | yes |
-| Claude Opus 4.7 | 160.27 | 157.55 | 2.72 | no |
-| Claude Opus 4.8 | 163.41 | 159.89 | 3.52 | no |
-| Claude Opus 5 | 169.33 | 164.45 | 4.88 | no |
-| Claude Mythos 5.1 / Fable 5.1 | 172.51 | 166.90 | 5.61 | no |
-| Claude Opus 5.5 | 174.56 | 168.36 | 6.20 | no |
+| Claude 3.5 Sonnet (October 2024) | 132.94 | 133.42 | -0.48 | yes |
+| Claude 3.7 Sonnet | 140.47 | 140.99 | -0.52 | yes |
+| Claude Opus 4 | 143.49 | 142.83 | 0.66 | yes |
+| Claude Opus 4.5 | 151.75 | 151.82 | -0.07 | yes |
+| Claude Opus 4.6 | 157.63 | 156.30 | 1.33 | yes |
+| Claude Opus 4.7 | 161.10 | 157.55 | 3.55 | no |
+| Claude Opus 4.8 | 164.40 | 159.89 | 4.51 | no |
+| Claude Opus 5 | 170.73 | 164.45 | 6.28 | no |
+| Claude Mythos 5.1 / Fable 5.1 | 174.58 | 166.90 | 7.68 | no |
+| Claude Opus 5.5 | 177.37 | 168.36 | 9.01 | no |
 
-On Epoch's index Opus 5.5 is 8.1 h (3.8–16.1 h), against 19.9 h on AECI. That gap is the main open question on the chart.
+On Epoch's index Opus 5.5 is 8.1 h (3.8–16.1 h), against 25.4 h on AECI. Neither fit has measured p80s that high to test against.
 
 ## AI 2027 scenario curve
 
@@ -164,18 +185,22 @@ A constant factor is an approximation. The TH1.1 ÷ TH1.0 ratio across 15 models
 |---|---:|---:|---:|
 | Mythos Preview (early), measured | 3.0 ahead | 13.1 ahead to 7.3 behind | 5.3 ahead |
 | GPT-6 Astra, ECI | 4.6 behind | 2.7 ahead to 13.9 behind | 2.7 behind |
-| Mythos Preview, AECI | 10.6 ahead | 17.9 ahead to 2.1 ahead | 12.6 ahead |
-| Mythos 5, AECI | 6.9 ahead | 13.0 ahead to 0.1 behind | 8.7 ahead |
-| Opus 5, AECI | 1.6 ahead | 7.7 ahead to 5.3 behind | 3.4 ahead |
-| Model 2, AECI | 6.9 ahead | 17.9 ahead to 3.4 behind | 8.4 ahead |
-| Mythos 5.1, AECI | 1.0 ahead | 6.7 ahead to 5.4 behind | 2.7 ahead |
-| Opus 5.5, AECI | 1.0 ahead | 6.7 ahead to 5.4 behind | 2.6 ahead |
-| Model 3, AECI | 4.3 ahead | 16.3 ahead to 5.7 behind | 5.7 ahead |
-| Model 4, AECI | 5.9 ahead | 17.9 ahead to 4.0 behind | 7.3 ahead |
+| Mythos Preview, AECI | 13.3 ahead | 23.6 ahead to 2.0 ahead | 15.3 ahead |
+| Mythos 5, AECI | 7.6 ahead | 16.6 ahead to 2.7 behind | 9.4 ahead |
+| Model 2 early, AECI | 6.4 ahead | 15.1 ahead to 3.4 behind | 8.1 ahead |
+| Opus 5, AECI | 2.4 ahead | 11.6 ahead to 7.7 behind | 4.3 ahead |
+| Mythos 5.1, AECI | 2.6 ahead | 10.9 ahead to 6.9 behind | 4.1 ahead |
+| Model 2, AECI | 7.7 ahead | 16.0 ahead to 1.6 behind | 9.3 ahead |
+| Opus 5.5, AECI | 3.3 ahead | 11.4 ahead to 5.9 behind | 4.7 ahead |
+| Mythos 5.2, AECI | 1.0 behind | 7.0 ahead to 9.4 behind | 0.3 ahead |
+| Model 4, AECI | 8.1 ahead | 15.7 ahead to 0.1 ahead | 9.4 ahead |
+| Model 5, AECI | 2.3 ahead | 10.0 ahead to 6.1 behind | 3.7 ahead |
+| Model 6, AECI | 4.1 ahead | 11.3 ahead to 4.1 behind | 5.3 ahead |
+| Model 7, AECI | 6.4 ahead | 14.1 ahead to 1.6 behind | 7.6 ahead |
 
-Mythos Preview's AECI estimate is the one range entirely above the curve, and Mythos 5's only just includes it. Treat the first with some care: METR measured an earlier Mythos Preview snapshot, scoring 3.3 AECI points lower, at 3.1 h against this 5.4 h, and that measured point's range does include the curve.
+The ranges for Mythos Preview and Model 4 lie above the curve, the latter by just one day at the lower bound. That difference is too small to interpret given uncertainty about the conversion. The measured early Mythos Preview range includes the curve.
 
-Public models plot at their public release date, while Models 2 to 4 plot at the date METR shows them reaching most Anthropic employees. Internal models come earlier than public ones, so public points can look further behind the curve than the labs are.
+Task horizons use public dates for named models and first internal deployment dates for numbered models. The AECI view uses internal dates throughout, following Figure 1. For example, Mythos 5.2 plots on September 22 in AECI points and November 9 in task hours.
 
 ## Other evidence checked
 
@@ -203,12 +228,12 @@ The audit (commit `453ed64`) was right about the main problems. Where later anal
 
 ## Limitations
 
-- **Extrapolation.** Astra sits 11 ECI points above the highest calibration model. Opus 5.5 and Model 4 sit 12 and 16 AECI points above theirs. The intervals assume the line keeps holding, and the sensitivity table shows it may not.
+- **Extrapolation.** Astra sits 11 ECI points above the highest calibration model. Opus 5.5 and Model 7 sit 13 and 22 AECI points above theirs. The intervals assume the line keeps holding, and the sensitivity table shows it may not.
 - **METR's measurement limits.** METR treats measurements above 16 h as unreliable, and its horizon page has been marked as no longer actively updated since 2026-09-08. Estimates above 16 h can't currently be confirmed with those tasks.
-- **Benchmark saturation.** METR says Anthropic's internal benchmarks are increasingly saturated: Model 4 scores above 50% on all of those it was tested on. METR finds its acceleration estimate reasonably robust to this, but that is a claim about the trend, not about one model's score. Treat the Model 4 estimate as an indication.
+- **Benchmark saturation.** METR says Anthropic's internal benchmarks are increasingly saturated: Model 4 scores above 50% on all of those it was tested on. METR finds its acceleration estimate reasonably robust to this, but that is a claim about the trend, not about one model's score. The December risk update also reports much lower benchmark information near Model 7 than around AECI 150.
 - **Harness and effort.** Epoch aggregates reasoning settings, so a METR run and an Epoch score may not use the same configuration.
 - **Vendor-run index.** AECI relies mostly on internal benchmarks that outsiders can't inspect.
-- **Assumption behind the AECI ranges.** Treating shared scale movement as absorbed by the calibration rests on three refits. The internal models' own errors are derived rather than published.
+- **Assumption behind the AECI ranges.** The local score errors are approximate and the intervals omit shifts across refits. The 7-model refit comparison shows substantial sensitivity in December.
 - **Few data points.** There are 12 ECI forward tests and 5 for AECI. Neither can establish calibration precisely.
 
 ## Reproducing
@@ -219,7 +244,16 @@ python3 -m venv .venv && .venv/bin/pip install numpy scipy pyyaml
 npm test
 ```
 
-`tests/horizonEstimates.test.js` checks that the JavaScript fits match the pipeline, and it fails if a refresh makes a claim in the chart's caption untrue. To refresh, replace the inputs in `docs/data` and the snapshots in `src/data/metrCalibration.js` and `src/data/aeciCalibration.js`, then rerun.
+The Python analysis reads [the December snapshot](data/aeci-2026-12-04.json) and generates the site data and full results. The tests check the JavaScript fit, model dates, scenario comparisons and crossing months. To independently check all 21 coordinates and rebuild the projection paths, run the following in the same environment.
+
+```bash
+.venv/bin/pip install pymupdf
+curl -fsSL 'https://www.anthropic.com/research/working-papers/2026-04/recursive-self-improvement-and-the-pace-of-ai-progress.pdf' -o /tmp/ai2027-working-paper.pdf
+.venv/bin/python scripts/extract_aeci_paths.py /tmp/ai2027-working-paper.pdf
+npm test
+```
+
+The extraction script checks the source PDF's SHA-256 before using its drawing order. A revised paper needs a fresh review of the figures.
 
 | Input | Source |
 |---|---|
@@ -227,7 +261,8 @@ npm test
 | `metr-task-results-2026-09-07.json.gz`, `metr-task-bootstrap-source.json` | METR's task-level results, with the model mapping |
 | `epoch-eci-draws-2026-11-05.json.gz` | Epoch's ECI scores and 500 posterior draws |
 | `epoch-eci-observations-2026-11-05.json.gz` | Epoch's benchmark parameters and observations |
-| `aeci-fits.json` | AECI scores from three Anthropic fits, with links |
+| `aeci-fits.json` | Earlier July, September and October AECI fits used for sensitivity checks |
+| `aeci-2026-12-04.json` | December scores, dates, calibration matches and local uncertainty estimates |
 
 ## Sources
 

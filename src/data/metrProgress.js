@@ -74,7 +74,8 @@ export const buildDanielCurveForViewport = ({ xMin, xMax, yMinLog, yMaxLog }, st
   });
 };
 
-export const TODAY_REFERENCE_DATE = calibration.asOf;
+export const TODAY_REFERENCE_DATE = estimates.asOf;
+export const EPOCH_REFERENCE_DATE = calibration.asOf;
 
 // Opens on the period that matters; the view can still pan and zoom beyond it.
 export const METR_PROGRESS_DOMAIN = {

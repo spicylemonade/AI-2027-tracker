@@ -1,4 +1,4 @@
-"""Reproduces every number behind the task-horizon chart. See docs/methodology.md.
+"""Reproduces the task-horizon estimates and comparisons. See docs/methodology.md.
 
 Inputs are frozen snapshots in docs/data. Writes docs/data/horizon-analysis.json and
 src/data/horizonEstimates.js. Needs numpy, scipy and pyyaml:
@@ -22,7 +22,8 @@ from scipy.special import expit
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "docs/data"
 SEED = 20261105
-AS_OF = "2026-11-05"
+AECI = json.loads((DATA / "aeci-2026-12-04.json").read_text())
+AS_OF = AECI["published"]
 AI_2027_PUBLISHED = "2025-04-03"
 LEVEL = 0.90
 
@@ -37,13 +38,10 @@ JOIN = {
     "claude_opus_4_5_inspect": "Claude Opus 4.5", "gpt_5_2": "GPT-5.2",
     "claude_opus_4_6_inspect": "Claude Opus 4.6", "gemini_3_1_pro": "Gemini 3.1 Pro", "gpt_5_4": "GPT-5.4",
 }
-AECI_METR_IDS = {
-    "Claude 3 Opus": "claude_3_opus_inspect", "Claude 3.5 Sonnet": "claude_3_5_sonnet_20240620_inspect",
-    "Claude 3.5 Sonnet (October 2024)": "claude_3_5_sonnet_20241022_inspect",
-    "Claude 3.7 Sonnet": "claude_3_7_sonnet_inspect", "Claude Opus 4": "claude_4_opus_inspect",
-    "Claude Opus 4.5": "claude_opus_4_5_inspect", "Claude Opus 4.6": "claude_opus_4_6_inspect",
-}
-MYTHOS_EARLY_AECI = 162.35
+AECI_METR_IDS = {m["model"]: m["metrId"] for m in AECI["models"] if "metrId" in m}
+MYTHOS_EARLY = "Claude Mythos Preview (early)"
+# The historical sensitivity check uses the seven models present in every refit.
+COMMON_MODELS = [m for m in AECI_METR_IDS if m != MYTHOS_EARLY]
 # Chosen before looking at results. SWE follows Epoch's published domain list, as far as those
 # benchmarks are in the general fit. AGENTIC adds other long-running autonomous-work benchmarks.
 SWE = {"PostTrainBench", "ExploitBench", "FrontierCode", "Terminal Bench", "Surface Evolver Bench",
@@ -229,10 +227,10 @@ beta_q, p_q = nested(np.c_[one, xc, xc**2])
 beta_v, p_v = nested(np.c_[one, xc, is_a, is_g])
 beta_d, p_d = nested(np.c_[one, xc, T - T.mean()])
 # Mythos Preview (early) has no Epoch ECI; interpolate one from the AECI/ECI gap of its Claude neighbors.
-oct_fit = aeci_fits["October (METR assessment, Haiku 5.5 card fit)"]["scores"]
-a47, a48 = 160.27, 163.41
+scores = {m["model"]: m["aeci"] for m in AECI["models"]}
+a47, a48 = (AECI["opusForInterpolation"][m] for m in ["Claude Opus 4.7", "Claude Opus 4.8"])
 e47, e48 = epoch["Claude Opus 4.7"]["eci"], epoch["Claude Opus 4.8"]["eci"]
-bridged = e47 + (MYTHOS_EARLY_AECI - a47) * (e48 - e47) / (a48 - a47)
+bridged = e47 + (scores[MYTHOS_EARLY] - a47) * (e48 - e47) / (a48 - a47)
 mythos_p80 = p80_hours("claude_mythos_preview_early_inspect")
 fb = ols(np.r_[X, bridged], np.r_[Y, math.log(mythos_p80)])
 xb, yb = np.r_[X, bridged], np.r_[Y, math.log(mythos_p80)]
@@ -302,39 +300,9 @@ for n in ["GPT-6 Astra", "Claude Opus 5.5"]:
 results["frontierBenchmarkCoverage"] = frontier
 
 # 5. AECI estimates. Same-fit calibration on Claude models with a published p80.
-oct_scores = {**oct_fit}
-ax = np.array([oct_scores[m] for m in AECI_METR_IDS] + [MYTHOS_EARLY_AECI])
-ay = np.log([p80_hours(k) for k in AECI_METR_IDS.values()] + [mythos_p80])
+ax = np.array([scores[m] for m in AECI_METR_IDS])
+ay = np.log([p80_hours(k) for k in AECI_METR_IDS.values()])
 AFIT = ols(ax, ay)
-# Anthropic's "local" 95% ranges (Opus 5.5 card) are each model's own error once the whole frontier's
-# shared movement is removed; refits show that shared movement barely affects p80.
-sept_fit = aeci_fits["September (Opus 5.5 system card)"]
-oct_ranges = aeci_fits["October (METR assessment, Haiku 5.5 card fit)"]["globalRanges"]
-AECI_DATES = aeci_fits["October (METR assessment, Haiku 5.5 card fit)"]["dates"]
-
-
-def local_sd(model):
-    low, high = sept_fit["localRanges"][model]
-    return (high - low) / (2 * 1.96)
-
-
-LOCAL_SD = local_sd("Claude Opus 5.5")
-
-
-# Internal models have no local range, and Model 4 rests on 15 benchmarks against Opus 5.5's 43. METR's
-# figure gives only a 95% global range for each. Remove the shared part, taken as Opus 5.5's global
-# range less its local range, one side at a time.
-def internal_sd(model):
-    score, (low, high) = oct_scores[model], oct_ranges[model]
-    opus, (global_low, global_high), (local_low, local_high) = (
-        sept_fit["scores"]["Claude Opus 5.5"], sept_fit["globalRanges"]["Claude Opus 5.5"], sept_fit["localRanges"]["Claude Opus 5.5"])
-    shared_below = (opus - global_low) ** 2 - (opus - local_low) ** 2
-    shared_above = (global_high - opus) ** 2 - (local_high - opus) ** 2
-    return (math.sqrt((score - low) ** 2 - shared_below) / 1.96, math.sqrt((high - score) ** 2 - shared_above) / 1.96)
-
-
-MODEL_4 = "Anthropic Model 4 (internal)"
-SCORE_SD = {m: internal_sd(m) if m in oct_ranges else (local_sd(m), local_sd(m)) for m in AECI_DATES}
 
 
 def aeci_interval(label, score, sd, k=40000):
@@ -347,18 +315,24 @@ def aeci_interval(label, score, sd, k=40000):
 
 
 aeci_estimates = {}
-for model, sd in SCORE_SD.items():
-    x = oct_scores[model]
+for row in AECI["models"]:
+    if "localError" not in row:
+        continue
+    # Only widths come from the later risk update. All scores use the paper's December 4 fit.
+    model, x = row["model"], row["aeci"]
+    sd = [side / 1.96 for side in row["localError"]]
     low, high = aeci_interval(model, x, sd)
-    aeci_estimates[model] = {"aeci": x, "date": AECI_DATES[model], "hours": float(np.exp(predict(AFIT, x))), "low": low, "high": high, "scoreSd": sd}
+    aeci_estimates[model] = {"aeci": x, "date": row.get("publicDate", row["internalDate"]),
+                             "hours": float(np.exp(predict(AFIT, x))), "low": low, "high": high, "scoreSd": sd}
 across = {}
+aeci_fits["December (Anthropic Institute Working Paper 2026-04)"] = {"scores": scores}
 for label, fit in aeci_fits.items():
-    f = ols([fit["scores"][m] for m in AECI_METR_IDS], np.log([p80_hours(k) for k in AECI_METR_IDS.values()]))
+    f = ols([fit["scores"][m] for m in COMMON_MODELS], np.log([p80_hours(AECI_METR_IDS[m]) for m in COMMON_MODELS]))
     across[label] = {"slope": f["slope"], "rSquared": f["rSquared"],
                      "hours": {m: float(np.exp(predict(f, fit["scores"][m]))) for m in ["Claude Mythos 5", "Claude Opus 5", "Claude Opus 5.5"] if m in fit["scores"]},
                      "scores": {m: fit["scores"][m] for m in ["Claude Opus 5", "Claude Opus 5.5"] if m in fit["scores"]}}
-same7 = list(AECI_METR_IDS)
-a7 = np.array([oct_scores[m] for m in same7])
+same7 = COMMON_MODELS
+a7 = np.array([scores[m] for m in same7])
 e7 = np.array([epoch[m]["eci"] for m in same7])
 y7 = np.log([p80_hours(AECI_METR_IDS[m]) for m in same7])
 f7 = ols(a7, y7)
@@ -368,15 +342,12 @@ for i in range(3, len(ax)):
     f = ols(ax[:i], ay[:i])
     half = stats.t.ppf(0.5 + LEVEL / 2, f["n"] - 2) * prediction_se(f, ax[i])
     afwd.append({"actualOverPredicted": float(np.exp(ay[i] - predict(f, ax[i]))), "inside": bool(abs(ay[i] - predict(f, ax[i])) <= half)})
-known = {**oct_scores, "Claude Opus 4.7": a47, "Claude Opus 4.8": a48, "Claude Fable 5.1": oct_scores["Claude Mythos 5.1"]}
+known = {**scores, "Claude Opus 4.7": a47, "Claude Opus 4.8": a48, "Claude Fable 5.1": scores["Claude Mythos 5.1"]}
 gaps = [{"model": m, "aeci": known[m], "eci": epoch[m]["eci"], "gap": known[m] - epoch[m]["eci"]}
         for m in same7 + ["Claude Opus 4.7", "Claude Opus 4.8", "Claude Opus 5", "Claude Fable 5.1", "Claude Opus 5.5"]]
 results["aeci"] = {
-    "fit": AFIT, "estimates": aeci_estimates, "opus55LocalSd": LOCAL_SD,
-    "model4WithFullMetrRange": aeci_interval("Model 4, whole METR range", oct_scores[MODEL_4],
-                                             ((oct_scores[MODEL_4] - oct_ranges[MODEL_4][0]) / 1.96, (oct_ranges[MODEL_4][1] - oct_scores[MODEL_4]) / 1.96)),
-    "model4UsingOpus55Error": aeci_interval("Model 4, Opus 5.5 error", oct_scores[MODEL_4], (LOCAL_SD, LOCAL_SD)), "acrossFits": across, "aeciMinusEci": gaps,
-    "predictedMythosEarlyFromEarlierModels": float(np.exp(predict(f7, MYTHOS_EARLY_AECI))), "measuredMythosEarly": mythos_p80,
+    "fit": AFIT, "estimates": aeci_estimates, "acrossFits": across, "aeciMinusEci": gaps,
+    "predictedMythosEarlyFromEarlierModels": float(np.exp(predict(f7, scores[MYTHOS_EARLY]))), "measuredMythosEarly": mythos_p80,
     "headToHeadSameSevenClaudeModels": {
         "aeci": {"rSquared": f7["rSquared"], "looFactor": loo_factor(a7, y7)},
         "epochEci": {"rSquared": e7f["rSquared"], "looFactor": loo_factor(e7, y7), "opus55Hours": float(np.exp(predict(e7f, epoch["Claude Opus 5.5"]["eci"])))},
@@ -498,6 +469,8 @@ results = round_floats(results)
 (DATA / "horizon-analysis.json").write_text(json.dumps(results, indent=2) + "\n")
 site = {
     "asOf": AS_OF, "level": LEVEL,
+    "aeciSource": {k: AECI[k] for k in ("asOf", "published", "url", "blog", "riskUpdate", "kaplan")},
+    "aeciModels": [{k: v for k, v in row.items() if k != "localError"} for row in AECI["models"]],
     "eci": {k: {x: results["eci"]["estimates"][k][x] for x in ("hours", "low", "high")} for k in ["GPT-6 Astra"]},
     "aeci": {k: {x: results["aeci"]["estimates"][k][x] for x in ("hours", "low", "high")} for k in results["aeci"]["estimates"]},
     "backtest": {"tests": results["backtest"]["tests"], "coverage": results["backtest"]["eci"]["coverageMonteCarlo"], "rmseFactor": results["backtest"]["eci"]["rmseFactor"]},

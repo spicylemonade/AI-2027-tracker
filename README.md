@@ -2,7 +2,7 @@
 
 This project is a React application built with Vite to track predictions from the AI 2027 scenario.
 
-The task-horizon chart's sources, fits, validation, and limitations are documented in [docs/methodology.md](docs/methodology.md). `scripts/horizon_analysis.py` reproduces its numbers from the frozen inputs in `docs/data`.
+[Task horizons](https://ai2027tracker.com/#horizons) compares METR measurements and estimates with the AI 2027 scenario. [AECI to 300](https://ai2027tracker.com/#aeci) shows the underlying Claude scores and Anthropic Institute projections. The [methodology](docs/methodology.md) covers sources, calibration, limitations and how to reproduce both views.
 
 ## Prerequisites
 

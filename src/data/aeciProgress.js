@@ -1,31 +1,46 @@
-import aeci from './aeciCalibration.js';
+import paths from './aeciPaths.js';
 import estimates from './horizonEstimates.js';
 import { fitLogHorizon, predictHorizon } from './metrFit.js';
 import { PUBLISHED_METR_P80_POINTS } from './metrProgress.js';
 
-export const AECI_SOURCE = aeci;
-export const AECI_CALIBRATION_POINTS = aeci.models.filter(p => p.metrId).map(p => ({
+// All scores use the paper's December 4 fit. A new fit changes the historical scores too.
+export const AECI_MODELS = estimates.aeciModels.map(p => ({
+  ...p,
+  approximate: true,
+  aeciSource: 'digitized',
+  label: p.model.replace(/^(Claude |Anthropic )/, '').replace(' (internal)', ''),
+  note: p.model === 'Claude Mythos 5.2' ? 'A later snapshot of METR’s Model 3.' : '',
+}));
+export const AECI_SOURCE = { ...estimates.aeciSource, models: AECI_MODELS };
+export const AECI_CALIBRATION_POINTS = AECI_MODELS.filter(p => p.metrId).map(p => ({
   ...p,
   eci: p.aeci, // fitLogHorizon's numerical input; the public scale is AECI.
   hours: PUBLISHED_METR_P80_POINTS.find(m => m.id === p.metrId).hours,
 }));
 export const AECI_FIT = fitLogHorizon(AECI_CALIBRATION_POINTS);
-
-const aeciDisplay = {
-  'Claude Mythos Preview': { label: 'Mythos Preview', labelDx: -80, labelDy: -1, note: ' METR measured an earlier snapshot at 3.1 h.' },
-  'Claude Mythos 5': { label: 'Mythos 5', labelDx: -48, labelDy: -2 },
-  'Claude Opus 5': { label: 'Opus 5', labelDx: -22, labelDy: -8 },
-  'Claude Mythos 5.1': { label: 'Mythos 5.1', labelDx: 8, labelDy: 9 },
-  'Anthropic Model 2 (internal)': { label: 'Model 2', labelDx: -43, labelDy: 1 },
-  'Claude Opus 5.5': { label: 'Opus 5.5', labelDx: 10, labelDy: 6 },
-  'Anthropic Model 3 (internal)': { label: 'Model 3', labelDx: -43, labelDy: 2 },
-  'Anthropic Model 4 (internal)': { label: 'Model 4', labelDx: -43, labelDy: -2 },
-};
-export const AECI_EXTRAPOLATED_P80_POINTS = aeci.models.filter(p => aeciDisplay[p.model]).map(p => ({
+export const AECI_EXTRAPOLATED_P80_POINTS = AECI_MODELS.filter(p => p.internal || p.publicDate).map(p => ({
   ...p,
-  ...aeciDisplay[p.model],
-  id: `${p.model.toLowerCase().replaceAll(' ', '-')}-aeci`,
+  releaseDate: p.publicDate ?? p.internalDate,
   hours: predictHorizon(AECI_FIT, p.aeci),
   low: estimates.aeci[p.model].low,
   high: estimates.aeci[p.model].high,
 }));
+
+// Figure 2. Paths are [date, AECI] vertices, not extrapolations from our horizon fit.
+// The paper reports the pooled median crossing month, not a pooled trajectory.
+export const AECI_BASELINE = { month: '2028-06', share: 69, cases: 216 };
+export const AECI_MEDIANS = [
+  { id: 'rising', label: 'Rising compute elasticity', share: 94, cases: 108, ...paths.rising },
+  { id: 'constant', label: 'Constant compute elasticity', share: 44, cases: 108, ...paths.constant },
+];
+export const AECI_UNEVEN = [
+  { id: 'slow2', label: '2% slow', points: paths.slow2 },
+  { id: 'slow10', label: '10% slow', points: paths.slow10 },
+  { id: 'hardest2', label: 'Hardest 2% slow', points: paths.hardest2 },
+];
+
+// Figure 2 extends the fitted trend at the date of Model 7, slightly below its score.
+export const AECI_PACE = { id: 'pace', label: '2026 pace', points: paths.pace };
+
+export const aeciLogHours = score => (AECI_FIT.intercept + AECI_FIT.slope * score) / Math.LN10;
+export const aeciFromLogHours = log => (log * Math.LN10 - AECI_FIT.intercept) / AECI_FIT.slope;

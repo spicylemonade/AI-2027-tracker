@@ -4,7 +4,7 @@ import calibration from '../src/data/metrCalibration.js';
 import { fitLogHorizon, predictHorizon } from '../src/data/metrFit.js';
 import {
   ECI_CALIBRATION_POINTS, ECI_EXTRAPOLATED_P80_POINTS, ECI_FIT,
-  METR_PROGRESS_SNAPSHOT, PUBLISHED_METR_P80_POINTS, TODAY_REFERENCE_DATE,
+  METR_PROGRESS_SNAPSHOT, PUBLISHED_METR_P80_POINTS, TODAY_REFERENCE_DATE, EPOCH_REFERENCE_DATE,
 } from '../src/data/metrProgress.js';
 
 const close = (actual, expected, tolerance = 1e-10) =>
@@ -46,7 +46,8 @@ test('calibration uses unique, explicit model matches from a single Epoch snapsh
   for (const p of ECI_CALIBRATION_POINTS) {
     assert.equal(p.eci, calibration.epoch.find(row => row.model === p.epochModel).eci);
   }
-  assert.equal(TODAY_REFERENCE_DATE, calibration.asOf);
+  assert.equal(EPOCH_REFERENCE_DATE, calibration.asOf);
+  assert.ok(EPOCH_REFERENCE_DATE <= TODAY_REFERENCE_DATE);
 });
 
 test('current fit matches an independent Python calculation', () => {

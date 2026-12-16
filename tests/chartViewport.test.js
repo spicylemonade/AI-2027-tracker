@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { buildDateTicks, buildHorizonTicks, panViewport, wheelViewport, zoomViewport } from '../src/data/chartViewport.js';
+import { buildDateTicks, buildHorizonTicks, buildScoreTicks, panViewport, wheelViewport, zoomViewport } from '../src/data/chartViewport.js';
 import { METR_PROGRESS_DOMAIN } from '../src/data/metrProgress.js';
 
 const initial = {
@@ -72,4 +72,9 @@ test('date and log-axis ticks follow the view into future dates and finer scales
   assert.ok(buildDateTicks(Date.parse('2030-01-01'), Date.parse('2040-01-01')).some(t => t.label === '2030'));
   const ticks = buildHorizonTicks(5, 10);
   assert.ok(ticks.length > 1 && ticks.every(t => t.hours >= 1e5 && t.hours <= 1e10));
+});
+
+test('the AECI scale marks 300 and adapts to the 2026 close-up', () => {
+  assert.deepEqual(buildScoreTicks(110, 325, 11), [120, 140, 160, 180, 200, 220, 240, 260, 280, 300, 320]);
+  assert.deepEqual(buildScoreTicks(150, 198, 11), [150, 155, 160, 165, 170, 175, 180, 185, 190, 195]);
 });
