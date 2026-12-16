@@ -4,13 +4,10 @@
     <meta charset="utf-8">
     <title>AI 2027 Tracker - Redirecting...</title>
     <script type="text/javascript">
-      var l = window.location;
-      l.replace(
-        l.protocol + '//' + l.hostname + (l.port ? ':' + l.port : '') +
-        '/?p=' + l.pathname.split('/').slice(1).join('/').replace(/&/g, '~and~') +
-        (l.search ? '&q=' + l.search.slice(1).replace(/&/g, '~and~') : '') +
-        l.hash
-      );
+      // Keep the query flat so the router can remove p and forward the original filters.
+      const params = new URLSearchParams(window.location.search);
+      params.set('p', window.location.pathname.slice(1));
+      window.location.replace('/?' + params.toString() + window.location.hash);
     </script>
   </head>
   <body>
