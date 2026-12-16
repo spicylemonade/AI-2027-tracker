@@ -20,3 +20,27 @@ test('status labels agree with scores', () => {
   };
   for (const p of scored) assert.ok(allowed[p.status]?.includes(p.accuracyScore), `${p.id}: ${p.status} at ${p.accuracyScore}`);
 });
+
+const year = predictions.filter(p => p.timelineSegment.endsWith('2026'));
+
+test('the December review covers all 43 entries and respects the mid-2027 deadline', () => {
+  assert.equal(year.length, 43);
+  assert.deepEqual(year.filter(p => p.accuracyScore === null).map(p => p.id), ['P056']);
+  assert.match(year.find(p => p.id === 'P056').predictedDate, /Mid 2027/);
+  for (const p of year) {
+    assert.ok(p.lastEvaluated >= '2026-12-15', p.id);
+    assert.equal(p.lastEvaluated, p.analystCommentary.at(-1).date, p.id);
+    assert.ok(p.supportingEvidence.length && p.actualOutcome && p.qualitativeAccuracy, p.id);
+  }
+});
+
+test('the DC march is scored against a single city, and the year-end numbers are provisional', () => {
+  const dc = year.find(p => p.id === 'P071');
+  assert.equal(dc.accuracyScore, 20);
+  assert.equal(dc.status, 'Inaccurate / Debunked');
+  assert.match(dc.actualOutcome, /17 cities/);
+  assert.ok(dc.supportingEvidence.some(e => e.url === 'https://aitreatymarch.org/press/'));
+  for (const p of year.filter(p => ['End of 2026', '2026'].includes(p.predictedDate) || ['P060', 'P071'].includes(p.id))) {
+    if (p.lastEvaluated < '2027-01-01') assert.ok(p.provisional, p.id);
+  }
+});

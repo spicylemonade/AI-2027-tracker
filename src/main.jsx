@@ -1,7 +1,7 @@
 import './index.css';
 import React, { useState, useEffect, useMemo, useRef, forwardRef, createContext, useContext } from 'react';
 import ReactDOM from 'react-dom/client';
-import { BrowserRouter, Routes, Route, useNavigate, useParams, useLocation } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, useNavigate, useParams, useLocation, useSearchParams, Link } from 'react-router-dom';
 import predictionsData from './data/predictions.json';
 import blogPostsData from './data/blogPosts.json';
 import {
@@ -67,7 +67,7 @@ const formatDate = (dateString) => {
   if (!dateString) return 'N/A';
   // Handle potential date formats gracefully
   try {
-  return new Date(dateString).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+    return new Date(dateString).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
   } catch (e) {
     return dateString; // Return original string if parsing fails
   }
@@ -412,7 +412,7 @@ const TimelinePredictionCard = ({ prediction }) => {
         </span>
         {prediction.accuracyScore !== null && (
           <span className={`ml-1.5 inline-flex items-center rounded-full px-2 py-0.5 sm:px-2.5 sm:py-1 !text-xs font-semibold border bg-indigo-100 dark:bg-indigo-700/30 text-indigo-700 dark:text-indigo-300 border-indigo-300 dark:border-indigo-600`}>
-            Acc: {prediction.accuracyScore}%
+            {prediction.accuracyScore}%{prediction.provisional && ' · provisional'}
           </span>
         )}
          <button 
@@ -445,7 +445,7 @@ const PredictionCard = ({ prediction }) => {
           </span>
           {prediction.accuracyScore !== null && (
             <span className="inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-medium border border-[#d2d2d7] dark:border-[#38383d] text-[#86868b]">
-              {prediction.accuracyScore}%
+              {prediction.accuracyScore}%{prediction.provisional && ' · provisional'}
             </span>
           )}
         </div>
@@ -954,10 +954,12 @@ const HomePage = ({ predictions, posts }) => {
   const { activeColors, isDarkMode } = useTheme();
   const navigate = useNavigate();
 
-  const recentlyEvaluated = predictions
-    .filter(p => p.lastEvaluated && p.timelineSegment?.includes('2026'))
-    .sort((a, b) => new Date(b.lastEvaluated) - new Date(a.lastEvaluated))
-    .slice(0, 3);
+  const year = predictions.filter(p => p.timelineSegment?.endsWith('2026'));
+  const reviewedOn = year.map(p => p.lastEvaluated).sort().at(-1);
+  const scored = year.filter(p => Number.isFinite(p.accuracyScore));
+  const yearAverage = scored.length ? Math.round(scored.reduce((sum, p) => sum + p.accuracyScore, 0) / scored.length) : 0;
+  const provisional = scored.filter(p => p.provisional).length;
+  const highlights = ['P071', 'P065', 'P060'].map(id => year.find(p => p.id === id)).filter(Boolean);
 
   const totalPredictions = predictions.length;
   const evaluatedPredictionsCount = predictions.filter(p => p.status !== null && p.status !== 'Pending Evaluation' && p.status !== 'Too Early to Tell / Not Yet Assessable').length;
@@ -1019,15 +1021,21 @@ const HomePage = ({ predictions, posts }) => {
 
       <ProgressChart />
 
-      {/* RECENTLY EVALUATED */}
-      <section className="mb-16">
-        <h3 className={`text-lg font-semibold tracking-tight ${activeColors.textPrimary} mb-5`}>
-          Recently evaluated
-        </h3>
+      <section id="2026" className="mb-16 scroll-mt-20">
+        <div className="flex items-baseline justify-between gap-3 mb-2">
+          <h3 className="text-lg font-semibold tracking-tight">2026 review</h3>
+          <Link className={`text-[13px] font-medium ${activeColors.accentGreen} hover:underline`} to="/predictions?q=2026">
+            All {year.length} predictions &rarr;
+          </Link>
+        </div>
+        <p className="mb-5 text-[13px] leading-relaxed text-neutral-600 dark:text-neutral-400">
+          As of {formatDate(reviewedOn)}, {scored.length} scored predictions average{' '}
+          <strong className={activeColors.textPrimary}>{yearAverage}%</strong>. {provisional} scores are provisional.
+          The <Link className="underline underline-offset-2" to="/prediction/P056">predicted merger of Chinese AI labs</Link>{' '}
+          remains unscored because its deadline is mid-2027.
+        </p>
         <div className="grid gap-4 md:grid-cols-3">
-          {recentlyEvaluated.map((item) => (
-            <PredictionCard key={item.id} prediction={item} />
-          ))}
+          {highlights.map(item => <PredictionCard key={item.id} prediction={item} />)}
         </div>
       </section>
 
@@ -1052,8 +1060,7 @@ const HomePage = ({ predictions, posts }) => {
 };
 
 const TimelinePage = ({ predictions, orderedTimelineSegments }) => {
-    const { activeColors, isDarkMode } = useTheme();
-    const navigate = useNavigate();
+    const { activeColors } = useTheme();
 
     const predictionsBySegment = useMemo(() => {
         const grouped = {};
@@ -1136,9 +1143,9 @@ const TimelinePage = ({ predictions, orderedTimelineSegments }) => {
 };
 
 const AllPredictionsPage = ({ predictions, orderedTimelineSegments }) => {
-  const { activeColors, isDarkMode } = useTheme();
-  const navigate = useNavigate();
-  const [searchTerm, setSearchTerm] = useState('');
+  const { activeColors } = useTheme();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const searchTerm = searchParams.get('q') || '';
   const [statusFilter, setStatusFilter] = useState('');
   const [categoryFilter, setCategoryFilter] = useState('');
   const [sortBy, setSortBy] = useState('predictedDate'); // Default sort
@@ -1214,7 +1221,7 @@ const AllPredictionsPage = ({ predictions, orderedTimelineSegments }) => {
                 placeholder="Search predictions…"
                 className="pl-10 !py-2" // Ensure consistent height with selects
                 value={searchTerm}
-                onChange={e => setSearchTerm(e.target.value)}
+                onChange={e => setSearchParams(e.target.value ? { q: e.target.value } : {}, { replace: true })}
               />
             </div>
             {/* Using Input component with 'as="select"' for consistent styling */}
@@ -1282,13 +1289,13 @@ const PredictionDetailPage = ({ predictions }) => {
         <CardHeader>
           <CardDescription className="text-xs">{prediction.predictedDate} - From: "{prediction.originalScenario}"</CardDescription>
           <CardTitle className="text-2xl sm:text-3xl mt-1">{prediction.text}</CardTitle>
-          <div className="mt-3.5">
+          <div className="mt-3.5 flex flex-wrap gap-2">
             <span className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold border ${getStatusClasses(prediction.status, isDarkMode)}`}>
               Status: {prediction.status || 'Pending'}
             </span>
             {prediction.accuracyScore !== null && (
-              <span className={`ml-2 inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold border bg-indigo-100 text-indigo-700 border-indigo-300`}>
-                Accuracy Score: {prediction.accuracyScore}%
+              <span className="inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold border bg-indigo-100 text-indigo-700 border-indigo-300 dark:bg-indigo-700/30 dark:text-indigo-300 dark:border-indigo-600">
+                {prediction.provisional ? 'Provisional score' : 'Accuracy score'} · {prediction.accuracyScore}%
               </span>
             )}
           </div>
@@ -1496,6 +1503,8 @@ const AppContent = () => {
   useEffect(() => {
     if (location.pathname === '/' && ['#aeci', '#horizons'].includes(location.hash)) {
       document.getElementById('progress')?.scrollIntoView();
+    } else if (location.pathname === '/' && location.hash === '#2026') {
+      document.getElementById('2026')?.scrollIntoView();
     } else {
       window.scrollTo(0, 0);
     }

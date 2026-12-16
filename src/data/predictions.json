@@ -1406,9 +1406,13 @@
     "timelineSegment": "Early 2026",
     "status": "Confirmed Accurate",
     "accuracyScore": 100,
-    "qualitativeAccuracy": "Accurate. Anthropic explicitly says Claude Mythos Preview is used heavily within Anthropic for coding, data generation, and other agentic use cases, and that it is widely deployed across R&D. OpenAI likewise describes GPT-5.4/Codex as a flagship agentic coding workflow used across internal teams. This is exactly the keep-deploying-the-improving-Agent-1-internally dynamic.",
-    "actualOutcome": "Frontier labs are extensively using stronger internal or research-preview systems for coding, research, and operational work rather than keeping frontier capability purely in public chat products.",
+    "qualitativeAccuracy": "Frontier labs used their own improving models in research during the first part of 2026.",
+    "actualOutcome": "Anthropic reported widespread internal use of Mythos Preview in April. OpenAI subsequently documented researchers using Codex, ChatGPT and its API across the development cycle.",
     "supportingEvidence": [
+      {
+        "text": "OpenAI\u2019s November study of how coding agents changed research",
+        "url": "https://openai.com/index/research-acceleration-jagged-frontier/"
+      },
       {
         "text": "Anthropic: Alignment Risk Update - Claude Mythos Preview",
         "url": "https://www.anthropic.com/claude-mythos-preview-risk-report"
@@ -1422,11 +1426,15 @@
         "url": "https://openai.com/business/guides-and-resources/how-openai-uses-codex/"
       }
     ],
-    "lastEvaluated": "2026-04-10",
+    "lastEvaluated": "2026-12-15",
     "analystCommentary": [
       {
         "date": "2026-04-10",
         "comment": "Internal deployment is no longer speculative; labs now openly discuss using frontier agents inside R&D and engineering."
+      },
+      {
+        "date": "2026-12-15",
+        "comment": "The April evidence establishes timing. The November OpenAI study confirms continued use and separates adoption from its effect on research speed."
       }
     ]
   },
@@ -1444,9 +1452,21 @@
     "timelineSegment": "Early 2026",
     "status": "Partially Accurate",
     "accuracyScore": 80,
-    "qualitativeAccuracy": "Partly supported at one lab, and later than the scenario's early-2026 date. METR's September summary quoted a preliminary estimate of about 1.5x overall acceleration in capabilities due to AI, with perhaps a 30% chance of 2x. Its November 5 assessment concludes that Anthropic is likely improving capabilities on well-specified tasks at around twice its March 2024 to October 2025 rate, with AECI growth at 1.9x (95% CI 1.5 to 2.8x), and guesses that about 80% of the current acceleration is due to AI. That works out to roughly 1.8x from AI by October 2026. METR also says non-AI factors likely influenced the late-2025 acceleration, so 1.5x probably came later than early 2026. METR's comparison across methods runs from 0.99x to 1.90x, with the top of that range coming from AECI on Anthropic's own models at internal release dates.",
-    "actualOutcome": "METR estimates roughly 2x overall at Anthropic as of October 2026 and would not be surprised by 1.3x or 3x. Anthropic's August Risk Report found no sustained AI-attributable 2x, and METR says that report understates the acceleration. Across all developers' public models, the acceleration is closer to 1.4x. Anthropic redacted most of the evidence METR found most informative. In August, AI Futures estimated overall AI R&D uplift at 1.2 to 1.26x, against the 1.5x its scenario had for the end of April 2026.",
+    "qualitativeAccuracy": "The strongest evidence for a 50% research speedup arrived later in 2026. It covers overall capabilities progress at one lab, a broader measure than algorithmic progress alone.",
+    "actualOutcome": "AI Futures interpreted METR\u2019s assessment as roughly 1.7 times the previous pace attributable to AI in November, compared with a much less certain estimate around 1.2 times in May. Anthropic\u2019s December assessment also credits AI for much of the sustained acceleration.",
     "supportingEvidence": [
+      {
+        "text": "AI Futures Project\u2019s revised estimates of research acceleration",
+        "url": "https://blog.aifutures.org/p/q35-timelines-update-looks-like-the"
+      },
+      {
+        "text": "Anthropic\u2019s December assessment of research acceleration and security",
+        "url": "https://www.anthropic.com/news/risk-report-updates"
+      },
+      {
+        "text": "OpenAI\u2019s November study of how coding agents changed research",
+        "url": "https://openai.com/index/research-acceleration-jagged-frontier/"
+      },
       {
         "text": "Anthropic: How AI Is Transforming Work at Anthropic",
         "url": "https://www.anthropic.com/research/how-ai-is-transforming-work-at-anthropic"
@@ -1480,7 +1500,7 @@
         "url": "https://blog.aifutures.org/p/q25-2026-timelines-update-uplift"
       }
     ],
-    "lastEvaluated": "2026-11-05",
+    "lastEvaluated": "2026-12-15",
     "analystCommentary": [
       {
         "date": "2026-04-10",
@@ -1493,6 +1513,10 @@
       {
         "date": "2026-11-05",
         "comment": "Score stays at 80. An earlier version of this entry moved it to 85, which leaned too heavily on the top of METR's range. This is the first independent, high-access estimate of the number the scenario predicted, and the 1.8x is our arithmetic from METR's 2x and 80%. But METR's methods run from 0.99x to 1.90x, AI Futures' own August estimate was 1.2 to 1.26x, and the result covers one lab, arrives months after the predicted date, measures capabilities rather than algorithmic progress alone, and could partly reflect benchmark overfitting."
+      },
+      {
+        "date": "2026-12-15",
+        "comment": "The timing warrants partial credit. Twice the historical rate of progress and twice the rate caused by AI are different claims. OpenAI also separates research activity from capability gains."
       }
     ]
   },
@@ -1508,9 +1532,13 @@
     "timelineSegment": "Early 2026",
     "status": "Confirmed Accurate",
     "accuracyScore": 100,
-    "qualitativeAccuracy": "Accurate. By April 2026 several publicly released systems clearly exceed the Agent-0 tier implied by late-2025 public frontier models. GPT-5.4, Claude Opus 4.6, GPT-5.3-Codex, and other top public systems post stronger results on coding, computer use, search, or general-capability composites than the best public systems of 2025.",
-    "actualOutcome": "The public frontier is now multi-polar: OpenAI, Anthropic, and other leading labs all have public models that look at least Agent-0-class and in several dimensions comfortably above it.",
+    "qualitativeAccuracy": "Several publicly available systems reached or surpassed the late-2025 frontier in early 2026.",
+    "actualOutcome": "GPT-5.4 and Claude Opus 4.6 improved on earlier systems in coding and computer use. Google\u2019s Gemini 3.1 Pro also competed on reasoning and science tasks.",
     "supportingEvidence": [
+      {
+        "text": "Stanford\u2019s 2026 AI Index on technical performance",
+        "url": "https://hai.stanford.edu/ai-index/2026-ai-index-report/technical-performance"
+      },
       {
         "text": "OpenAI: Introducing GPT-5.4",
         "url": "https://openai.com/index/introducing-gpt-5-4/"
@@ -1524,11 +1552,15 @@
         "url": "https://epoch.ai/eci"
       }
     ],
-    "lastEvaluated": "2026-04-10",
+    "lastEvaluated": "2026-12-15",
     "analystCommentary": [
       {
         "date": "2026-04-10",
         "comment": "The competition piece has clearly arrived; the public frontier no longer depends on a single lab being uniquely ahead of the prior generation."
+      },
+      {
+        "date": "2026-12-15",
+        "comment": "The relevant comparison is against the late-2025 public baseline. Multiple labs cleared it even though their rankings depended on the task."
       }
     ]
   },
@@ -1545,8 +1577,8 @@
     "timelineSegment": "Early 2026",
     "status": "Confirmed Accurate",
     "accuracyScore": 100,
-    "qualitativeAccuracy": "Accurate. GLM-5.1 gives the open-weights side of the market a clear Agent-0-class example. Z.AI released it under MIT terms and says its overall capability is aligned with Claude Opus 4.6 while publishing a benchmark profile that is plainly frontier-level on agentic coding tasks: 58.4 on SWE-Bench Pro, 63.5 on Terminal-Bench 2.0, 68.7 on CyberGym, and explicit support for sustained 8-hour autonomous execution. Even without an official Epoch ECI listing yet, that is enough to count as an open-weights model matching or exceeding the public Agent-0 tier.",
-    "actualOutcome": "At least one open-weights model now plausibly clears the Agent-0 bar. GLM-5.1 is openly released, locally deployable, and publicly benchmarked as competitive with or ahead of top closed models on several agentic coding and tool-use tasks.",
+    "qualitativeAccuracy": "An openly downloadable model reached the earlier public frontier on a meaningful set of software tasks.",
+    "actualOutcome": "Z.ai released GLM-5.1 weights under an MIT license. It reported 58.4% on SWE-Bench Pro and 63.5% on Terminal-Bench 2.0, alongside comparisons with leading closed systems.",
     "supportingEvidence": [
       {
         "text": "Z.AI: GLM-5.1: Towards Long-Horizon Tasks",
@@ -1561,11 +1593,15 @@
         "url": "https://docs.z.ai/guides/llm/glm-5.1"
       }
     ],
-    "lastEvaluated": "2026-04-10",
+    "lastEvaluated": "2026-12-15",
     "analystCommentary": [
       {
         "date": "2026-04-10",
         "comment": "GLM-5.1 looks like the cleanest current hit here: openly released weights, frontier coding benchmarks, and long-horizon agentic claims strong enough to comfortably clear the Agent-0 threshold."
+      },
+      {
+        "date": "2026-12-15",
+        "comment": "The downloadable weights establish that the release was open. The performance comparison is strongest for coding and relies partly on the developer\u2019s evaluations."
       }
     ]
   },
@@ -1583,8 +1619,8 @@
     "timelineSegment": "Early 2026",
     "status": "Partially Accurate",
     "accuracyScore": 80,
-    "qualitativeAccuracy": "Largely accurate as of late April 2026, though still not perfectly clean. OpenAI publicly released GPT-5.5 into ChatGPT, Codex, and the API after a tight competitive release cycle with Anthropic, Google, and open-weights labs. GPT-5.5 looks plausibly Agent-1-class on agentic coding, OSWorld, BrowseComp, FrontierMath, and cyber evals, but METR has not yet published a time-horizon measurement for it, and the strongest Anthropic Agent-1 analogue, Mythos Preview, remains restricted rather than generally released.",
-    "actualOutcome": "A public Agent-1-like release has probably arrived in the form of GPT-5.5, but the match is not exact because the scenario implies a cleaner public release of the internally strongest system and because the public frontier remains jagged across labs.",
+    "qualitativeAccuracy": "The public release of GPT-5.5 in April is a close match for Agent-1. The competitive motive is harder to establish.",
+    "actualOutcome": "OpenAI made GPT-5.5 available in ChatGPT, Codex and the API in April after a series of competing launches. Anthropic kept access to Mythos Preview restricted.",
     "supportingEvidence": [
       {
         "text": "OpenAI: Introducing GPT-5.4",
@@ -1603,7 +1639,7 @@
         "url": "https://www.anthropic.com/glasswing"
       }
     ],
-    "lastEvaluated": "2026-06-04",
+    "lastEvaluated": "2026-12-15",
     "analystCommentary": [
       {
         "date": "2026-04-10",
@@ -1612,6 +1648,10 @@
       {
         "date": "2026-06-04",
         "comment": "Updated after GPT-5.5 and Opus 4.7 releases. GPT-5.5 is close enough to count as a strong partial hit, but not a full confirmation because METR has not measured it yet and Mythos remains gated."
+      },
+      {
+        "date": "2026-12-15",
+        "comment": "The public release occurred in the right window. The gap between publicly available and internal models makes a precise one-to-one mapping uncertain."
       }
     ]
   },
@@ -1627,8 +1667,8 @@
     "timelineSegment": "Early 2026",
     "status": "Partially Accurate",
     "accuracyScore": 80,
-    "qualitativeAccuracy": "Mostly accurate if GPT-5.5 is treated as the public Agent-1 analogue. It is clearly above the Agent-0 tier and leads or nearly leads several public agentic benchmarks, including Terminal-Bench 2.0, OSWorld-Verified, BrowseComp, FrontierMath, and CyberGym. The caveat is that competitors remain highly competitive: Claude Opus 4.7 and GLM-5.1 lead or nearly lead some coding slices, and no public METR measurement has yet put GPT-5.5 on the same time-horizon chart.",
-    "actualOutcome": "The released public frontier is stronger and more reliable than the late-2025 Agent-0 tier, but it is not a single uncontested winner. GPT-5.5, Claude Opus 4.7, Gemini 3.1 Pro, and GLM-5.1 each have strengths across different evals.",
+    "qualitativeAccuracy": "The GPT-5.5 release improved on the older frontier across several tasks. Its advantage varied by benchmark.",
+    "actualOutcome": "GPT-5.5 performed strongly on terminal tasks, computer use and web research. Contemporary releases from Anthropic and Z.ai remained competitive on software engineering.",
     "supportingEvidence": [
       {
         "text": "OpenAI: Introducing GPT-5.5",
@@ -1647,7 +1687,7 @@
         "url": "https://metr.org/time-horizons/"
       }
     ],
-    "lastEvaluated": "2026-06-04",
+    "lastEvaluated": "2026-12-15",
     "analystCommentary": [
       {
         "date": "2026-04-10",
@@ -1656,6 +1696,10 @@
       {
         "date": "2026-06-04",
         "comment": "Moved from monitoring to partial: GPT-5.5 gives a plausible public Agent-1 analogue, but the benchmark picture is still jagged rather than a clean dominance story."
+      },
+      {
+        "date": "2026-12-15",
+        "comment": "Passing more benchmark tasks supports greater capability. A consistent reliability advantage over every rival is harder to demonstrate."
       }
     ]
   },
@@ -1669,11 +1713,15 @@
       "Knowledge"
     ],
     "timelineSegment": "Early 2026",
-    "status": "Confirmed Accurate",
-    "accuracyScore": 100,
-    "qualitativeAccuracy": "Confirmed in the practical sense meant by the scenario. Current frontier systems clearly exceed any one human's factual breadth across benchmarked domains and can combine stored knowledge with browsing, code execution, and document analysis. GPT-5.5, Claude Opus 4.7, Gemini 3.1 Pro, and GLM-5.1 post strong results on broad knowledge and reasoning evals such as BrowseComp, GPQA-Diamond, Humanity's Last Exam, FrontierMath, and tool-augmented work benchmarks.",
-    "actualOutcome": "Frontier models now have broader retrievable knowledge than any individual human in practical use, especially when paired with tools and search.",
+    "status": "Partially Accurate",
+    "accuracyScore": 80,
+    "qualitativeAccuracy": "Frontier systems demonstrated extraordinary breadth of knowledge. A literal count of facts known by a model versus the most knowledgeable human remains unavailable.",
+    "actualOutcome": "Early-2026 systems answered difficult questions in science, mathematics and other fields. Some tests also gave the system access to external tools.",
     "supportingEvidence": [
+      {
+        "text": "Stanford\u2019s 2026 AI Index on technical performance",
+        "url": "https://hai.stanford.edu/ai-index/2026-ai-index-report/technical-performance"
+      },
       {
         "text": "OpenAI: Introducing GPT-5.5",
         "url": "https://openai.com/index/introducing-gpt-5-5/"
@@ -1687,11 +1735,15 @@
         "url": "https://huggingface.co/zai-org/GLM-5.1"
       }
     ],
-    "lastEvaluated": "2026-06-04",
+    "lastEvaluated": "2026-12-15",
     "analystCommentary": [
       {
         "date": "2026-06-04",
         "comment": "Updated to confirmed: interpreted as a practical breadth-of-knowledge claim rather than a literal perfect-factuality claim."
+      },
+      {
+        "date": "2026-12-15",
+        "comment": "Revised from 100 to 80. Broad benchmark coverage supports the main idea, but retrieval with search cannot establish how many facts a model knows unaided."
       }
     ]
   },
@@ -1705,11 +1757,15 @@
       "Coding"
     ],
     "timelineSegment": "Early 2026",
-    "status": "Confirmed Accurate",
-    "accuracyScore": 100,
-    "qualitativeAccuracy": "Confirmed. Frontier coding agents can work across mainstream programming languages and a very large long tail of less common languages. They now solve real repository tasks, terminal tasks, and multi-language code problems at high levels, and GLM-5.1 is openly released with strong SWE-Bench Pro, Terminal-Bench 2.0, CyberGym, and long-horizon agentic claims. The scenario's 'practically every programming language' framing is now a fair description of the practical developer experience.",
-    "actualOutcome": "Frontier models can work in most common programming languages and many uncommon ones, making the practical prediction accurate.",
+    "status": "Partially Accurate",
+    "accuracyScore": 80,
+    "qualitativeAccuracy": "Models could work in many programming languages, with much better evidence for common ones than rare ones.",
+    "actualOutcome": "Claude Opus 4.6 scored 77.83% on SWE-bench Multilingual. That benchmark covers nine languages. Other code-generation studies test additional languages, with uneven results.",
     "supportingEvidence": [
+      {
+        "text": "Claude Opus 4.6 system card, section 2.4 on multilingual coding",
+        "url": "https://www-cdn.anthropic.com/0dd865075ad3132672ee0ab40b05a53f14cf5288.pdf#page=18"
+      },
       {
         "text": "OpenAI: Introducing GPT-5.5",
         "url": "https://openai.com/index/introducing-gpt-5-5/"
@@ -1727,11 +1783,15 @@
         "url": "https://arxiv.org/abs/2408.13001"
       }
     ],
-    "lastEvaluated": "2026-06-04",
+    "lastEvaluated": "2026-12-15",
     "analystCommentary": [
       {
         "date": "2026-06-04",
         "comment": "Updated to confirmed: the practical capability across mainstream and long-tail programming languages is now strong enough to meet the scenario claim."
+      },
+      {
+        "date": "2026-12-15",
+        "comment": "Revised from 100 to 80. The demonstrated range is impressive, but the available tests cover only a fraction of all languages."
       }
     ]
   },
@@ -1748,9 +1808,13 @@
     "timelineSegment": "Early 2026",
     "status": "Confirmed Accurate",
     "accuracyScore": 100,
-    "qualitativeAccuracy": "Very accurate. Frontier coding agents now solve well-specified engineering tasks extremely quickly. Anthropic reports Mythos Preview at 93.9% SWE-bench Verified and 82.0% Terminal-Bench 2.0, with Opus 4.6 already state-of-the-art on Terminal-Bench at release. OpenAI says GPT-5.4 matches or outperforms GPT-5.3-Codex on SWE-Bench Pro and is its first general-purpose model with native computer use. In practice, OpenAI reports projects like Sora for Android being about 85% written by Codex.",
-    "actualOutcome": "On bounded coding tasks with tests, specs, or clear acceptance criteria, frontier agents are fast and often extremely strong. The bottleneck is increasingly orchestration and review rather than raw code generation.",
+    "qualitativeAccuracy": "Agents were especially effective when the coding task came with a clear specification and tests.",
+    "actualOutcome": "In February, an OpenAI team described building an internal product with Codex writing application code, tests and supporting infrastructure. The team estimated the work took a tenth of the time it would have taken by hand.",
     "supportingEvidence": [
+      {
+        "text": "OpenAI\u2019s February account of building software with Codex",
+        "url": "https://openai.com/index/harness-engineering/"
+      },
       {
         "text": "OpenAI: Introducing GPT-5.4",
         "url": "https://openai.com/index/introducing-gpt-5-4/"
@@ -1768,11 +1832,15 @@
         "url": "https://www.anthropic.com/research/claude-opus-4-6"
       }
     ],
-    "lastEvaluated": "2026-04-10",
+    "lastEvaluated": "2026-12-15",
     "analystCommentary": [
       {
         "date": "2026-04-10",
         "comment": "This is one of the clearest early-2026 hits in the whole chapter. The main remaining human advantage is managing scope, context, and quality control."
+      },
+      {
+        "date": "2026-12-15",
+        "comment": "The internal project supplies a time comparison alongside public benchmark results. Scoping, testing and reviewing the changes still took human effort."
       }
     ]
   },
@@ -1789,9 +1857,13 @@
     "timelineSegment": "Early 2026",
     "status": "Confirmed Accurate",
     "accuracyScore": 100,
-    "qualitativeAccuracy": "Confirmed. TIME's January 2026 reporting on GPT-5.2, Claude Opus 4.5, and Gemini 3 Pro playing Pokemon shows exactly the gap the scenario described: models can know what to do yet bumble long-horizon execution. More recent research on long-horizon agents likewise finds horizon-dependent degradation across GPT-5 and Claude-family systems. Even with better harnesses and occasional successes, the core claim that general-purpose agents remain brittle on unfamiliar long-horizon tasks is accurate.",
-    "actualOutcome": "General-purpose agents remain brittle on open-ended, many-step environments, including games, even as harnesses and newer models improve.",
+    "qualitativeAccuracy": "Early-2026 agents still lost track of goals in unfamiliar games and other long sequences of actions.",
+    "actualOutcome": "January reporting on Pok\u00e9mon runs documented basic navigation and planning errors. METR later added harder tasks involving games, optimization and judgment to its evaluations.",
     "supportingEvidence": [
+      {
+        "text": "METR\u2019s November evaluation of longer and harder tasks",
+        "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/"
+      },
       {
         "text": "TIME: Why the World's Best AI Systems Are Still So Bad at Pokemon",
         "url": "https://time.com/7345903/ai-chatgpt-claude-gemini-pokemon/"
@@ -1805,11 +1877,15 @@
         "url": "https://metr.org/time-horizons/"
       }
     ],
-    "lastEvaluated": "2026-06-04",
+    "lastEvaluated": "2026-12-15",
     "analystCommentary": [
       {
         "date": "2026-06-04",
         "comment": "Updated to confirmed: the Pokemon evidence and long-horizon benchmark results directly match the scenario's limitation claim."
+      },
+      {
+        "date": "2026-12-15",
+        "comment": "This concerns the systems available in early 2026. A successful run with a specialized setup would not establish general reliability on unseen games."
       }
     ]
   },
@@ -1826,9 +1902,13 @@
     "timelineSegment": "Early 2026",
     "status": "Confirmed Accurate",
     "accuracyScore": 100,
-    "qualitativeAccuracy": "Accurate. People are already learning to restructure work around AI assistants rather than simply asking for one-off completions. Anthropic's productivity and Economic Index work points to large time savings and rising internal usage, while OpenAI says Codex is used daily across many internal teams and that routine engineering work is often delegated to it entirely. By spring 2026, savvy workers automating routine parts of their jobs is standard practice in software-heavy organizations.",
-    "actualOutcome": "Routine coding, documentation, triage, boilerplate, testing, and search work are increasingly delegated to AI systems by users who know how to scope and review the work.",
+    "qualitativeAccuracy": "Technical users routinely delegated repetitive work by early 2026.",
+    "actualOutcome": "OpenAI\u2019s February case study describes agents writing tests, updating documentation and maintaining build processes. Anthropic\u2019s internal study also documented engineers delegating routine coding tasks.",
     "supportingEvidence": [
+      {
+        "text": "OpenAI\u2019s February account of building software with Codex",
+        "url": "https://openai.com/index/harness-engineering/"
+      },
       {
         "text": "Anthropic: How AI Is Transforming Work at Anthropic",
         "url": "https://www.anthropic.com/research/how-ai-is-transforming-work-at-anthropic"
@@ -1842,11 +1922,15 @@
         "url": "https://openai.com/business/guides-and-resources/how-openai-uses-codex/"
       }
     ],
-    "lastEvaluated": "2026-04-10",
+    "lastEvaluated": "2026-12-15",
     "analystCommentary": [
       {
         "date": "2026-04-10",
         "comment": "This has clearly moved from anecdote to norm in technical organizations: the differentiator is now who knows how to delegate well."
+      },
+      {
+        "date": "2026-12-15",
+        "comment": "The prediction only requires some users to automate parts of their jobs. Both accounts document recurring work that people previously performed by hand."
       }
     ]
   },
@@ -1863,10 +1947,14 @@
     ],
     "timelineSegment": "Early 2026",
     "status": "Partially Accurate",
-    "accuracyScore": 60,
-    "qualitativeAccuracy": "Plausible but not directly confirmed. Public evidence now supports both halves of the intuition: frontier agentic systems materially speed up AI R&D and software work, and Chinese labs or foreign entities are alleged to be trying to extract those capabilities through distillation. But the specific conditional claim about stealing Agent-1 weights and increasing Chinese research speed by nearly 50% is not publicly measurable, and the reported activity so far is mostly distillation/model extraction rather than confirmed weights theft.",
-    "actualOutcome": "Stolen frontier capabilities would likely be strategically valuable, but no public evidence establishes a weight theft or a clean 50% Chinese AI R&D speedup from such theft.",
+    "accuracyScore": 40,
+    "qualitativeAccuracy": "The proposed 50% speedup in China remains a counterfactual. Reports of imitation and estimates of research acceleration provide only indirect support.",
+    "actualOutcome": "Anthropic reported Chinese labs using outputs from Claude to train other systems. That evidence does not establish possession of the underlying weights or a measured change in Chinese research speed.",
     "supportingEvidence": [
+      {
+        "text": "AI Futures Project\u2019s revised estimates of research acceleration",
+        "url": "https://blog.aifutures.org/p/q35-timelines-update-looks-like-the"
+      },
       {
         "text": "Anthropic: Detecting and preventing distillation attacks",
         "url": "https://www.anthropic.com/news/detecting-and-preventing-distillation-attacks"
@@ -1880,11 +1968,15 @@
         "url": "https://www.anthropic.com/research/how-ai-is-transforming-work-at-anthropic"
       }
     ],
-    "lastEvaluated": "2026-06-04",
+    "lastEvaluated": "2026-12-15",
     "analystCommentary": [
       {
         "date": "2026-06-04",
         "comment": "The strategic logic holds, but this is a counterfactual security claim, so it should stay below the confidence of the directly observed productivity and distillation entries."
+      },
+      {
+        "date": "2026-12-15",
+        "comment": "Revised from 60 to 40. The acceleration documented in a US lab cannot be applied directly to a different lab after a hypothetical transfer. Neither the transfer nor the numerical effect is verified."
       }
     ]
   },
@@ -1901,9 +1993,13 @@
     "timelineSegment": "Early 2026",
     "status": "Partially Accurate",
     "accuracyScore": 60,
-    "qualitativeAccuracy": "Mixed. The AI 2027 security forecast was broadly consistent with leading labs being around RAND WSL2/early-WSL3 in the 2025-to-early-2026 period, and public evidence still does not prove state-actor-resistant SL4/SL5 security. But OpenAI's May 2026 Frontier Governance Framework now describes controls that go beyond a typical fast-growing tech company, including ISO/SOC programs, protected unreleased weights, multi-party approval, monitoring, insider-threat mitigations, and external assessments. So 'typical SL2' is plausible historically but probably understates the current posture.",
-    "actualOutcome": "Public evidence is most consistent with frontier labs moving from SL2-like security toward SL3-like controls during 2026, rather than remaining ordinary startup-security organizations.",
+    "qualitativeAccuracy": "An ordinary technology company is a rough comparison for early frontier-lab security. There is little public evidence for assigning a precise RAND level.",
+    "actualOutcome": "OpenAI documented a dedicated program to protect sensitive model weights in May. Its published governance framework goes beyond a generic description of company security.",
     "supportingEvidence": [
+      {
+        "text": "RAND\u2019s 2026 framework for assessing Level 3 model-weight security",
+        "url": "https://www.rand.org/pubs/research_reports/RRA4704-1.html"
+      },
       {
         "text": "RAND: Securing AI Model Weights",
         "url": "https://www.rand.org/content/dam/rand/pubs/research_reports/RRA2800/RRA2849-1/RAND_RRA2849-1.pdf"
@@ -1917,11 +2013,15 @@
         "url": "https://openai.com/index/openai-frontier-governance-framework/"
       }
     ],
-    "lastEvaluated": "2026-06-04",
+    "lastEvaluated": "2026-12-15",
     "analystCommentary": [
       {
         "date": "2026-06-04",
         "comment": "Updated as a partial: the early-2026 direction is plausible, but OpenAI's new public governance document makes a plain 'typical startup SL2' label too weak."
+      },
+      {
+        "date": "2026-12-15",
+        "comment": "The May disclosure describes the program near the end of the forecast window. It does not establish an independently assessed level at the start of the year."
       }
     ]
   },
@@ -1938,9 +2038,13 @@
     "timelineSegment": "Early 2026",
     "status": "Confirmed Accurate",
     "accuracyScore": 100,
-    "qualitativeAccuracy": "Confirmed. OpenAI's Frontier Governance Framework explicitly says it protects critical assets including model weights, training data, and customer data through layered controls, encryption, continuous monitoring, access controls, multi-factor authentication, multi-party approval, detailed logging, insider-threat screening/training, restricted egress, and security assurance. Anthropic likewise says it is investing in defenses against distillation and coordinating intelligence sharing. These are directly aligned with moving toward RAND SL3-style protection against insider threats, cybercrime groups, and model extraction.",
-    "actualOutcome": "Frontier labs are publicly documenting and strengthening controls for unreleased weights, model parameters, insider threats, and large-scale extraction attempts.",
+    "qualitativeAccuracy": "Leading labs were actively investing in protection against insider threats and organized theft.",
+    "actualOutcome": "OpenAI\u2019s governance framework describes model protection as a specific responsibility. Anthropic later reported additional protections for its strongest models.",
     "supportingEvidence": [
+      {
+        "text": "Anthropic\u2019s December assessment of research acceleration and security",
+        "url": "https://www.anthropic.com/news/risk-report-updates"
+      },
       {
         "text": "OpenAI: Frontier Governance Framework",
         "url": "https://openai.com/index/openai-frontier-governance-framework/"
@@ -1954,11 +2058,15 @@
         "url": "https://www.anthropic.com/news/detecting-and-preventing-distillation-attacks"
       }
     ],
-    "lastEvaluated": "2026-06-04",
+    "lastEvaluated": "2026-12-15",
     "analystCommentary": [
       {
         "date": "2026-06-04",
         "comment": "This is now directly supported by public security-framework language and by live anti-distillation work."
+      },
+      {
+        "date": "2026-12-15",
+        "comment": "This claim concerns the work underway. P060 separately assesses whether a lab reached the full security standard."
       }
     ]
   },
@@ -1975,9 +2083,13 @@
     "timelineSegment": "Early 2026",
     "status": "Confirmed Accurate",
     "accuracyScore": 100,
-    "qualitativeAccuracy": "Confirmed. RAND's SL4/SL5 benchmarks require major departures from ordinary commercial security, including dedicated zero-day capability, extreme isolation, extensive personnel and physical controls, and many independent security layers. The January 2026 SL5 standard describes nation-state-level AI security as a 2028/2029 target that requires long-lead-time facility, hardware, and organizational changes. That is exactly 'barely on the horizon' for early 2026.",
-    "actualOutcome": "Public frontier-lab security is moving toward stronger SL3-style controls, while robust SL4/SL5 defense against leading nation-state operations still appears to be a future, multi-year project requiring government-grade measures.",
+    "qualitativeAccuracy": "Protection against highly capable state actors remained a long-term goal in early 2026.",
+    "actualOutcome": "In December Anthropic still judged that no frontier developer could reliably prevent theft by the most sophisticated and well-resourced actors.",
     "supportingEvidence": [
+      {
+        "text": "Anthropic\u2019s December assessment of research acceleration and security",
+        "url": "https://www.anthropic.com/news/risk-report-updates"
+      },
       {
         "text": "RAND: Securing AI Model Weights",
         "url": "https://www.rand.org/content/dam/rand/pubs/research_reports/RRA2800/RRA2849-1/RAND_RRA2849-1.pdf"
@@ -1991,11 +2103,15 @@
         "url": "https://ai-2027.com/research/security-forecast"
       }
     ],
-    "lastEvaluated": "2026-06-04",
+    "lastEvaluated": "2026-12-15",
     "analystCommentary": [
       {
         "date": "2026-06-04",
         "comment": "Current standards work treats SL5 as something that needs to be built years in advance, not as a normal early-2026 commercial baseline."
+      },
+      {
+        "date": "2026-12-15",
+        "comment": "The December assessment reinforces the early-year judgment. It is a lab\u2019s assessment of the industry and cannot establish every operator\u2019s exact security level."
       }
     ]
   },
@@ -2012,8 +2128,8 @@
     "timelineSegment": "Mid 2026",
     "status": "Confirmed Accurate",
     "accuracyScore": 100,
-    "qualitativeAccuracy": "Accurate to within a couple of points. Epoch AI's country breakdown of GPU cluster performance puts China at 14.1% against the US at 74.5%, and DigiTimes has Chinese vendors shipping ~2.12M high-end cloud accelerators in 2026 for roughly 13% global share. The scenario's ~12% sits inside the credible band, and the 'through various means' hedge lands well: Epoch estimates 290k-1.6M H100-equivalents were smuggled into China through 2025, a median of ~660k H100e amounting to roughly a third of China's total compute.",
-    "actualOutcome": "China holds roughly 12-15% of world AI-relevant compute depending on whether smuggled accelerators are counted. The share is drifting down as US hyperscaler buildout outpaces Chinese acquisition; five hyperscalers now own more than two-thirds of global AI compute.",
+    "qualitativeAccuracy": "The 12% estimate is consistent with the uncertainty around China\u2019s midyear share.",
+    "actualOutcome": "Epoch estimates China received 2.6 million of 27.4 million H100-equivalents delivered worldwide from 2022 through June 2026. Including domestic production, that is about 10% of compute and 18% of chip units.",
     "supportingEvidence": [
       {
         "text": "Epoch AI: US hosts the majority of GPU cluster performance (US 74.5%, China 14.1%)",
@@ -2036,7 +2152,7 @@
         "url": "https://blog.aifutures.org/p/q25-2026-timelines-update-uplift"
       }
     ],
-    "lastEvaluated": "2026-11-05",
+    "lastEvaluated": "2026-12-15",
     "analystCommentary": [
       {
         "date": "2026-07-28",
@@ -2045,6 +2161,10 @@
       {
         "date": "2026-11-05",
         "comment": "New Epoch customs-based data gives China about 10% of AI compute delivered since 2022, with a range of 1.9M to 4.2M of 27.4M H100-equivalents, or about 7 to 15%. The scenario's 12% sits inside that range. The US share of new compute keeps rising, reaching 78% in the first half of 2026. Rescored from 90 to 100 under the scoring rubric: the credible estimates all sit close to the predicted share."
+      },
+      {
+        "date": "2026-12-15",
+        "comment": "Epoch\u2019s alternative estimates for China span 1.9 to 4.2 million H100-equivalents, roughly 7% to 15% of the central global total. Deliveries are a proxy for installed capacity."
       }
     ]
   },
@@ -2062,8 +2182,8 @@
     "timelineSegment": "Mid 2026",
     "status": "Confirmed Accurate",
     "accuracyScore": 100,
-    "qualitativeAccuracy": "Accurate. On Epoch's November 2026 scores, each new Chinese record this year matches a US model from about 4 to 8 months earlier, averaging about six months. Qwen3.7-Max (May) trails by 5.2 months, Kimi K3 (July) by 4.4, and DeepSeek V4.1 Flash (October) by 7.4. The scenario's authors read the same index the same way, calling six months basically right.",
-    "actualOutcome": "China's best models have stayed about six months behind the US frontier through 2026. In absolute terms the gap is now about 10 ECI points, with DeepSeek V4.1 Flash at 159.31 against GPT-6 Astra at 169.07.",
+    "qualitativeAccuracy": "A lag of roughly half a year fits the comparison at midyear. Individual releases and benchmarks varied.",
+    "actualOutcome": "In the November Epoch snapshot, Qwen3.7-Max in May reached a US performance level about five months old. Kimi K3 in July trailed by about four months. DeepSeek V4.1 Flash in October trailed by about seven.",
     "supportingEvidence": [
       {
         "text": "Epoch AI: Chinese models trail the US frontier by an average of 7 months",
@@ -2086,7 +2206,7 @@
         "url": "https://blog.aifutures.org/p/q25-2026-timelines-update-uplift"
       }
     ],
-    "lastEvaluated": "2026-11-05",
+    "lastEvaluated": "2026-12-15",
     "analystCommentary": [
       {
         "date": "2026-07-28",
@@ -2095,6 +2215,10 @@
       {
         "date": "2026-11-05",
         "comment": "Raised from 75 to 100, correcting our July evaluation. That entry said the gap had compressed well below six months, relying on benchmark composites and Stanford's 2.7% figure. Measuring lag directly on Epoch's refit does not support compression. The lag is our calculation: each Chinese record against the first US model at or above that score."
+      },
+      {
+        "date": "2026-12-15",
+        "comment": "This is a historical comparison of the time to reach a capability level. It does not assume that a six-month gap persisted through December."
       }
     ]
   },
@@ -2112,9 +2236,13 @@
     "timelineSegment": "Mid 2026",
     "status": "Confirmed Accurate",
     "accuracyScore": 100,
-    "qualitativeAccuracy": "Clearly accurate. Xi chaired a Politburo collective study session dedicated to AI in April 2025, the State Council's 'AI+' initiative targets ~90% penetration of AI-enabled applications across industry by 2030, and the 15th Five-Year Plan outline released March 2026 mentions AI 52 times, roughly four times the 14th plan. In June 2026 the NDRC began drafting a ~2 trillion yuan ($295B) nationwide AI data-center network, and in July 2026 Xi personally opened the World AI Conference for the first time and launched WAICO, a 29-nation AI governance body.",
-    "actualOutcome": "Top-level Chinese political commitment to AI is unambiguous and has escalated through 2026 across doctrine, five-year planning, state capital, and international AI diplomacy.",
+    "qualitativeAccuracy": "China\u2019s national leadership committed to a substantial AI program by midyear.",
+    "actualOutcome": "The 15th Five-Year Plan gave AI a prominent role. Xi Jinping opened the World AI Conference in July, after the government had already announced its AI+ strategy and discussed a nationwide data-center buildout.",
     "supportingEvidence": [
+      {
+        "text": "Xi Jinping\u2019s July address to the World AI Conference",
+        "url": "https://news.cgtn.com/news/2026-07-17/Full-text-Xi-s-keynote-speech-at-the-2026-WAIC-opening-ceremony-1OQSfeoRvUs/p.html"
+      },
       {
         "text": "CSET: Xi chairs Politburo collective study session on AI (April 2025)",
         "url": "https://cset.georgetown.edu/publication/xi-politburo-collective-study-ai-2025/"
@@ -2132,11 +2260,15 @@
         "url": "https://www.aljazeera.com/news/2026/7/17/chinas-xi-jinping-launches-new-ai-alliance-what-is-it"
       }
     ],
-    "lastEvaluated": "2026-07-28",
+    "lastEvaluated": "2026-12-15",
     "analystCommentary": [
       {
         "date": "2026-07-28",
         "comment": "The strongest hit in the Mid 2026 China block. Worth noting the commitment arrived earlier and more gradually than the scenario's framing of a sudden wake-up moment implies; the escalation runs continuously from the April 2025 study session through WAIC in July 2026."
+      },
+      {
+        "date": "2026-12-15",
+        "comment": "Political commitment is visible in the plan and the July speech. The separate predictions of nationalization and physical consolidation require additional evidence."
       }
     ]
   },
@@ -2154,9 +2286,17 @@
     "timelineSegment": "Mid 2026",
     "status": "Partially Accurate",
     "accuracyScore": 40,
-    "qualitativeAccuracy": "The specific mechanism did not occur, but a weaker version of the trend did. There is no nationalization: DeepSeek, Alibaba, ByteDance, Tencent, Baidu, Moonshot, Zhipu and MiniMax all run independent competing research programs, and MiniMax and Zhipu are pursuing Hong Kong IPOs. What did happen is a sharp rise in state leverage short of ownership: DeepSeek's first external round (June 2026, >50bn yuan at ~$52-59B) drew in China's 'Big Fund III' IC investment vehicle, government-linked investors went from fewer than 10 AI deals a year pre-2018 to more than 140 in 2025, and from late April 2026 Beijing required Moonshot, StepFun and ByteDance to obtain government clearance before accepting US capital.",
-    "actualOutcome": "State direction of Chinese AI increased markedly through capital, chip allocation and export-style controls, but no nationalization or state takeover of AI labs was initiated. Reuters reported MOFCOM-led talks in July 2026 on restricting overseas access to top models and penalizing AI IP leaks, but these remain unfinalized with no timeline.",
+    "qualitativeAccuracy": "The government increased its influence through finance and regulation. We found no evidence that it initiated the predicted national takeover.",
+    "actualOutcome": "State-linked capital entered DeepSeek\u2019s financing round. In October, Beijing announced interim export registration measures and proposed further restrictions. In November, numerous Chinese firms still maintained separate model families.",
     "supportingEvidence": [
+      {
+        "text": "China\u2019s Ministry of Commerce on the October export proposals",
+        "url": "https://english.mofcom.gov.cn/News/SpokesmansRemarks/art/2026/art_74bf283f105a4b19a11f7430df3671ae.html"
+      },
+      {
+        "text": "Fortune\u2019s November survey of China\u2019s competing AI labs",
+        "url": "https://fortune.com/2026/11/28/china-ai-deep-bench/"
+      },
       {
         "text": "Forbes: DeepSeek raises $7.4B with state-linked Big Fund III participation",
         "url": "https://www.forbes.com/sites/anishasircar/2026/06/17/deepseek-just-raised-74-billion-heres-the-catch/"
@@ -2186,7 +2326,7 @@
         "url": "https://blog.aifutures.org/p/q25-2026-timelines-update-uplift"
       }
     ],
-    "lastEvaluated": "2026-11-05",
+    "lastEvaluated": "2026-12-15",
     "analystCommentary": [
       {
         "date": "2026-07-28",
@@ -2195,6 +2335,10 @@
       {
         "date": "2026-11-05",
         "comment": "State control grew again without nationalization. MOFCOM's Announcement No. 48 of October 16, 2026 proposes export licensing for frontier model weights and core technology, with comments open until November 15. It governs what leaves China and does not take over any lab. The scenario's authors say they would probably have heard by now if the CCP had consolidated China's AI projects. Rescored from 30 to 40 under the scoring rubric: a related rise in state control occurred, but the main event, nationalization, did not."
+      },
+      {
+        "date": "2026-12-15",
+        "comment": "State investment and export oversight justify partial credit. Neither establishes that control of the labs themselves passed to the state."
       }
     ]
   },
@@ -2212,9 +2356,17 @@
     "timelineSegment": "Mid 2026",
     "status": "Partially Accurate",
     "accuracyScore": 40,
-    "qualitativeAccuracy": "No state-created mechanism exists, but there is a real steelman. Every Chinese policy instrument on open-source AI uses encouragement verbs: the State Council's AI+ initiative says \u652f\u6301/\u9f13\u52b1/\u63a8\u52a8 and the NDRC's July 2026 action plan says \u9f13\u52b1/\u63a8\u52a8, never \u5e94\u5f53 or \u5fc5\u987b. None requires a firm to publish weights or share techniques with another. What exists is an unusually deep technical commons. Most leading Chinese labs still ship open weights, Chinese labs build on each other's models, and Qwen derivatives on Hugging Face exceed 100,000. That sharing emerged from commercial catch-up strategy rather than a mechanism anyone created.",
-    "actualOutcome": "China has no inter-firm information-sharing mechanism, though it does reward publishing: Shanghai pays up to 5M yuan for high-impact open-source releases. Alibaba published the weights of a Max-class model for the first time on August 8, 2026, three weeks after Xi's WAIC speech, and we found no reporting of a directive. MOFCOM's October draft would put future frontier open-source releases under an automatic export license, which is a state checkpoint rather than a sharing channel.",
+    "qualitativeAccuracy": "Public model releases helped firms learn from one another. No public evidence shows the government establishing the immediate exchange of proprietary research described in the scenario.",
+    "actualOutcome": "China encouraged open releases and supported firms sharing models. The October export process governs transfers abroad and does not create a domestic research exchange.",
     "supportingEvidence": [
+      {
+        "text": "China\u2019s Ministry of Commerce on the October export proposals",
+        "url": "https://english.mofcom.gov.cn/News/SpokesmansRemarks/art/2026/art_74bf283f105a4b19a11f7430df3671ae.html"
+      },
+      {
+        "text": "Fortune\u2019s November survey of China\u2019s competing AI labs",
+        "url": "https://fortune.com/2026/11/28/china-ai-deep-bench/"
+      },
       {
         "text": "CGTN: Full text of Xi's keynote at the 2026 World AI Conference",
         "url": "https://news.cgtn.com/news/2026-07-17/Full-text-Xi-s-keynote-speech-at-the-2026-WAIC-opening-ceremony-1OQSfeoRvUs/p.html"
@@ -2256,7 +2408,7 @@
         "url": "https://digichina.stanford.edu/work/forum-xi-jinping-headlines-world-ai-conference/"
       }
     ],
-    "lastEvaluated": "2026-11-05",
+    "lastEvaluated": "2026-12-15",
     "analystCommentary": [
       {
         "date": "2026-07-28",
@@ -2281,6 +2433,10 @@
       {
         "date": "2026-11-05",
         "comment": "Correction to the July notes. They said Alibaba's direction of travel was toward closing Qwen. That was overtaken on August 8, when it published Max-class weights three weeks after Xi's speech. Soft political influence now looks more plausible than we allowed, though no reporting shows a directive, and the weights came with a custom license and without some features of the hosted model. Score unchanged at 40: open weights are sharing with everyone, not the mechanism for AI companies that the scenario describes."
+      },
+      {
+        "date": "2026-12-15",
+        "comment": "Publishing weights can spread techniques widely while leaving private experiments and failures undisclosed. The distinction is important for this forecast."
       }
     ]
   },
@@ -2298,9 +2454,17 @@
     "timelineSegment": "Mid 2026",
     "status": "In Progress / Monitoring",
     "accuracyScore": null,
-    "qualitativeAccuracy": "Not yet assessable on its own terms \u2014 the prediction specifies a one-year window running from mid-2026 to mid-2027 \u2014 but the first weeks of that window run contrary. DeepSeek made 'no poaching our people' a precondition of its June 2026 funding round, defending its own bench rather than absorbing rivals', and in June 2026 launched a mass hiring push to roughly double several teams while pivoting toward product. The only consolidation observed is intra-company: Tencent folded its AI Lab into the Hunyuan team in March 2026.",
-    "actualOutcome": "As of July 2026 Chinese AI research remains distributed across DeepSeek, Alibaba, ByteDance, Tencent, Moonshot, Zhipu and MiniMax, with an intense inter-lab talent war rather than a merger. Commercial share is consolidating toward Qwen, DeepSeek and GLM, but that is market share, not a merged research organization.",
+    "qualitativeAccuracy": "The forecast allows a full year from mid-2026. Its deadline is mid-2027.",
+    "actualOutcome": "The November survey of Chinese labs and December estimates of their compute still distinguish teams at ByteDance, Alibaba, Tencent, DeepSeek, Moonshot and other firms. We found no evidence of a single merged research organization.",
     "supportingEvidence": [
+      {
+        "text": "Fortune\u2019s November survey of China\u2019s competing AI labs",
+        "url": "https://fortune.com/2026/11/28/china-ai-deep-bench/"
+      },
+      {
+        "text": "Pilz and Khan\u2019s December estimates of AI compute by developer and location",
+        "url": "https://techstatecraft.org/wp-content/uploads/2026/12/A-US-China-Net-Assessment-in-AI-Compute_Pilz-and-Khan_December-2026_2026-12-04_1348-ET.pdf"
+      },
       {
         "text": "CNBC: 'No poaching our people' \u2014 DeepSeek's condition to investors",
         "url": "https://www.cnbc.com/2026/06/18/no-poaching-our-people-chinas-deepseek-reportedly-tells-investors.html"
@@ -2322,7 +2486,7 @@
         "url": "https://blog.aifutures.org/p/q25-2026-timelines-update-uplift"
       }
     ],
-    "lastEvaluated": "2026-11-05",
+    "lastEvaluated": "2026-12-15",
     "analystCommentary": [
       {
         "date": "2026-07-28",
@@ -2331,6 +2495,10 @@
       {
         "date": "2026-11-05",
         "comment": "Still unscored because the window runs to mid-2027, but still no movement toward a merger. Chinese AI research remains spread across competing labs, and Beijing is regulating them through campaigns and export rules without consolidating them."
+      },
+      {
+        "date": "2026-12-15",
+        "comment": "The first half of the window weighs against a merger. Leave this unscored until mid-2027 or evidence of an earlier merger."
       }
     ]
   },
@@ -2348,9 +2516,13 @@
     "timelineSegment": "Mid 2026",
     "status": "Inaccurate / Debunked",
     "accuracyScore": 20,
-    "qualitativeAccuracy": "No evidence of any AI development zone at the Tianwan Nuclear Power Plant, in English or Chinese-language sources. Tianwan coverage in 2026 concerns Unit 7 commissioning and Unit 8 construction only. More importantly, China's actual strategy is explicitly distributed rather than single-site: the NDRC's draft $295B plan would build a network of interconnected hubs across Inner Mongolia, Guizhou and Gansu.",
-    "actualOutcome": "The nearest real analog is the Wuhu 'Data Island' in Anhui \u2014 a 760-acre Yangtze island hosting four datacenters run by China Telecom, Huawei, China Mobile and China Unicom, with ~15 companies and ~$37B committed. It is not nuclear-powered, not in Jiangsu, and not operated by a single AI lab. Nuclear-for-AI links in China exist but are small and elsewhere, such as the Alibaba/China National Nuclear Power JV and the Linglong One SMR in Hainan.",
+    "qualitativeAccuracy": "We found no evidence for a centralized AI research zone at the Tianwan nuclear plant.",
+    "actualOutcome": "The plant operator\u2019s December update reports that Unit 7 completed commissioning milestones. China also pursued large computing hubs elsewhere, including Wuhu in Anhui. Those projects differ in location, operators and purpose from the predicted zone.",
     "supportingEvidence": [
+      {
+        "text": "China National Nuclear Corporation\u2019s December 14 update on Tianwan Unit 7",
+        "url": "https://en.cnnc.com.cn/2026-12/14/c_1236454.htm"
+      },
       {
         "text": "Tom's Hardware: Wuhu 'Data Island', the $37B 'Stargate of China'",
         "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/china-is-converting-farmland-into-data-centers-as-part-of-usd37-billion-effort-to-centralize-ai-compute-power-project-dubbed-stargate-of-china"
@@ -2364,7 +2536,7 @@
         "url": "https://www.bloomberg.com/news/articles/2026-06-09/china-prepares-295-billion-plan-to-fund-nationwide-ai-buildout"
       }
     ],
-    "lastEvaluated": "2026-11-05",
+    "lastEvaluated": "2026-12-15",
     "analystCommentary": [
       {
         "date": "2026-07-28",
@@ -2373,6 +2545,10 @@
       {
         "date": "2026-11-05",
         "comment": "Wording corrected: Reuters describes the NDRC plan as still in early discussions, so we no longer describe it as settled. Rescored from 10 to 20 under the scoring rubric, for the tangential Wuhu analog. The predicted zone itself does not exist."
+      },
+      {
+        "date": "2026-12-15",
+        "comment": "Construction at a power plant alone does not establish that an AI lab has concentrated research and computing there. Limited credit reflects the investment in other large computing hubs."
       }
     ]
   },
@@ -2389,9 +2565,17 @@
     "timelineSegment": "Mid 2026",
     "status": "Inaccurate / Debunked",
     "accuracyScore": 20,
-    "qualitativeAccuracy": "False as stated, because no single Chinese collective exists to hold that compute. China's AI compute is fragmented across Alibaba (35.8% of the domestic AI cloud market in H1 2025), ByteDance Volcano Engine (14.8%), Tencent Cloud (7%), the three state telecoms, Baidu and DeepSeek, plus Z.ai's own ~1GW site built entirely on domestic chips.",
-    "actualOutcome": "Compute remains distributed among competing commercial operators building their own infrastructure. Alibaba is spending CNY 380bn (~$52B) over three years on its own buildout and launched a 10,000-chip Zhenwu cluster with China Telecom in April 2026. The closest partial analog is that state telecoms are slated to operate the bulk of the planned NDRC national network, but that is state infrastructure on a 2028 target, still in draft, and not an AI research collective.",
+    "qualitativeAccuracy": "China\u2019s compute remained spread among competing developers. The forecast requires one collective to control about half of it by midyear.",
+    "actualOutcome": "Pilz and Khan\u2019s December study models ByteDance\u2019s Seed, Alibaba\u2019s Qwen, Tencent, DeepSeek and others separately. It estimates year-end access of about 350,000 B300-equivalents for Seed and 110,000 for Qwen.",
     "supportingEvidence": [
+      {
+        "text": "Pilz and Khan\u2019s December estimates of AI compute by developer and location",
+        "url": "https://techstatecraft.org/wp-content/uploads/2026/12/A-US-China-Net-Assessment-in-AI-Compute_Pilz-and-Khan_December-2026_2026-12-04_1348-ET.pdf"
+      },
+      {
+        "text": "Fortune\u2019s November survey of China\u2019s competing AI labs",
+        "url": "https://fortune.com/2026/11/28/china-ai-deep-bench/"
+      },
       {
         "text": "Tom's Hardware: Z.ai powers up 1GW datacenter built entirely on Chinese chips",
         "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/z-ai-powers-up-1gw-ai-data-center-built-entirely-on-chinese-chips"
@@ -2405,7 +2589,7 @@
         "url": "https://www.bloomberg.com/news/articles/2026-06-09/china-prepares-295-billion-plan-to-fund-nationwide-ai-buildout"
       }
     ],
-    "lastEvaluated": "2026-11-05",
+    "lastEvaluated": "2026-12-15",
     "analystCommentary": [
       {
         "date": "2026-07-28",
@@ -2414,6 +2598,10 @@
       {
         "date": "2026-11-05",
         "comment": "Rescored from 15 to 20 under the scoring rubric, for Alibaba's faint echo of the predicted concentration. The core claim remains false."
+      },
+      {
+        "date": "2026-12-15",
+        "comment": "These are later estimates of access, including rented capacity. They reinforce the evidence for separate organizations without giving a directly comparable midyear share."
       }
     ]
   },
@@ -2431,9 +2619,13 @@
     "timelineSegment": "Mid 2026",
     "status": "Inaccurate / Debunked",
     "accuracyScore": 0,
-    "qualitativeAccuracy": "False, and easy to mis-score. An 80% figure does appear prominently in 2026 Chinese AI-infrastructure reporting, but it is a domestic-content target. The NDRC's draft national compute plan would rely on local suppliers such as Huawei for at least 80% of technology, including AI chips. That is a sourcing goal that would squeeze out Nvidia and AMD, not a rule concentrating chips into one geographic zone.",
-    "actualOutcome": "Chip allocation in China is centrally steered but broadly distributed. A chip committee under Vice Premier Ding Xuexiang allocates scarce domestic supply, with Ascend mandatory for state-affiliated entities, but named major customers include Alibaba, Tencent, ByteDance and DeepSeek. Huawei is targeting ~600k Ascend 910C units in 2026 and Cambricon ~500k accelerators, spread across many buyers.",
+    "qualitativeAccuracy": "We found no evidence of a Tianwan zone receiving over 80% of the country\u2019s new AI chips.",
+    "actualOutcome": "A proposal for a national network included an 80% target for domestic sourcing. That target concerns who manufactures the equipment. It says nothing about how many chips went to a single site.",
     "supportingEvidence": [
+      {
+        "text": "Pilz and Khan\u2019s December estimates of AI compute by developer and location",
+        "url": "https://techstatecraft.org/wp-content/uploads/2026/12/A-US-China-Net-Assessment-in-AI-Compute_Pilz-and-Khan_December-2026_2026-12-04_1348-ET.pdf"
+      },
       {
         "text": "Tom's Hardware: China's draft plan targets 80% domestic chips",
         "url": "https://www.tomshardware.com/tech-industry/china-drafts-295-billion-plan-to-build-a-national-ai-data-center-grid-running-on-80-percent-domestic-chips"
@@ -2443,7 +2635,7 @@
         "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/chinas-chip-champions-ramp-up-production-of-ai-accelerators-at-domestic-fabs-but-hbm-and-fab-production-capacity-are-towering-bottlenecks"
       }
     ],
-    "lastEvaluated": "2026-11-05",
+    "lastEvaluated": "2026-12-15",
     "analystCommentary": [
       {
         "date": "2026-07-28",
@@ -2452,6 +2644,10 @@
       {
         "date": "2026-11-05",
         "comment": "Corrected to say the 80% is a target in a draft plan, not a settled mandate, and replaced a weaker source. Rescored from 10 to 0 under the scoring rubric: there is no CDZ, chips go to many buyers, and the matching 80% figure is a coincidence."
+      },
+      {
+        "date": "2026-12-15",
+        "comment": "The December compute assessment also describes separate purchasers and operators. The predicted destination and concentration remain unsupported."
       }
     ]
   },
@@ -2465,11 +2661,19 @@
       "OpenBrain"
     ],
     "timelineSegment": "Mid 2026",
-    "status": "In Progress / Monitoring",
-    "accuracyScore": null,
-    "qualitativeAccuracy": "Not yet due, and currently unsupported. The scenario's own Security Forecast supplement places OpenBrain at SL3 in December 2026, roughly five months out, so the prediction is not falsified. But as of July 2026 no US frontier lab claims RAND SL3, and none has been independently assessed at it. Google DeepMind is the only lab that indexes to RAND's ladder explicitly, and its Frontier Safety Framework v3.1 (April 2026) sets its current bar at 'Security Level 2+' \u2014 a coinage defined as SL2 plus insider-threat measures, deliberately below SL3. DeepMind reserves SL3 for the ML-R&D-acceleration threshold, which Gemini 3.1 Pro remains below.",
-    "actualOutcome": "Leading US labs are plausibly in an SL2-to-SL3 transition with several SL3 components deployed \u2014 egress bandwidth limits, two-party authorization for weight access, binary allowlisting, dedicated insider-risk teams \u2014 but no lab is demonstrably at the full SL3 benchmark and no verification pathway exists. RAND states its security levels are 'neither a complete standard nor a compliance regime,' so there is no auditor and no pass/fail test. Superforecasters at the Swift Centre put only 38% on any public SL3-audit commitment by the end of 2026.",
+    "status": "Partially Accurate",
+    "accuracyScore": 40,
+    "qualitativeAccuracy": "Labs improved protection of sensitive model weights. Whether a lab met RAND\u2019s full Level 3 benchmark at the relevant time remains unverified.",
+    "actualOutcome": "RAND published a 262-control framework in 2026. In December, Anthropic reported requiring additional protections for its most capable models. We found no public assessment establishing full RAND SL3 attainment or a date when China considered the specific theft in the scenario.",
     "supportingEvidence": [
+      {
+        "text": "Anthropic\u2019s December assessment of research acceleration and security",
+        "url": "https://www.anthropic.com/news/risk-report-updates"
+      },
+      {
+        "text": "AI 2027\u2019s separate security forecast",
+        "url": "https://ai-2027.com/research/security-forecast"
+      },
       {
         "text": "RAND: Securing AI Model Weights (SL3 = thwarts cybercrime syndicates and insider threats, OC3)",
         "url": "https://www.rand.org/pubs/research_reports/RRA2849-1.html"
@@ -2511,7 +2715,7 @@
         "url": "https://www.nextgov.com/artificial-intelligence/2026/10/openai-bugging-case-highlights-ais-insider-threat-problem/416596/"
       }
     ],
-    "lastEvaluated": "2026-11-05",
+    "lastEvaluated": "2026-12-15",
     "analystCommentary": [
       {
         "date": "2026-07-28",
@@ -2532,8 +2736,13 @@
       {
         "date": "2026-11-05",
         "comment": "Still not due, and still no lab claims SL3. RAND published a concrete SL3 standard of 262 controls in August, designed to be implemented in 6 to 12 months. The scenario's authors now say Anthropic and OpenAI do not deserve the SL3 label because they are not secure against current AI agents, though weights alone may look better. Rep. Ro Khanna wrote to five labs in October asking about attempted weight theft. Re-evaluate in January 2027."
+      },
+      {
+        "date": "2026-12-15",
+        "comment": "Provisional 40%. The earlier review deferred this to the December security milestone. Documented security upgrades earn some credit, but neither the threshold nor the sequence has been verified. Anthropic\u2019s ASL-3 label alone cannot establish RAND SL3."
       }
-    ]
+    ],
+    "provisional": true
   },
   {
     "id": "P061",
@@ -2548,8 +2757,8 @@
     "timelineSegment": "Late 2026",
     "status": "Confirmed Accurate",
     "accuracyScore": 100,
-    "qualitativeAccuracy": "Accurate, and close to the predicted shape. On October 26, 2026 OpenAI released GPT-6.1 Terra at a tenth of GPT-6 Astra's list price, and Epoch scores it at ECI 167.82 against Astra's 169.07. Anthropic made a similar move with Claude Haiku 5.5 on October 7. The part that did not happen is OpenBrain blowing away the competition: several labs shipped cheap, near-frontier models within weeks of each other.",
-    "actualOutcome": "Leading labs now sell much cheaper models close to their flagships. GPT-6.1 Terra sits about 1.3 ECI points below Astra; GPT-6 Luna and Claude Haiku 5.5 go lower still at $0.10/$0.50 per million tokens.",
+    "qualitativeAccuracy": "A much cheaper model close to a flagship\u2019s capabilities shipped in the predicted window.",
+    "actualOutcome": "OpenAI released GPT-6.1 Terra in October. It reported performance comparable to GPT-6 Astra on Agents\u2019 Last Exam at one-tenth of Astra\u2019s token price. The November Epoch snapshot placed them 1.3 points apart.",
     "supportingEvidence": [
       {
         "text": "OpenAI: Introducing GPT-6.1 Terra",
@@ -2568,11 +2777,15 @@
         "url": "https://epoch.ai/models/claude-haiku-5-5"
       }
     ],
-    "lastEvaluated": "2026-11-05",
+    "lastEvaluated": "2026-12-15",
     "analystCommentary": [
       {
         "date": "2026-11-05",
         "comment": "Mapping Agent-1-mini onto GPT-6.1 Terra is our judgment; no lab uses that framing. Terra is the closest match because it pairs a 10x price cut with almost no capability loss. Rescored from 95 to 100 under the scoring rubric."
+      },
+      {
+        "date": "2026-12-15",
+        "comment": "Terra remains the closest match for Agent-1-mini. Its release and pricing are directly documented. Performance parity is specific to the cited evaluation."
       }
     ]
   },
@@ -2589,9 +2802,17 @@
     "timelineSegment": "Late 2026",
     "status": "Confirmed Accurate",
     "accuracyScore": 100,
-    "qualitativeAccuracy": "Accurate under the Terra mapping. GPT-6.1 Terra lists at $1/$5 per million tokens against $10/$50 for GPT-6 Astra, which is exactly 10x. The price ladder goes further than predicted: GPT-6 Luna is 100x cheaper than Astra, and Claude Haiku 5.5 is 40x cheaper than Claude Opus 5.5.",
-    "actualOutcome": "A 10x price gap between a flagship and its near-frontier sibling now exists at list prices, with even cheaper tiers below it.",
+    "qualitativeAccuracy": "The price ratio matched exactly for both standard input and output tokens.",
+    "actualOutcome": "At launch, GPT-6.1 Terra cost $1 per million input tokens and $5 per million output tokens. The corresponding GPT-6 Astra rates were $10 and $50.",
     "supportingEvidence": [
+      {
+        "text": "OpenAI\u2019s announcement comparing GPT-6.1 Terra with GPT-6 Astra",
+        "url": "https://openai.com/index/introducing-gpt-6-1-terra/"
+      },
+      {
+        "text": "OpenAI\u2019s API pricing by model and service tier",
+        "url": "https://developers.openai.com/api/docs/pricing"
+      },
       {
         "text": "Epoch AI: GPT-6.1 Terra pricing",
         "url": "https://epoch.ai/models/gpt-6-1-terra"
@@ -2609,11 +2830,15 @@
         "url": "https://epoch.ai/models/claude-haiku-5-5"
       }
     ],
-    "lastEvaluated": "2026-11-05",
+    "lastEvaluated": "2026-12-15",
     "analystCommentary": [
       {
         "date": "2026-11-05",
         "comment": "List prices only. Astra costs more on very long prompts, and real costs depend on caching and how many tokens each model uses per task. Rescored from 95 to 100 under the scoring rubric."
+      },
+      {
+        "date": "2026-12-15",
+        "comment": "The comparison uses the same service tier and token type for both models. A particular workflow\u2019s total bill can also depend on token usage and caching."
       }
     ]
   },
@@ -2629,8 +2854,8 @@
     "timelineSegment": "Late 2026",
     "status": "Inaccurate / Debunked",
     "accuracyScore": 20,
-    "qualitativeAccuracy": "Mostly wrong, and the trend runs the other way. OpenAI is winding down self-serve fine-tuning: new organizations lost access on May 7, 2026, and remaining customers cannot start new jobs after January 6, 2027. No GPT-6 model is listed as tunable. On Amazon Bedrock, the only Claude model listed for fine-tuning is Claude 3 Haiku.",
-    "actualOutcome": "Labs moved customization toward prompts, tools and cheap base models rather than retraining. Fine-tuning is mainly alive on open-weight models such as Qwen3.8-27B, released under Apache 2.0.",
+    "qualitativeAccuracy": "The low-cost model did not make self-serve fine-tuning easier. OpenAI moved in the opposite direction.",
+    "actualOutcome": "OpenAI set December 15 as the cutoff for new self-serve fine-tuning jobs, moving the deadline forward from January 6, 2027. Developers can still adapt products through prompts and tools.",
     "supportingEvidence": [
       {
         "text": "OpenAI: API deprecations, self-serve fine-tuning schedule",
@@ -2649,11 +2874,15 @@
         "url": "https://huggingface.co/Qwen/Qwen3.8-27B"
       }
     ],
-    "lastEvaluated": "2026-11-05",
+    "lastEvaluated": "2026-12-15",
     "analystCommentary": [
       {
         "date": "2026-11-05",
         "comment": "Partial credit only because the need the scenario describes, adapting cheap models to specific applications, is real and is being met by other means."
+      },
+      {
+        "date": "2026-12-15",
+        "comment": "The revised cutoff strengthens the evidence against the forecast. The limited credit reflects easier customization by other methods."
       }
     ]
   },
@@ -2665,9 +2894,17 @@
     "originalScenario": "Late 2026: AI Takes Some Jobs",
     "predictedDate": "Late 2026",
     "timelineSegment": "Late 2026",
-    "qualitativeAccuracy": "Accurate. AI is now treated as a defining economic story rather than a passing hype cycle. Gartner expects AI providers to spend nearly $1 trillion on infrastructure in 2026, Anthropic has filed to go public, and 79% of Americans in Gallup's latest survey expect AI to reduce US jobs over the next decade, up from 73% in 2025. As the scenario says, people still disagree about how big it is, and a market selloff on November 5 shows that the doubts have not gone away.",
-    "actualOutcome": "The debate has moved from whether AI matters to how much, and how to feel about it. Public attitudes have cooled even as the technology's importance became widely accepted.",
+    "qualitativeAccuracy": "By late 2026, businesses, governments and workers treated AI as a major economic force even as they disagreed about its benefits.",
+    "actualOutcome": "Anthropic priced its IPO in November. At the December G20, leaders debated international oversight of AI. Gallup\u2019s research also shows substantial anxiety about its effects on employment.",
     "supportingEvidence": [
+      {
+        "text": "Anthropic\u2019s November IPO pricing announcement",
+        "url": "https://www.anthropic.com/news/anthropic-prices-initial-public-offering"
+      },
+      {
+        "text": "Associated Press on AI policy at the December G20",
+        "url": "https://apnews.com/article/82bb74d00ac9029900fabd2302971d4e"
+      },
       {
         "text": "Gallup: Americans cool toward AI; 79% expect fewer US jobs",
         "url": "https://news.gallup.com/poll/712751/americans-cool-toward.aspx"
@@ -2689,9 +2926,13 @@
       {
         "date": "2026-11-05",
         "comment": "Accepting AI as the next big thing does not mean liking it. The scenario's authors say the survey they used for public salience has barely moved, though they think AI is clearly more salient than a year ago. Rescored from 90 to 100 under the scoring rubric: continued disagreement is what the scenario itself expected."
+      },
+      {
+        "date": "2026-12-15",
+        "comment": "These developments support the forecast about perceived importance. They do not imply widespread approval or certainty that every AI investment will pay off."
       }
     ],
-    "lastEvaluated": "2026-11-05",
+    "lastEvaluated": "2026-12-15",
     "categories": [
       "Public Opinion",
       "Market Impact"
@@ -2707,11 +2948,15 @@
       "Economics"
     ],
     "timelineSegment": "Late 2026",
-    "status": "Partially Accurate",
-    "accuracyScore": 40,
-    "qualitativeAccuracy": "Well short so far. After a 4.36% drop on November 5, the S&P 500 closed at 7,353.73, up about 7.4% for 2026 (roughly 8.3% with dividends). The Nasdaq Composite is in correction, more than 10% below its October record. Even at its October 6 record the S&P was only up about 14%. Reaching 30% would now take another 21% in eight weeks.",
-    "actualOutcome": "The market is up in 2026, but by about a quarter of the predicted amount, and it sold off sharply on AI demand worries in early November.",
+    "status": "Inaccurate / Debunked",
+    "accuracyScore": 20,
+    "qualitativeAccuracy": "The predicted 30% rise is far off as of December 15. The S&P 500 has gained only 0.7% this year.",
+    "actualOutcome": "The S&P 500 closed at 6,893.46, up 47.96 points from 6,845.50 at the end of 2025. The Nasdaq Composite was down 0.6% for the year. A 30% price gain would require the S&P 500 to finish at 8,899.15.",
     "supportingEvidence": [
+      {
+        "text": "Associated Press market closes and year-to-date returns on December 15",
+        "url": "https://apnews.com/article/37b550b57015b933455a6c8c7a94d4cc"
+      },
       {
         "text": "Motley Fool: November 5 closes (S&P 500 7,353.73; Nasdaq 24,315.00)",
         "url": "https://www.fool.com/coverage/stock-market-today/2026/11/05/stock-market-today-nov-5-nvidia-slides-on-ai-chip-selloff-as-election-uncertainty-weighs/"
@@ -2725,13 +2970,18 @@
         "url": "https://chartrow.com/sp500/ytd"
       }
     ],
-    "lastEvaluated": "2026-11-05",
+    "lastEvaluated": "2026-12-15",
     "analystCommentary": [
       {
         "date": "2026-11-05",
         "comment": "Provisional, measured against the December 31, 2025 close of 6,845.50. Re-score at year end. The scenario does not name an index; we use the S&P 500 and check the Nasdaq. Rescored from 25 to 40 under the scoring rubric, whose own example for 40 is a predicted 30% rise that came in at 5%."
+      },
+      {
+        "date": "2026-12-15",
+        "comment": "Reduced from 40 to a provisional 20. Only the direction of the S&P 500 move matches. The price index would have to climb about 29% from the December 15 close by December 31."
       }
-    ]
+    ],
+    "provisional": true
   },
   {
     "id": "P066",
@@ -2746,9 +2996,25 @@
     "timelineSegment": "Late 2026",
     "status": "Partially Accurate",
     "accuracyScore": 40,
-    "qualitativeAccuracy": "AI-linked hardware did produce many of the biggest winners, but the scenario's named leaders mostly did not lead. As of November 5, Sandisk (+240%), Dell (+154%), Micron (+130%) and AMD (+89%) are far ahead of the index. Nvidia is down about 2% for the year, after falling 9% on November 5. OpenBrain's real-world analogs are not listed: Anthropic filed to go public in October and OpenAI remains private. We found no sign that AI integrators led as a group; software names such as ServiceNow (-33%), Adobe (-30%) and Salesforce (-16%) are down.",
-    "actualOutcome": "Leadership came from memory, storage, chips and servers plus energy, which is the best-performing sector on average. The top S&P 500 stock overall is Moderna, which has nothing to do with the AI trade.",
+    "qualitativeAccuracy": "Some AI hardware stocks led, but the market had barely risen and the predicted group of leaders did not emerge.",
+    "actualOutcome": "Through December 15, the leading S&P 500 stocks by percentage gain were Moderna, Sandisk and Micron. Nvidia was down about 36% for the year. Anthropic only went public in November.",
     "supportingEvidence": [
+      {
+        "text": "Associated Press market closes and year-to-date returns on December 15",
+        "url": "https://apnews.com/article/37b550b57015b933455a6c8c7a94d4cc"
+      },
+      {
+        "text": "S&P 500 year-to-date leaders, checked December 15",
+        "url": "https://www.siriusinvestors.com/stock/screener/best-performing-stocks"
+      },
+      {
+        "text": "Nvidia\u2019s year-to-date return, checked December 15",
+        "url": "https://topstocksytd.com/stocks/nvda/"
+      },
+      {
+        "text": "Anthropic\u2019s November IPO pricing announcement",
+        "url": "https://www.anthropic.com/news/anthropic-prices-initial-public-offering"
+      },
       {
         "text": "ChartRow: S&P 500 stock performance, year to date",
         "url": "https://chartrow.com/sp500/stock-performance"
@@ -2762,13 +3028,18 @@
         "url": "https://www.cnbc.com/2026/11/02/anthropic-ant-s-1-quarter-financials.html"
       }
     ],
-    "lastEvaluated": "2026-11-05",
+    "lastEvaluated": "2026-12-15",
     "analystCommentary": [
       {
         "date": "2026-11-05",
         "comment": "Provisional. Year-to-date rankings moved sharply on November 5 alone, when Micron fell 17% and Sandisk 22%, so expect these to shift again by year end. ChartRow's figures are its own estimates. Rescored from 30 to 40 under the scoring rubric: AI-linked hardware led, but the named leaders mostly did not."
+      },
+      {
+        "date": "2026-12-15",
+        "comment": "Provisional 40%. Memory and storage suppliers had strong returns. That is partial evidence for an AI-related theme, with little support for Nvidia and AI integration companies leading the year. The ranking compares individual returns, not index contributions."
       }
-    ]
+    ],
+    "provisional": true
   },
   {
     "id": "P067",
@@ -2783,9 +3054,17 @@
     "timelineSegment": "Late 2026",
     "status": "Confirmed Accurate",
     "accuracyScore": 100,
-    "qualitativeAccuracy": "Accurate. Stanford's August 2026 update finds workers aged 22 to 25 in highly AI-exposed jobs now 19% below where they would be had they tracked less-exposed peers, up from 15% a year earlier. Indeed reports that only 4.5% of software development postings were entry-level in Q1 2026, the lowest of any sector, while 69.3% were senior.",
-    "actualOutcome": "Entry-level software hiring has shrunk sharply while senior hiring recovers. Stanford's authors still see no widespread job displacement across the economy, and they do not claim AI is the only cause.",
+    "qualitativeAccuracy": "Entry-level technical hiring weakened markedly as employers placed more weight on experience.",
+    "actualOutcome": "Indeed found that 69.3% of software development openings in the first quarter were senior roles. At Anthropic, junior hires fell from 27% to 9% of technical hires. Stanford separately found a 19% relative employment gap for young workers in highly AI-exposed occupations.",
     "supportingEvidence": [
+      {
+        "text": "Anthropic\u2019s study of its own technical hiring and work patterns",
+        "url": "https://www.anthropic.com/research/employment-at-anthropic"
+      },
+      {
+        "text": "Anthropic Economic Index, December 2026",
+        "url": "https://www.anthropic.com/research/economic-index-december-2026-report"
+      },
       {
         "text": "Stanford Digital Economy Lab: AI employment gap for young workers widens to 19%",
         "url": "https://digitaleconomy.stanford.edu/news/canariesaug26/"
@@ -2799,11 +3078,15 @@
         "url": "https://www.newyorkfed.org/research/college-labor-market/index.html"
       }
     ],
-    "lastEvaluated": "2026-11-05",
+    "lastEvaluated": "2026-12-15",
     "analystCommentary": [
       {
         "date": "2026-11-05",
         "comment": "The turmoil is well documented. How much of it AI causes is still debated, since interest rates, post-pandemic over-hiring and tighter budgets all point the same way. Rescored from 95 to 100 under the scoring rubric: the prediction is about the turmoil, which is well documented, not about its cause."
+      },
+      {
+        "date": "2026-12-15",
+        "comment": "The hiring shift supports the claim about junior engineers. The Stanford estimate covers multiple occupations, and the December Economic Index cautions against attributing the whole change to AI."
       }
     ]
   },
@@ -2817,11 +3100,19 @@
       "Education Impact"
     ],
     "timelineSegment": "Late 2026",
-    "status": "Confirmed Accurate",
-    "accuracyScore": 100,
-    "qualitativeAccuracy": "Accurate. Claude Opus 5 scored a perfect 42/42 on the 2026 International Math Olympiad and 96% on SWE-bench Verified, and METR notes that long-open Millennium Prize Problems are now being resolved. Well-specified computer science is within reach of frontier models.",
-    "actualOutcome": "Frontier models can complete the kind of work a CS degree teaches. Their remaining weakness is open-ended research judgment, which goes beyond what a CS degree teaches: METR says Claude Opus 5.5 still has qualitative weaknesses an expert human is unlikely to show on hard, long tasks.",
+    "status": "Partially Accurate",
+    "accuracyScore": 80,
+    "qualitativeAccuracy": "Frontier systems can handle a wide range of university-level programming and mathematics tasks. The evidence falls short of the claim that they can do everything in a CS degree.",
+    "actualOutcome": "Strong coding and mathematics results establish performance on well-specified problems. METR\u2019s November evaluations also include harder optimization and judgment tasks and show that results depend on how easily success can be checked.",
     "supportingEvidence": [
+      {
+        "text": "METR\u2019s November evaluation of longer and harder tasks",
+        "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/"
+      },
+      {
+        "text": "Stanford\u2019s 2026 AI Index on technical performance",
+        "url": "https://hai.stanford.edu/ai-index/2026-ai-index-report/technical-performance"
+      },
       {
         "text": "Anthropic: Claude Opus 5 System Card (IMO 2026, SWE-bench Verified)",
         "url": "https://www-cdn.anthropic.com/c5fbac3f0b1280a933ebd26d3cb8bb9f5bdeaf48/Claude%20Opus%205%20System%20Card.pdf"
@@ -2835,11 +3126,15 @@
         "url": "https://metr.org/blog/2026-09-22-claude-opus-5-5/"
       }
     ],
-    "lastEvaluated": "2026-11-05",
+    "lastEvaluated": "2026-12-15",
     "analystCommentary": [
       {
         "date": "2026-11-05",
         "comment": "Rescored from 90 to 100 under the scoring rubric. The earlier deduction was for open-ended research judgment, which the prediction does not claim. Nobody has literally run models through a whole CS curriculum, so this is inferred from benchmarks and competitions well above that level."
+      },
+      {
+        "date": "2026-12-15",
+        "comment": "Revised from 100 to 80. Solving individual problems well above undergraduate level does not demonstrate consistent performance across a full curriculum, including open-ended projects."
       }
     ]
   },
@@ -2856,9 +3151,17 @@
     "timelineSegment": "Late 2026",
     "status": "Partially Accurate",
     "accuracyScore": 80,
-    "qualitativeAccuracy": "Directionally right, but this specific group is poorly measured. PwC's 2026 barometer finds a 62% average advertised wage premium for AI skills, up from 57%. Indeed finds software hiring tilting toward senior roles. Advertised pay for agent-focused engineering roles centers around $213k. None of these isolates people who manage and quality-check teams of AIs.",
-    "actualOutcome": "Experienced engineers who work well with AI are in demand and well paid. Evidence that managing AIs is itself a distinct, highly paid skill is thinner, and advertised premiums may overstate what employers actually pay.",
+    "qualitativeAccuracy": "Demand and pay are high for people with AI skills. The evidence is less specific about people who supervise teams of agents.",
+    "actualOutcome": "PwC reported a 62% average wage premium for AI skills in job listings. Anthropic\u2019s hiring managers described greater emphasis on independent judgment as agents took on more implementation work.",
     "supportingEvidence": [
+      {
+        "text": "PwC\u2019s 2026 Global AI Jobs Barometer",
+        "url": "https://www.pwc.com/gx/en/news-room/press-releases/2026/pwc-2026-ai-jobs-barometer.html"
+      },
+      {
+        "text": "Anthropic\u2019s study of its own technical hiring and work patterns",
+        "url": "https://www.anthropic.com/research/employment-at-anthropic"
+      },
       {
         "text": "PwC: 2026 Global AI Jobs Barometer (62% premium)",
         "url": "https://www.prnewswire.com/news-releases/ai-reshapes-global-labour-market-into-two-distinct-paths-rewarding-human-skills-pwc-2026-global-ai-jobs-barometer-302798987.html"
@@ -2872,11 +3175,15 @@
         "url": "https://agentic-engineering-jobs.com/ai-agent-frameworks-job-market-2026"
       }
     ],
-    "lastEvaluated": "2026-11-05",
+    "lastEvaluated": "2026-12-15",
     "analystCommentary": [
       {
         "date": "2026-11-05",
         "comment": "Rescored from 70 to 80 under the scoring rubric: the direction is clearly right, but these are proxies, so it stays below 100. The strongest figures are advertised pay, and the job-listing analysis comes from a small job board."
+      },
+      {
+        "date": "2026-12-15",
+        "comment": "Neither source isolates a pay premium for checking the work of several agents. That limits the precision of the match."
       }
     ]
   },
@@ -2891,11 +3198,15 @@
       "Public Discourse"
     ],
     "timelineSegment": "Late 2026",
-    "status": "Confirmed Accurate",
-    "accuracyScore": 100,
-    "qualitativeAccuracy": "Accurate. In NACE's spring 2026 survey, employers said more than one-third of entry-level jobs require AI skills, nearly triple the share six months earlier. LinkedIn's Skills on the Rise rankings place AI literacy and AI engineering at or near the top. Career advice now routinely treats AI familiarity as a core credential.",
-    "actualOutcome": "AI skills have become standard career advice and a growing formal requirement, including for entry-level roles.",
+    "status": "Partially Accurate",
+    "accuracyScore": 80,
+    "qualitativeAccuracy": "AI literacy became prominent career advice. The evidence for its being the single most important r\u00e9sum\u00e9 skill is weaker.",
+    "actualOutcome": "NACE\u2019s spring survey put AI skills among the requirements for 35% of entry-level jobs. It found explicit mentions in 16.5% of entry-level job descriptions. Skills rankings also highlighted AI literacy.",
     "supportingEvidence": [
+      {
+        "text": "NACE Job Outlook 2026 spring update, AI skills",
+        "url": "https://naceweb.org/docs/default-source/default-document-library/2026/publication/research-report/2026-job-outlook-report-spring-update.pdf#page=10"
+      },
       {
         "text": "NACE: Employer expectations for AI skills meet student skepticism",
         "url": "https://www.naceweb.org/about-us/press/2026/ready-or-reluctant-employer-expectations-for-ai-skills-meet-student-skepticism"
@@ -2905,11 +3216,15 @@
         "url": "https://www.hrdive.com/news/ai-literacy-and-change-management-top-HR-skills/813370/"
       }
     ],
-    "lastEvaluated": "2026-11-05",
+    "lastEvaluated": "2026-12-15",
     "analystCommentary": [
       {
         "date": "2026-11-05",
         "comment": "Rescored from 90 to 100 under the scoring rubric. The prediction is about what career advice says, and that advice now puts AI at or near the top. Rankings differ by list and many still put communication or judgment alongside AI, which is a minor deviation."
+      },
+      {
+        "date": "2026-12-15",
+        "comment": "Revised from 100 to 80. Employers\u2019 growing demand supports the direction of the advice, but it does not establish a universal first-place ranking."
       }
     ]
   },
@@ -2924,11 +3239,19 @@
       "Activism"
     ],
     "timelineSegment": "Late 2026",
-    "status": "In Progress / Monitoring",
-    "accuracyScore": null,
-    "qualitativeAccuracy": "Not met so far. The largest US anti-AI march we can find drew about 350 to 400 people in San Francisco. In Washington, 13 people were arrested at OpenAI's lobbying office in August and there was a protest outside the State Department in September. A March for an AI Treaty is set for Washington and other cities on November 14. A 10,000-person turnout would be about 25 times anything seen so far in the US.",
-    "actualOutcome": "Anti-AI protest is real and growing, and job fears are high in polls, but turnout is still in the hundreds rather than the thousands.",
+    "status": "Inaccurate / Debunked",
+    "accuracyScore": 20,
+    "qualitativeAccuracy": "No 10,000-person anti-AI protest in Washington, DC could be verified through December 15.",
+    "actualOutcome": "On November 14, demonstrators marched from the US Capitol to call for an international AI treaty. Organizers reported over 1,000 people across 17 cities in six countries. They did not report a separate Washington attendance figure.",
     "supportingEvidence": [
+      {
+        "text": "Organizers\u2019 November 17 report on the AI Treaty March",
+        "url": "https://aitreatymarch.org/press/"
+      },
+      {
+        "text": "PauseAI\u2019s record of demonstrations in 2026",
+        "url": "https://pauseai.info/protests"
+      },
       {
         "text": "AI Treaty March: November 14 events in Washington, DC and other cities",
         "url": "https://aitreatymarch.org/"
@@ -2946,13 +3269,18 @@
         "url": "https://www.technologyreview.com/2026/03/02/1133814/i-checked-out-londons-biggest-ever-anti-ai-protest/"
       }
     ],
-    "lastEvaluated": "2026-11-05",
+    "lastEvaluated": "2026-12-15",
     "analystCommentary": [
       {
         "date": "2026-11-05",
         "comment": "Left unscored until after the November 14 march. We found no published turnout target for it. Re-evaluate at year end if nothing larger happens."
+      },
+      {
+        "date": "2026-12-15",
+        "comment": "Provisional 20%. The place and season match. The organizers\u2019 total covers many cities, and the rally focused on a treaty rather than the predicted wave of job losses. We found no report of a Washington crowd on the predicted scale. The late-2026 window ends December 31."
       }
-    ]
+    ],
+    "provisional": true
   },
   {
     "id": "P072",
@@ -2968,9 +3296,13 @@
     "timelineSegment": "Late 2026",
     "status": "Confirmed Accurate",
     "accuracyScore": 80,
-    "qualitativeAccuracy": "Largely accurate, though earlier and less quiet than predicted. The Pentagon signed prototype contracts worth up to $200 million each with OpenAI, Anthropic, Google and xAI in July 2025, covering areas including intelligence analysis and cybersecurity. The terms became public only through a FOIA lawsuit. Classified-network agreements followed in 2026, and ChatGPT went live on GenAI.mil in August 2026.",
-    "actualOutcome": "Frontier labs now contract directly with the Department of Defense. It stopped being quiet in February 2026, when Anthropic was labeled a supply chain risk after a dispute over usage limits and OpenAI announced its own deal within hours.",
+    "qualitativeAccuracy": "Direct contracts between frontier developers and the Pentagon were real. They began earlier and attracted more public attention than the scenario anticipated.",
+    "actualOutcome": "Prototype contracts were announced in 2025. OpenAI publicly described an agreement for classified networks in February 2026. A version of ChatGPT became available through the Pentagon\u2019s GenAI platform in August.",
     "supportingEvidence": [
+      {
+        "text": "OpenAI\u2019s February 28 announcement of its agreement with the Pentagon",
+        "url": "https://openai.com/index/our-agreement-with-the-department-of-war/"
+      },
       {
         "text": "The Intercept: Contract documents obtained through a FOIA lawsuit",
         "url": "https://theintercept.com/2026/09/08/military-ai-weapons-contracts-openai-anthropic-google/"
@@ -2988,11 +3320,15 @@
         "url": "https://www.defenseone.com/technology/2026/09/genaimil-saw-more-2-million-users-one-week-top-dod-official-says/416186/"
       }
     ],
-    "lastEvaluated": "2026-11-05",
+    "lastEvaluated": "2026-12-15",
     "analystCommentary": [
       {
         "date": "2026-11-05",
         "comment": "The scenario also expected slow integration. Adoption of unclassified tools has been faster than that, though how deeply classified workflows are integrated is not public. Rescored from 95 to 80 under the scoring rubric: the core event happened, but more than a year earlier than predicted and not quietly, which the rubric treats as noticeable deviations."
+      },
+      {
+        "date": "2026-12-15",
+        "comment": "The direct contracting relationship is well documented. Timing, public visibility and the distinction between a contract and operational use justify the existing deduction."
       }
     ]
   },
@@ -3009,9 +3345,13 @@
     "timelineSegment": "Late 2026",
     "status": "Confirmed Accurate",
     "accuracyScore": 100,
-    "qualitativeAccuracy": "Accurate. Gartner expects AI providers to spend nearly $1 trillion on AI infrastructure in 2026. Its wider count of all AI infrastructure buyers is $1.48 trillion. AI Futures' narrower bottom-up count is about $820 billion for the full year, running at about $850 billion annualized in August and on course to exit 2026 near $1 trillion a year.",
-    "actualOutcome": "Global AI infrastructure spending in 2026 is on the order of $1 trillion, depending on scope.",
+    "qualitativeAccuracy": "The available forecasts put worldwide AI capital spending close to $1 trillion for 2026.",
+    "actualOutcome": "J.P. Morgan\u2019s estimate was about $900 billion. Gartner\u2019s forecast for AI infrastructure purchases by providers was close to $1 trillion. Broader definitions that include other buyers give higher figures.",
     "supportingEvidence": [
+      {
+        "text": "J.P. Morgan\u2019s global AI capital spending outlook",
+        "url": "https://www.jpmorgan.com/insights/global-research/artificial-intelligence/ai-capex"
+      },
       {
         "text": "Gartner: Over $3.5 trillion of AI infrastructure spending could face impairment",
         "url": "https://www.gartner.com/en/newsroom/press-releases/2026-10-14-gartner-says-over-us-dollars-three-and-a-half-trillion-of-artificial-intelligence-infrastructure-spending-could-be-exposed-to-impairment-by-the-end-of-2030"
@@ -3029,13 +3369,18 @@
         "url": "https://docs.google.com/spreadsheets/d/1JfEJRIwGe7fSCIW14eC7q0sEhVWHEdetykVh9g9XnF8/edit?gid=1928509176#gid=1928509176"
       }
     ],
-    "lastEvaluated": "2026-11-05",
+    "lastEvaluated": "2026-12-15",
     "analystCommentary": [
       {
         "date": "2026-11-05",
         "comment": "Rescored from 90 to 100 under the scoring rubric. Counts bracket the figure, from about $820 billion on a narrow view to $1.48 trillion on a wide one, with the closest match near $1 trillion. The scenario's metric is the cost of owning active compute, which is not quite the same as annual spending, a minor difference."
+      },
+      {
+        "date": "2026-12-15",
+        "comment": "The estimates support the approximate scale. This remains a provisional comparison because annual infrastructure spending and the scenario\u2019s cost of owning active compute have different boundaries."
       }
-    ]
+    ],
+    "provisional": true
   },
   {
     "id": "P074",
@@ -3047,11 +3392,15 @@
       "Energy Consumption"
     ],
     "timelineSegment": "Late 2026",
-    "status": "Confirmed Accurate",
-    "accuracyScore": 100,
-    "qualitativeAccuracy": "Accurate on our estimate. Epoch's June 2026 count of 13.3 GW of IT power covered an estimated 46% of deployed AI compute, which implies about 29 GW of IT power worldwide. Epoch puts facility power at roughly 1.3x IT power, giving about 38 GW at mid-2026. Epoch's separate January estimate was already around 30 GW of total capacity.",
-    "actualOutcome": "Global AI power capacity reached about the predicted level by mid-2026 and is still rising, so the year-end figure is likely higher.",
+    "status": "Partially Accurate",
+    "accuracyScore": 80,
+    "qualitativeAccuracy": "The latest estimate suggests worldwide peak facility capacity could exceed the predicted 38 GW.",
+    "actualOutcome": "Epoch\u2019s December update puts 101 tracked facilities at 16.4 GW of IT capacity and about 21.3 GW with facility overhead. It estimates coverage of 45% of deployed AI compute. If the sample represents a similar fraction of power, the implied total is about 47 GW.",
     "supportingEvidence": [
+      {
+        "text": "Epoch AI\u2019s coverage and power estimation methodology",
+        "url": "https://epoch.ai/data/data-centers-documentation/methodology"
+      },
       {
         "text": "Epoch AI: Data on AI data centers (15.1 GW IT, 19.6 GW facility)",
         "url": "https://epoch.ai/data/ai-data-centers"
@@ -3065,13 +3414,18 @@
         "url": "https://x.com/EpochAIResearch/status/2012303496465498490"
       }
     ],
-    "lastEvaluated": "2026-11-05",
+    "lastEvaluated": "2026-12-15",
     "analystCommentary": [
       {
         "date": "2026-11-05",
         "comment": "The 38 GW is our arithmetic, not Epoch's published total, and the 46% coverage figure has a wide 90% interval of 26% to 79%. Treat the exact match as partly luck. Rescored from 90 to 100 under the scoring rubric."
+      },
+      {
+        "date": "2026-12-15",
+        "comment": "Revised from 100 to a provisional 80. The earlier estimate of 38 GW used midyear data. Dividing 21.3 GW by 0.45 gives a rough extrapolation, with substantial uncertainty about coverage and efficiency. Peak capacity and average use differ."
       }
-    ]
+    ],
+    "provisional": true
   },
   {
     "id": "P075",
@@ -3084,11 +3438,15 @@
       "Revenue"
     ],
     "timelineSegment": "Late 2026",
-    "status": "Confirmed Accurate",
-    "accuracyScore": 100,
-    "qualitativeAccuracy": "Accurate, with the two leading labs bracketing the number. Anthropic's amended S-1 reports $33.24 billion of revenue for the first nine months of 2026, including about $17 billion in Q3, so a full year above $50 billion looks likely. OpenAI told investors its annualized revenue was about $50 billion at the end of September, and we estimate its 2026 revenue at roughly $35 to 40 billion.",
-    "actualOutcome": "$45B sits between the two leading labs' likely 2026 revenue. The scenario underestimated how close the race would be, and which lab would be ahead.",
+    "status": "Partially Accurate",
+    "accuracyScore": 80,
+    "qualitativeAccuracy": "A $45 billion year is plausible for a leading lab. Full-year revenue remains unreported.",
+    "actualOutcome": "Anthropic reported $33.2 billion for January through September, including $17.0 billion in the third quarter. It would need about $11.8 billion in the fourth quarter to reach $45 billion. Another quarter at the third-quarter level would bring it to roughly $50.2 billion.",
     "supportingEvidence": [
+      {
+        "text": "Anthropic\u2019s final SEC prospectus, financial results through September 30",
+        "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm"
+      },
       {
         "text": "SEC: Anthropic, PBC amended S-1",
         "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026068676/anthropicpbc-sx1ax1.htm"
@@ -3102,13 +3460,18 @@
         "url": "https://techcrunch.com/2026/10/08/openais-revenue-is-reportedly-20-billion-less-than-previously-projected/"
       }
     ],
-    "lastEvaluated": "2026-11-05",
+    "lastEvaluated": "2026-12-15",
     "analystCommentary": [
       {
         "date": "2026-11-05",
         "comment": "Provisional until full-year results. The labs count differently: Anthropic books gross revenue from cloud partners and OpenAI books its net share, which explains why OpenAI's run rate was also reported near $70 billion. The OpenAI full-year range is our estimate. Rescored from 90 to 100 under the scoring rubric, with $45B between the two leading labs."
+      },
+      {
+        "date": "2026-12-15",
+        "comment": "Revised from 100 to a provisional 80. The latest filing gives a close comparison. An annualized sales rate at OpenAI or an average of two companies\u2019 estimates cannot establish actual revenue for one company."
       }
-    ]
+    ],
+    "provisional": true
   },
   {
     "id": "P076",
@@ -3123,9 +3486,17 @@
     "timelineSegment": "Late 2026",
     "status": "Confirmed Accurate",
     "accuracyScore": 80,
-    "qualitativeAccuracy": "Close. OpenAI's Greg Brockman testified in May that OpenAI expects to spend $50 billion on computing in 2026, about 25% above the prediction. Anthropic spent about $9 billion on compute in the first half of 2026 and is growing fast, so its year will likely come in below $40 billion.",
-    "actualOutcome": "The two leading labs bracket the $40B figure, with OpenAI above it and Anthropic likely below it.",
+    "qualitativeAccuracy": "The $40 billion prediction is close in scale to the leading labs\u2019 spending. Available figures differ in scope.",
+    "actualOutcome": "Anthropic\u2019s prospectus reports $18.8 billion of compute and infrastructure expense through September, including $9.9 billion in the third quarter. It would need about $21.2 billion in the fourth quarter to reach $40 billion. In May, OpenAI president Greg Brockman projected $50 billion in computing costs for 2026.",
     "supportingEvidence": [
+      {
+        "text": "Anthropic\u2019s final SEC prospectus, financial results through September 30",
+        "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm"
+      },
+      {
+        "text": "Reuters on OpenAI\u2019s May testimony about expected compute spending",
+        "url": "https://www.investing.com/news/stock-market-news/openai-projects-50-billion-spending-on-computing-power-this-year-brockman-says-4660756"
+      },
       {
         "text": "Yahoo Finance: OpenAI to spend $50 billion on computing in 2026, Brockman says",
         "url": "https://finance.yahoo.com/sectors/technology/articles/openai-spend-50-billion-computing-191336356.html"
@@ -3135,13 +3506,18 @@
         "url": "https://finance.yahoo.com/technology/live/anthropic-ipo-live-updates-frontier-ai-lab-discloses-revenue-and-risks-in-highly-anticipated-s-1-filing-141702607.html"
       }
     ],
-    "lastEvaluated": "2026-11-05",
+    "lastEvaluated": "2026-12-15",
     "analystCommentary": [
       {
         "date": "2026-11-05",
         "comment": "OpenAI's figure was a forecast given under oath, not a reported total, and it may not be defined the same way as Anthropic's compute costs. Rescored from 85 to 80 under the scoring rubric: a 25% gap to OpenAI's figure is a noticeable deviation."
+      },
+      {
+        "date": "2026-12-15",
+        "comment": "Provisional 80%. The OpenAI figure is a forecast. Anthropic\u2019s expense category includes infrastructure. Neither provides an exact full-year comparison yet."
       }
-    ]
+    ],
+    "provisional": true
   },
   {
     "id": "P077",
@@ -3154,11 +3530,15 @@
       "Energy Consumption"
     ],
     "timelineSegment": "Late 2026",
-    "status": "Confirmed Accurate",
-    "accuracyScore": 100,
-    "qualitativeAccuracy": "Accurate on the best available estimates. SemiAnalysis's Dylan Patel projected in March that Anthropic would reach five or six gigawatts by the end of 2026, with OpenAI a little higher. In early November he put the two labs together at about 10 GW for the end of 2026.",
-    "actualOutcome": "Each leading lab is expected to end 2026 at around 5 to 6 GW, which matches the prediction.",
+    "status": "Partially Accurate",
+    "accuracyScore": 80,
+    "qualitativeAccuracy": "Analyst estimates put a leading lab in the neighborhood of 6 GW. A measured peak for a single lab remains unavailable.",
+    "actualOutcome": "Dylan Patel estimated roughly 10 GW for OpenAI and Anthropic together by year-end. A December assessment puts their access to computing capacity at similar levels, though the mix of chips and facilities differs.",
     "supportingEvidence": [
+      {
+        "text": "Pilz and Khan\u2019s December estimates of AI compute by developer and location",
+        "url": "https://techstatecraft.org/wp-content/uploads/2026/12/A-US-China-Net-Assessment-in-AI-Compute_Pilz-and-Khan_December-2026_2026-12-04_1348-ET.pdf"
+      },
       {
         "text": "Dwarkesh Podcast: Dylan Patel on compute bottlenecks",
         "url": "https://www.dwarkesh.com/p/dylan-patel"
@@ -3168,13 +3548,18 @@
         "url": "https://fourweekmba.com/ai-openai-anthropic-to-buy-30-of-worlds-new-compute-in-2027/"
       }
     ],
-    "lastEvaluated": "2026-11-05",
+    "lastEvaluated": "2026-12-15",
     "analystCommentary": [
       {
         "date": "2026-11-05",
         "comment": "These are one analyst firm's projections, not company disclosures, and they may mix IT and facility power. Neither lab publishes a figure for capacity actually running. Rescored from 85 to 100 under the scoring rubric: the best available estimates match the predicted level."
+      },
+      {
+        "date": "2026-12-15",
+        "comment": "Revised from 100 to a provisional 80. A combined estimate cannot verify either lab\u2019s individual peak demand. Contracts for future power also cannot be counted as operating capacity."
       }
-    ]
+    ],
+    "provisional": true
   },
   {
     "id": "P078",
@@ -3189,9 +3574,17 @@
     "timelineSegment": "Late 2026",
     "status": "Confirmed Accurate",
     "accuracyScore": 80,
-    "qualitativeAccuracy": "About right on our estimate. Epoch finds that 72% of AI compute delivered since 2022 went to the US, rising to 78% in the first half of 2026. Applied to about 38 GW worldwide at mid-2026, that gives roughly 27 to 30 GW in the US, and capacity is still being added quickly, so about 33 GW by year end is plausible. That is about 2.5% of 1.34 TW.",
-    "actualOutcome": "US AI power is likely about 2 to 3% of national generating capacity by the end of 2026, in line with the prediction.",
+    "qualitativeAccuracy": "Two rough calculations put US AI capacity close to the forecast of 33 GW. This measures peak capacity, not the share of electricity consumed over the year.",
+    "actualOutcome": "Pilz and Khan estimate about 25 GW of AI IT capacity added in the US from 2023 through 2026. Applying an illustrative 30% overhead gives about 32.5 GW. Applying the US share of chip deliveries through June (72%) to the tracker\u2019s updated global estimate of 47 GW gives about 34 GW.",
     "supportingEvidence": [
+      {
+        "text": "Pilz and Khan\u2019s December estimates of AI compute by developer and location",
+        "url": "https://techstatecraft.org/wp-content/uploads/2026/12/A-US-China-Net-Assessment-in-AI-Compute_Pilz-and-Khan_December-2026_2026-12-04_1348-ET.pdf"
+      },
+      {
+        "text": "Epoch AI\u2019s coverage and power estimation methodology",
+        "url": "https://epoch.ai/data/data-centers-documentation/methodology"
+      },
       {
         "text": "Epoch AI: Where are the world's AI chips?",
         "url": "https://epoch.ai/latest/introducing-the-ai-chip-imports-explorer"
@@ -3205,13 +3598,18 @@
         "url": "https://www.dwarkesh.com/p/dylan-patel"
       }
     ],
-    "lastEvaluated": "2026-11-05",
+    "lastEvaluated": "2026-12-15",
     "analystCommentary": [
       {
         "date": "2026-11-05",
         "comment": "This is derived, not measured. We found no published figure for US AI power specifically. Estimates of all US data centers, at about 4 to 5% of electricity use, are a different and broader measure."
+      },
+      {
+        "date": "2026-12-15",
+        "comment": "Provisional 80%. Both calculations put the share near 2.5% using the scenario\u2019s 1.34 TW denominator. Capacity additions omit earlier sites, and chip deliveries are an imperfect proxy for electricity demand."
       }
-    ]
+    ],
+    "provisional": true
   },
   {
     "id": "P079",
