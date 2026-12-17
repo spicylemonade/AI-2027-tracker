@@ -1,6 +1,6 @@
 import React from 'react';
 import {
-  AECI_BASELINE, AECI_EXTRAPOLATED_P80_POINTS, AECI_MEDIANS,
+  AECI_BASELINE, AECI_EXTRAPOLATED_P80_POINTS, AECI_HORIZON_FALLBACK_POINTS, AECI_MEDIANS,
   AECI_MODELS, AECI_PACE, AECI_SOURCE, AECI_UNEVEN,
 } from './data/aeciProgress';
 
@@ -89,7 +89,7 @@ const smallCloseUpLabels = {
 };
 
 export const AeciPoints = ({ sx, sy, colors, scoreView, compact, zoomed, uncertainty, Bar, formatHours, left, right }) => {
-  const models = scoreView ? AECI_MODELS : AECI_EXTRAPOLATED_P80_POINTS;
+  const models = scoreView ? AECI_MODELS : AECI_HORIZON_FALLBACK_POINTS;
   const points = models.map(p => ({
     ...p, x: sx(scoreView ? p.scoreDate : p.releaseDate), y: sy(p.aeci),
   }));

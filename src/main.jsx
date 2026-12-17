@@ -838,14 +838,28 @@ const MetrProgressChart = ({ scoreView }) => {
 
             {!scoreView && showEciExtrapolations && ECI_EXTRAPOLATED_P80_POINTS.map((p) => {
               const px = sx(p.releaseDate), py = sy(p.hours);
+              const showLabel = zoomedToModels ? true : (p.showInOverview && (!compact || p.model !== 'Claude Fable 5.2'));
+              const dx = (zoomedToModels && p.zoomDx !== undefined) ? p.zoomDx : (p.labelDx ?? 0);
+              const dy = (zoomedToModels && p.zoomDy !== undefined) ? p.zoomDy : (p.labelDy ?? 28);
+              const anchor = (zoomedToModels && p.zoomAnchor) ? p.zoomAnchor : (p.anchor ?? (dx < 0 ? 'end' : dx > 0 ? 'start' : 'middle'));
+              const estWidth = p.label.length * 5.8 + 4;
+              let tx = px + dx;
+              const minX = pad.l + 4, maxX = W - pad.r - 4;
+              if (anchor === 'start' && tx + estWidth > maxX) tx = maxX - estWidth;
+              if (anchor === 'middle' && tx + estWidth / 2 > maxX) tx = maxX - estWidth / 2;
+              if (anchor === 'middle' && tx - estWidth / 2 < minX) tx = minX + estWidth / 2;
+              if (anchor === 'end' && tx - estWidth < minX) tx = minX + estWidth;
+              const lineStartY = dy < 0 ? py - 6 : py + 6;
+              const lineEndY = dy < 0 ? py + dy + 3 : py + dy - 10;
               return (
                 <g key={p.id}>
                   <title>{`${p.model}: about ${formatCompactMetrHours(p.hours)} p80, 90% range ${formatBounds(p.low, p.high)}. Epoch ECI ${p.eci}.`}</title>
                   {showUncertainty && <UncertaintyBar x={px} low={p.low} high={p.high} color={c.extrapolated} estimated />}
                   <polygon points={`${px},${py - 5.5} ${px + 5.5},${py} ${px},${py + 5.5} ${px - 5.5},${py}`} fill={c.extrapolated} opacity="0.9" />
-                  <line x1={px} x2={px} y1={py + 6} y2={py + (compact && !zoomedToModels ? 39 : 30)}
-                    stroke={c.extrapolated} opacity="0.5" />
-                  <text x={px + (compact && !zoomedToModels ? 7 : 0)} y={py + (compact && !zoomedToModels ? 50 : 41)} textAnchor="middle" fill={c.extrapolated} fontSize="10" fontWeight="600">{p.label}</text>
+                  {showLabel && <>
+                    <line x1={px} x2={tx} y1={lineStartY} y2={lineEndY} stroke={c.extrapolated} opacity="0.5" strokeWidth="0.9" />
+                    <text x={tx} y={py + dy} textAnchor={anchor} fill={c.extrapolated} stroke={c.bg} strokeWidth="3" paintOrder="stroke" fontSize="10" fontWeight="600">{p.label}</text>
+                  </>}
                 </g>
               );
             })}
@@ -883,9 +897,13 @@ const MetrProgressChart = ({ scoreView }) => {
             METR’s last published p80 was for an early Mythos Preview. Later points are tracker estimates.
           </p>
           <p>
-            <a className={sourceLinkClass} href={AECI_SOURCE.kaplan}>Anthropic reports {astra62.aeci} AECI</a> for{' '}
-            <strong>GPT-6.2 Astra</strong> (square) using public settings. The tracker’s Claude-based fit translates
-            that to about {roundEstimate(astra62.hours)} hours. Claude scores use internal settings, which limits direct comparisons.
+            Task horizons follow a strict source priority: published <strong>METR</strong> p80 measurements first,{' '}
+            <a className={sourceLinkClass} href="https://epoch.ai/eci" target="_blank" rel="noopener noreferrer">Epoch ECI</a>{' '}
+            (diamonds) for released models without METR results, and <strong>Anthropic AECI</strong> (triangles) for
+            internal models and releases without an Epoch score (Mythos Preview). On Epoch’s scale,{' '}
+            <a className={sourceLinkClass} href="https://epoch.ai/models/gpt-6-3-astra" target="_blank" rel="noopener noreferrer"><strong>{frontierFit.model}</strong></a>{' '}
+            scores {frontierFit.eci.toFixed(1)}, translating to about {roundEstimate(frontierFit.hours)} hours (90% range {formatRange(frontierFit.low, frontierFit.high)}).
+            The <a href="#aeci" className={`font-medium ${activeColors.accentGreen} hover:underline`}>AECI to 300 view</a> keeps Anthropic’s full AECI series, including {astra62.model} at {astra62.aeci} AECI.
           </p>
           <p>
             The blue dashed line shows <a className={sourceLinkClass} href={AECI_SOURCE.blog}>Anthropic’s rising compute
@@ -913,14 +931,14 @@ const MetrProgressChart = ({ scoreView }) => {
             <li>
               <strong>Testing.</strong> Predicting each model from earlier ones only, the ECI fit was typically off by a factor of
               about {backtest.rmseFactor.toFixed(1)}, and its ranges held {Math.round(backtest.coverage * backtest.tests)} of {backtest.tests} results.
-              The last 7 came in below prediction, though Mythos Preview (early), which has no Epoch score, came in about 1.35× above
-              on an interpolated one. Other reasonable fits put GPT-6 Astra anywhere from about 4 to 14 h. AECI has fewer measured models,
+              The last 7 came in below prediction, though Mythos Preview (early), which has no Epoch score, came in about 1.39× above
+              on an interpolated one. Other reasonable fits put GPT-6 Astra anywhere from about 4 to 13 h. AECI has fewer measured models,
               and 3 of its 5 forward tests fell inside the range.
             </li>
             <li>
               <strong>Why ECI and AECI differ.</strong> They agree within 2 points on the Claude models METR has measured and both
-              score, and split by up to 9 points only on later models, so METR&apos;s data can&apos;t show which is right. ECI does
-              include long-running agentic tests. Seven of GPT-6 Astra’s 24 benchmarks fall in this group, including MirrorCode and FrontierSWE. Indexes built
+              score, and split by up to 10 points only on later models, so METR&apos;s data can&apos;t show which is right. ECI does
+              include long-running agentic tests. Eight of GPT-6 Astra’s 28 benchmarks fall in this group, including MirrorCode and FrontierSWE. Indexes built
               only from software or agentic benchmarks predicted METR worse than the full ECI. AECI relies mostly on Anthropic&apos;s
               internal benchmarks. Each refit changes earlier scores too. We use the December 4 fit throughout
               and approximate local score uncertainty from the <a className={sourceLinkClass} href={AECI_SOURCE.riskUpdate}>December risk update</a>.

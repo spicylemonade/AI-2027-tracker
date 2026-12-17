@@ -27,6 +27,14 @@ export const AECI_EXTRAPOLATED_P80_POINTS = AECI_MODELS.filter(p => p.internal |
   low: estimates.aeci[p.model].low,
   high: estimates.aeci[p.model].high,
 }));
+// Released models with an Epoch ECI score use ECI on the Task horizons chart (METR > ECI > AECI priority).
+const AECI_REPLACED_BY_ECI = new Set([
+  'Claude Mythos 5', 'Claude Opus 5', 'Claude Mythos 5.1',
+  'Claude Opus 5.5', 'Claude Mythos 5.2', 'GPT-6.2 Astra',
+]);
+export const AECI_HORIZON_FALLBACK_POINTS = AECI_EXTRAPOLATED_P80_POINTS.filter(
+  p => !AECI_REPLACED_BY_ECI.has(p.model),
+);
 
 // Figure 2. Paths are [date, AECI] vertices, not extrapolations from our horizon fit.
 // The paper reports the pooled median crossing month, not a pooled trajectory.

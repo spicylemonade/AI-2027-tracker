@@ -23,7 +23,8 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "docs/data"
 SEED = 20261105
 AECI = json.loads((DATA / "aeci-2026-12-04.json").read_text())
-AS_OF = AECI["published"]
+EPOCH_FILE = json.load(gzip.open(DATA / "epoch-eci-draws-2026-12-17.json.gz", "rt", encoding="utf-8"))
+AS_OF = max(AECI["published"], EPOCH_FILE["retrieved"])
 AI_2027_PUBLISHED = "2025-04-03"
 LEVEL = 0.90
 
@@ -115,8 +116,8 @@ def round_floats(value, digits=4):
 
 v11 = yaml.safe_load(gzip.open(DATA / "metr-benchmark-results-1_1.yaml.gz"))["results"]
 v10 = yaml.safe_load(gzip.open(DATA / "metr-benchmark-results-1_0.yaml.gz"))["results"]
-epoch = json.load(gzip.open(DATA / "epoch-eci-draws-2026-11-05.json.gz", "rt", encoding="utf-8"))["models"]
-obs_file = json.load(gzip.open(DATA / "epoch-eci-observations-2026-11-05.json.gz", "rt", encoding="utf-8"))
+epoch = EPOCH_FILE["models"]
+obs_file = json.load(gzip.open(DATA / "epoch-eci-observations-2026-12-17.json.gz", "rt", encoding="utf-8"))
 aeci_fits = json.loads((DATA / "aeci-fits.json").read_text())["fits"]
 p80_hours = lambda k: v11[k]["metrics"]["p80_horizon_length"]["estimate"] / 60
 p50_hours = lambda k: v11[k]["metrics"]["p50_horizon_length"]["estimate"] / 60
@@ -148,7 +149,11 @@ def eci_interval(name, k=40000, train=None, y=None):
     return np.exp(np.quantile(out, [q, 1 - q]))
 
 
-ECI_TARGETS = ["GPT-6 Astra", "Claude Opus 5.5", "GPT-6.1 Sol", "GPT-6.1 Terra", "GPT-5.6 Sol", "Claude Opus 5"]
+ECI_SITE_MODELS = [
+    "Claude Fable 5", "Claude Opus 5", "Claude Fable 5.1", "GPT-6 Astra",
+    "Claude Opus 5.5", "Claude Fable 5.2", "GPT-6.2 Astra", "GPT-6.3 Astra",
+]
+ECI_TARGETS = ECI_SITE_MODELS + ["GPT-6.1 Sol", "GPT-6.1 Terra", "GPT-5.6 Sol"]
 estimates = {}
 for name in ECI_TARGETS:
     low, high = eci_interval(name)
@@ -292,7 +297,7 @@ results["indexComparison"] = [
     compare("Agentic benchmarks", lambda n: capability(n, keep=AGENTIC)),
 ]
 frontier = {}
-for n in ["GPT-6 Astra", "Claude Opus 5.5"]:
+for n in ["GPT-6 Astra", "GPT-6.3 Astra", "Claude Opus 5.5"]:
     rows = by_model[n]
     frontier[n] = {"benchmarks": len(rows), "agentic": sorted(b for b, _ in rows if b in AGENTIC),
                    "scoring90PercentOrMore": sum(p >= 0.9 for _, p in rows),
@@ -389,7 +394,7 @@ checks.update({"yearCurveReaches279Minutes": reach, "authorsSayYear": 2026.35})
 lag_points = {
     "Mythos Preview (early), measured": (mythos_p80, v11["claude_mythos_preview_early_inspect"]["metrics"]["p80_horizon_length"]["ci_low"] / 60,
                                          v11["claude_mythos_preview_early_inspect"]["metrics"]["p80_horizon_length"]["ci_high"] / 60, "2026-04-07"),
-    "GPT-6 Astra, ECI": (*(estimates["GPT-6 Astra"][k] for k in ("hours", "low", "high")), "2026-09-03"),
+    **{f"{m}, ECI": (*(estimates[m][k] for k in ("hours", "low", "high")), estimates[m]["date"]) for m in ECI_SITE_MODELS},
     **{f"{m.replace(' (internal)', '')}, AECI": (*(e[k] for k in ("hours", "low", "high")), e["date"]) for m, e in aeci_estimates.items()},
 }
 results["scenario"] = {
@@ -482,7 +487,7 @@ site = {
     "asOf": AS_OF, "level": LEVEL,
     "aeciSource": {k: AECI[k] for k in ("asOf", "published", "url", "blog", "riskUpdate", "kaplan")},
     "aeciModels": [{k: v for k, v in row.items() if k != "localError"} for row in AECI["models"] + AECI["comparisons"]],
-    "eci": {k: {x: results["eci"]["estimates"][k][x] for x in ("hours", "low", "high")} for k in ["GPT-6 Astra"]},
+    "eci": {k: {x: results["eci"]["estimates"][k][x] for x in ("hours", "low", "high")} for k in ECI_SITE_MODELS},
     "aeci": {k: {x: results["aeci"]["estimates"][k][x] for x in ("hours", "low", "high")} for k in results["aeci"]["estimates"]},
     "backtest": {"tests": results["backtest"]["tests"], "coverage": results["backtest"]["eci"]["coverageMonteCarlo"], "rmseFactor": results["backtest"]["eci"]["rmseFactor"]},
     "scenarioRebaseFactor": results["scenario"]["rebaseFactor"],

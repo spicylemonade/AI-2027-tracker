@@ -51,18 +51,25 @@ test('calibration uses unique, explicit model matches from a single Epoch snapsh
 });
 
 test('current fit matches an independent Python calculation', () => {
-  close(ECI_FIT.slope, 0.14432843914462962);
-  close(ECI_FIT.intercept, -22.204412874375198);
-  close(ECI_FIT.rSquared, 0.9707683271894857);
+  close(ECI_FIT.slope, 0.14428874594009108);
+  close(ECI_FIT.intercept, -22.19095261419415);
+  close(ECI_FIT.rSquared, 0.9698917498077536);
   const astra = ECI_EXTRAPOLATED_P80_POINTS.find(p => p.model === 'GPT-6 Astra');
-  close(astra.hours, 8.999745793830106);
+  const astra63 = ECI_EXTRAPOLATED_P80_POINTS.find(p => p.model === 'GPT-6.3 Astra');
+  close(astra.hours, 8.602060033542319);
+  close(astra63.hours, 21.566065227266115);
   assert.equal(astra.ciLevel, 0.90);
-  assert.equal(METR_PROGRESS_SNAPSHOT.frontierExtrapolation, astra);
+  assert.equal(astra63.ciLevel, 0.90);
+  assert.equal(METR_PROGRESS_SNAPSHOT.frontierExtrapolation, astra63);
   assert.ok(astra.eci > ECI_FIT.maxEci);
+  assert.ok(astra63.eci > astra.eci);
 });
 
-test('the ECI series shows only the non-Anthropic frontier model, with its range', () => {
-  assert.deepEqual(ECI_EXTRAPOLATED_P80_POINTS.map(p => p.model), ['GPT-6 Astra']);
+test('the ECI series shows released models without METR p80, with their ranges', () => {
+  assert.deepEqual(ECI_EXTRAPOLATED_P80_POINTS.map(p => p.model), [
+    'Claude Fable 5', 'Claude Opus 5', 'Claude Fable 5.1', 'GPT-6 Astra',
+    'Claude Opus 5.5', 'Claude Fable 5.2', 'GPT-6.2 Astra', 'GPT-6.3 Astra',
+  ]);
   for (const p of ECI_EXTRAPOLATED_P80_POINTS) {
     assert.equal(p.eciSource, 'epoch-eci');
     assert.ok(p.low < p.hours && p.hours < p.high);
