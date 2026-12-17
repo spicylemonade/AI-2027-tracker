@@ -1,91 +1,126 @@
 {
-  "asOf": "2026-12-10",
+  "asOf": "2026-12-17",
   "level": 0.9,
   "eci": {
     "fit": {
       "n": 20,
-      "intercept": -22.2044,
+      "intercept": -22.191,
       "slope": 0.1443,
-      "rSquared": 0.9708,
-      "residualSd": 0.3128,
-      "meanX": 140.9945,
-      "sxx": 2807.1557,
-      "maxX": 157.82
+      "rSquared": 0.9699,
+      "residualSd": 0.3174,
+      "meanX": 140.94,
+      "sxx": 2806.1642,
+      "maxX": 157.71
     },
     "estimates": {
-      "GPT-6 Astra": {
-        "eci": 169.07,
-        "date": "2026-09-03",
-        "hours": 8.9997,
-        "low": 4.2358,
-        "high": 17.9654
-      },
-      "Claude Opus 5.5": {
-        "eci": 168.36,
-        "date": "2026-09-22",
-        "hours": 8.1232,
-        "low": 3.8476,
-        "high": 16.1031
-      },
-      "GPT-6.1 Sol": {
-        "eci": 168.94,
-        "date": "2026-09-29",
-        "hours": 8.8325,
-        "low": 4.1543,
-        "high": 17.8333
-      },
-      "GPT-6.1 Terra": {
-        "eci": 167.82,
-        "date": "2026-10-26",
-        "hours": 7.5141,
-        "low": 3.5374,
-        "high": 15.3027
-      },
-      "GPT-5.6 Sol": {
-        "eci": 162.99,
-        "date": "2026-07-09",
-        "hours": 3.7422,
-        "low": 1.8492,
-        "high": 7.2082
+      "Claude Fable 5": {
+        "eci": 163.68,
+        "date": "2026-06-09",
+        "hours": 4.163,
+        "low": 2.0684,
+        "high": 8.1029
       },
       "Claude Opus 5": {
-        "eci": 164.45,
+        "eci": 164.11,
         "date": "2026-07-24",
-        "hours": 4.62,
-        "low": 2.2453,
-        "high": 8.8529
+        "hours": 4.4294,
+        "low": 2.2028,
+        "high": 8.6273
+      },
+      "Claude Fable 5.1": {
+        "eci": 166.05,
+        "date": "2026-09-01",
+        "hours": 5.8603,
+        "low": 2.9083,
+        "high": 11.4879
+      },
+      "GPT-6 Astra": {
+        "eci": 168.71,
+        "date": "2026-09-03",
+        "hours": 8.6021,
+        "low": 4.0915,
+        "high": 17.0815
+      },
+      "Claude Opus 5.5": {
+        "eci": 167.79,
+        "date": "2026-09-22",
+        "hours": 7.5327,
+        "low": 3.6834,
+        "high": 14.8837
+      },
+      "Claude Fable 5.2": {
+        "eci": 172.06,
+        "date": "2026-11-09",
+        "hours": 13.9485,
+        "low": 6.5042,
+        "high": 28.3251
+      },
+      "GPT-6.2 Astra": {
+        "eci": 170.54,
+        "date": "2026-11-17",
+        "hours": 11.2015,
+        "low": 5.2731,
+        "high": 22.6845
+      },
+      "GPT-6.3 Astra": {
+        "eci": 175.08,
+        "date": "2026-12-11",
+        "hours": 21.5661,
+        "low": 9.4131,
+        "high": 47.971
+      },
+      "GPT-6.1 Sol": {
+        "eci": 167.9,
+        "date": "2026-09-29",
+        "hours": 7.6532,
+        "low": 3.6646,
+        "high": 15.2687
+      },
+      "GPT-6.1 Terra": {
+        "eci": 166.77,
+        "date": "2026-10-26",
+        "hours": 6.5018,
+        "low": 3.142,
+        "high": 12.9979
+      },
+      "GPT-5.6 Sol": {
+        "eci": 162.77,
+        "date": "2026-07-09",
+        "hours": 3.6507,
+        "low": 1.823,
+        "high": 7.0216
       }
     },
-    "looFactor": 1.3964,
+    "looFactor": 1.4038,
     "calibration": [
       {
         "model": "GPT-4 (Mar 2023)",
         "date": "2023-03-14",
-        "eci": 121.87,
+        "eci": 121.6,
         "p80Hours": 0.0148
       },
       {
         "model": "GPT-4 Turbo (Nov 2023)",
         "date": "2023-11-06",
-        "eci": 124.85,
+        "eci": 124.87,
         "p80Hours": 0.0131
       },
       {
         "model": "Claude 3 Opus",
         "date": "2024-03-04",
-        "eci": 125.63,
+        "eci": 125.71,
         "p80Hours": 0.0106
       },
       {
         "model": "GPT-4 Turbo (Apr 2024)",
         "date": "2024-04-09",
-        "eci": 125.84,
+        "eci": 125.95,
         "p80Hours": 0.0155
       },
       {
         "model": "GPT-4o (May 2024)",
         "date": "2024-05-13",
-        "eci": 128.23,
+        "eci": 128.14,
         "p80Hours": 0.0211
       },
       {
@@ -97,43 +132,43 @@
       {
         "model": "o1-preview",
         "date": "2024-09-12",
-        "eci": 133.86,
+        "eci": 133.56,
         "p80Hours": 0.0737
       },
       {
         "model": "Claude 3.5 Sonnet (October 2024)",
         "date": "2024-10-22",
-        "eci": 133.42,
+        "eci": 133.21,
         "p80Hours": 0.0433
       },
       {
         "model": "o1",
         "date": "2024-12-05",
-        "eci": 141.16,
+        "eci": 141.24,
         "p80Hours": 0.1182
       },
       {
         "model": "Claude 3.7 Sonnet",
         "date": "2025-02-24",
-        "eci": 140.99,
+        "eci": 141.06,
         "p80Hours": 0.2015
       },
       {
         "model": "o3",
         "date": "2025-04-16",
-        "eci": 146.99,
+        "eci": 147.04,
         "p80Hours": 0.4997
       },
       {
         "model": "Claude Opus 4",
         "date": "2025-05-22",
-        "eci": 142.83,
+        "eci": 142.78,
         "p80Hours": 0.3405
       },
       {
         "model": "Claude Opus 4.1",
         "date": "2025-08-05",
-        "eci": 144.74,
+        "eci": 144.64,
         "p80Hours": 0.3909
       },
       {
@@ -145,37 +180,37 @@
       {
         "model": "Gemini 3 Pro",
         "date": "2025-11-18",
-        "eci": 152.88,
+        "eci": 152.98,
         "p80Hours": 0.9024
       },
       {
         "model": "Claude Opus 4.5",
         "date": "2025-11-24",
-        "eci": 151.82,
+        "eci": 151.68,
         "p80Hours": 0.8238
       },
       {
         "model": "GPT-5.2",
         "date": "2025-12-11",
-        "eci": 154.42,
+        "eci": 154.48,
         "p80Hours": 1.1
       },
       {
         "model": "Claude Opus 4.6",
         "date": "2026-02-05",
-        "eci": 156.3,
+        "eci": 156.13,
         "p80Hours": 1.1646
       },
       {
         "model": "Gemini 3.1 Pro",
         "date": "2026-02-19",
-        "eci": 156.24,
+        "eci": 156.02,
         "p80Hours": 1.4967
       },
       {
         "model": "GPT-5.4",
         "date": "2026-03-05",
-        "eci": 157.82,
+        "eci": 157.71,
         "p80Hours": 0.898
       }
     ]
@@ -183,163 +218,163 @@
   "backtest": {
     "tests": 12,
     "eci": {
-      "rmseFactor": 1.44,
-      "biasFactor": 0.9324,
+      "rmseFactor": 1.4372,
+      "biasFactor": 0.9406,
       "coverageClassical": 0.9167,
       "coverageMonteCarlo": 0.9167
     },
     "eciLast10": {
-      "rmseFactor": 1.3862,
-      "biasFactor": 0.9417
+      "rmseFactor": 1.3843,
+      "biasFactor": 0.9494
     },
     "dateOnly": {
       "rmseFactor": 1.9241,
       "biasFactor": 1.5003
     },
     "anchorLastPlus5PointsPerDoubling": {
-      "rmseFactor": 1.3506,
-      "biasFactor": 0.9713
+      "rmseFactor": 1.359,
+      "biasFactor": 0.9702
     },
     "perModel": [
       {
         "model": "o1",
         "date": "2024-12-05",
-        "actualOverPredicted": 0.8216,
+        "actualOverPredicted": 0.8044,
         "inside": true
       },
       {
         "model": "Claude 3.7 Sonnet",
         "date": "2025-02-24",
-        "actualOverPredicted": 1.6133,
+        "actualOverPredicted": 1.6055,
         "inside": true
       },
       {
         "model": "o3",
         "date": "2025-04-16",
-        "actualOverPredicted": 1.3984,
+        "actualOverPredicted": 1.4056,
         "inside": true
       },
       {
         "model": "Claude Opus 4",
         "date": "2025-05-22",
-        "actualOverPredicted": 1.5587,
+        "actualOverPredicted": 1.5794,
         "inside": true
       },
       {
         "model": "Claude Opus 4.1",
         "date": "2025-08-05",
-        "actualOverPredicted": 1.2013,
+        "actualOverPredicted": 1.2266,
         "inside": true
       },
       {
         "model": "GPT-5",
         "date": "2025-08-07",
-        "actualOverPredicted": 0.8073,
+        "actualOverPredicted": 0.8111,
         "inside": true
       },
       {
         "model": "Gemini 3 Pro",
         "date": "2025-11-18",
-        "actualOverPredicted": 0.7657,
+        "actualOverPredicted": 0.7578,
         "inside": true
       },
       {
         "model": "Claude Opus 4.5",
         "date": "2025-11-24",
-        "actualOverPredicted": 0.8841,
+        "actualOverPredicted": 0.9102,
         "inside": true
       },
       {
         "model": "GPT-5.2",
         "date": "2025-12-11",
-        "actualOverPredicted": 0.8091,
+        "actualOverPredicted": 0.8042,
         "inside": true
       },
       {
         "model": "Claude Opus 4.6",
         "date": "2026-02-05",
-        "actualOverPredicted": 0.6701,
+        "actualOverPredicted": 0.6914,
         "inside": true
       },
       {
         "model": "Gemini 3.1 Pro",
         "date": "2026-02-19",
-        "actualOverPredicted": 0.9362,
+        "actualOverPredicted": 0.9668,
         "inside": true
       },
       {
         "model": "GPT-5.4",
         "date": "2026-03-05",
-        "actualOverPredicted": 0.4484,
+        "actualOverPredicted": 0.4532,
         "inside": false
       }
     ],
     "lastSevenBelowPrediction": 7,
-    "lastSevenGeometricRatio": 0.7425
+    "lastSevenGeometricRatio": 0.7523
   },
   "astraSensitivity": {
-    "pooledLinear": 8.9997,
+    "pooledLinear": 8.6021,
     "quadratic": {
-      "hours": 4.0592,
-      "p": 0.0831
+      "hours": 4.1304,
+      "p": 0.1113
     },
     "quadraticWithMythos": {
-      "hours": 5.9937,
-      "p": 0.2379
+      "hours": 6.0643,
+      "p": 0.2986
     },
-    "vendorInterceptsP": 0.8948,
-    "dateTermP": 0.6334,
+    "vendorInterceptsP": 0.8893,
+    "dateTermP": 0.6556,
     "withBridgedMythos": {
-      "bridgedEci": 159.5851,
-      "hours": 9.5646,
-      "mythosActualOverPredicted": 1.3535
+      "bridgedEci": 159.3325,
+      "hours": 9.1872,
+      "mythosActualOverPredicted": 1.3937
     },
-    "last10Models": 3.5865,
-    "theilSen": 12.0207,
-    "openAiOnly": 6.822,
-    "claudeOnly": 13.608,
-    "lastBacktestBiasApplied": 6.682,
-    "fiveEciPointsPerDoublingFromGpt54": 4.2715,
-    "fiveEciPointsPerDoublingFromBridgedMythos": 11.54
+    "last10Models": 3.5208,
+    "theilSen": 11.7769,
+    "openAiOnly": 6.4417,
+    "claudeOnly": 13.3366,
+    "lastBacktestBiasApplied": 6.4709,
+    "fiveEciPointsPerDoublingFromGpt54": 4.126,
+    "fiveEciPointsPerDoublingFromBridgedMythos": 11.3694
   },
   "indexComparison": [
     {
       "label": "ECI without METR's benchmark",
       "n": 20,
-      "rSquared": 0.9703,
-      "looFactor": 1.3939,
+      "rSquared": 0.9714,
+      "looFactor": 1.385,
       "publishedEciSameModels": {
-        "rSquared": 0.9708,
-        "looFactor": 1.3964
+        "rSquared": 0.9699,
+        "looFactor": 1.4038
       },
-      "astraHours": 9.1005
+      "astraHours": 8.8831
     },
     {
       "label": "Software engineering benchmarks",
       "n": 16,
-      "rSquared": 0.9039,
-      "looFactor": 1.6832,
+      "rSquared": 0.904,
+      "looFactor": 1.6831,
       "publishedEciSameModels": {
-        "rSquared": 0.9548,
-        "looFactor": 1.4417
+        "rSquared": 0.9543,
+        "looFactor": 1.4456
       },
-      "astraHours": 11.4148
+      "astraHours": 10.1811
     },
     {
       "label": "Agentic benchmarks",
       "n": 11,
-      "rSquared": 0.8111,
-      "looFactor": 1.8201,
+      "rSquared": 0.8029,
+      "looFactor": 1.8338,
       "publishedEciSameModels": {
-        "rSquared": 0.9198,
-        "looFactor": 1.5196
+        "rSquared": 0.9223,
+        "looFactor": 1.5089
       },
-      "astraHours": 5.6003
+      "astraHours": 5.5201
     }
   ],
   "frontierBenchmarkCoverage": {
     "GPT-6 Astra": {
-      "benchmarks": 24,
+      "benchmarks": 28,
       "agentic": [
         "APEX-Agents",
         "EBR-bench",
@@ -347,26 +382,41 @@
         "FrontierSWE",
         "GSO-Bench",
         "MirrorCode",
+        "PostTrainBench",
         "Remote Labor Index"
       ],
       "scoring90PercentOrMore": 9,
       "harderThanModel": [
+        "MazeBench",
+        "PostTrainBench",
         "Remote Labor Index",
         "SpireClimb"
       ]
     },
+    "GPT-6.3 Astra": {
+      "benchmarks": 11,
+      "agentic": [
+        "APEX-Agents",
+        "EBR-bench"
+      ],
+      "scoring90PercentOrMore": 6,
+      "harderThanModel": []
+    },
     "Claude Opus 5.5": {
-      "benchmarks": 21,
+      "benchmarks": 25,
       "agentic": [
         "APEX-Agents",
         "EBR-bench",
         "FrontierCode",
         "FrontierSWE",
         "MirrorCode",
+        "PostTrainBench",
         "Remote Labor Index"
       ],
-      "scoring90PercentOrMore": 8,
+      "scoring90PercentOrMore": 9,
       "harderThanModel": [
+        "MazeBench",
+        "PostTrainBench",
         "Remote Labor Index",
         "SpireClimb"
       ]
@@ -581,8 +631,8 @@
       {
         "model": "Claude 3 Opus",
         "aeci": 124.16,
-        "eci": 125.63,
-        "gap": -1.47
+        "eci": 125.71,
+        "gap": -1.55
       },
       {
         "model": "Claude 3.5 Sonnet",
@@ -593,62 +643,62 @@
       {
         "model": "Claude 3.5 Sonnet (October 2024)",
         "aeci": 132.94,
-        "eci": 133.42,
-        "gap": -0.48
+        "eci": 133.21,
+        "gap": -0.27
       },
       {
         "model": "Claude 3.7 Sonnet",
         "aeci": 140.47,
-        "eci": 140.99,
-        "gap": -0.52
+        "eci": 141.06,
+        "gap": -0.59
       },
       {
         "model": "Claude Opus 4",
         "aeci": 143.49,
-        "eci": 142.83,
-        "gap": 0.66
+        "eci": 142.78,
+        "gap": 0.71
       },
       {
         "model": "Claude Opus 4.5",
         "aeci": 151.75,
-        "eci": 151.82,
-        "gap": -0.07
+        "eci": 151.68,
+        "gap": 0.07
       },
       {
         "model": "Claude Opus 4.6",
         "aeci": 157.63,
-        "eci": 156.3,
-        "gap": 1.33
+        "eci": 156.13,
+        "gap": 1.5
       },
       {
         "model": "Claude Opus 4.7",
         "aeci": 161.1,
-        "eci": 157.55,
-        "gap": 3.55
+        "eci": 157.28,
+        "gap": 3.82
       },
       {
         "model": "Claude Opus 4.8",
         "aeci": 164.4,
-        "eci": 159.89,
-        "gap": 4.51
+        "eci": 159.64,
+        "gap": 4.76
       },
       {
         "model": "Claude Opus 5",
         "aeci": 170.73,
-        "eci": 164.45,
-        "gap": 6.28
+        "eci": 164.11,
+        "gap": 6.62
       },
       {
         "model": "Claude Fable 5.1",
         "aeci": 174.58,
-        "eci": 166.9,
-        "gap": 7.68
+        "eci": 166.05,
+        "gap": 8.53
       },
       {
         "model": "Claude Opus 5.5",
         "aeci": 177.37,
-        "eci": 168.36,
-        "gap": 9.01
+        "eci": 167.79,
+        "gap": 9.58
       }
     ],
     "predictedMythosEarlyFromEarlierModels": 4.5553,
@@ -659,9 +709,9 @@
         "looFactor": 1.5466
       },
       "epochEci": {
-        "rSquared": 0.9715,
-        "looFactor": 1.5157,
-        "opus55Hours": 11.1072
+        "rSquared": 0.9724,
+        "looFactor": 1.5096,
+        "opus55Hours": 10.5241
       }
     },
     "forwardTests": [
@@ -775,11 +825,18 @@
         "v11OverV10": 1.3716
       }
     ],
-    "hoursAsOf": 67.9499,
-    "rawHoursAsOf": 86.7791,
+    "hoursAsOf": 77.8134,
+    "rawHoursAsOf": 99.3758,
     "lagWeeks": {
       "Mythos Preview (early), measured": -3.0,
-      "GPT-6 Astra, ECI": 4.5714,
+      "Claude Fable 5, ECI": 1.8571,
+      "Claude Opus 5, ECI": 7.4286,
+      "Claude Fable 5.1, ECI": 9.4286,
+      "GPT-6 Astra, ECI": 5.0,
+      "Claude Opus 5.5, ECI": 9.2857,
+      "Claude Fable 5.2, ECI": 9.4286,
+      "GPT-6.2 Astra, ECI": 12.8571,
+      "GPT-6.3 Astra, ECI": 9.7143,
       "Claude Mythos Preview, AECI": -13.2857,
       "Claude Mythos 5, AECI": -7.5714,
       "Anthropic Model 2 early, AECI": -6.4286,
@@ -799,9 +856,37 @@
         -13.1429,
         7.2857
       ],
+      "Claude Fable 5, ECI": [
+        -6.5714,
+        12.2857
+      ],
+      "Claude Opus 5, ECI": [
+        -0.8571,
+        17.7143
+      ],
+      "Claude Fable 5.1, ECI": [
+        1.5714,
+        19.0
+      ],
       "GPT-6 Astra, ECI": [
-        -2.7143,
-        13.8571
+        -2.2857,
+        14.4286
+      ],
+      "Claude Opus 5.5, ECI": [
+        1.8571,
+        18.5714
+      ],
+      "Claude Fable 5.2, ECI": [
+        2.5714,
+        17.8571
+      ],
+      "GPT-6.2 Astra, ECI": [
+        5.7143,
+        21.7143
+      ],
+      "GPT-6.3 Astra, ECI": [
+        2.7143,
+        18.1429
       ],
       "Claude Mythos Preview, AECI": [
         -23.5714,
@@ -858,7 +943,14 @@
     },
     "lagWeeksWithAuthorsFactor": {
       "Mythos Preview (early), measured": -5.2857,
-      "GPT-6 Astra, ECI": 2.7143,
+      "Claude Fable 5, ECI": -0.2857,
+      "Claude Opus 5, ECI": 5.2857,
+      "Claude Fable 5.1, ECI": 7.4286,
+      "GPT-6 Astra, ECI": 3.2857,
+      "Claude Opus 5.5, ECI": 7.4286,
+      "Claude Fable 5.2, ECI": 7.7143,
+      "GPT-6.2 Astra, ECI": 11.1429,
+      "GPT-6.3 Astra, ECI": 8.1429,
       "Claude Mythos Preview, AECI": -15.2857,
       "Claude Mythos 5, AECI": -9.4286,
       "Anthropic Model 2 early, AECI": -8.1429,
@@ -875,9 +967,9 @@
     }
   },
   "solCheck": {
-    "predictedP50": 20.8962,
-    "predictedLow": 12.3779,
-    "predictedHigh": 35.2767,
+    "predictedP50": 20.3586,
+    "predictedLow": 11.859,
+    "predictedHigh": 34.9501,
     "metrStandardP50": 11.3,
     "metrStandardCi": [
       5,
@@ -896,17 +988,17 @@
   },
   "metrSamplingSensitivity": {
     "astraInterval": [
-      2.6722,
-      30.867
+      2.6519,
+      28.5058
     ],
     "alternatives": {
       "Drop tasks under 1 minute": {
-        "astraHours": 12.1161,
-        "rSquared": 0.9624
+        "astraHours": 11.5227,
+        "rSquared": 0.9614
       },
       "Drop tasks under 4 minutes": {
-        "astraHours": 9.1507,
-        "rSquared": 0.9532
+        "astraHours": 8.7583,
+        "rSquared": 0.9523
       }
     },
     "reconstructionMaxError": 0.0004

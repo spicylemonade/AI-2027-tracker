@@ -1,14 +1,15 @@
 # Task horizons and AECI projections
 
-Updated December 10, 2026. The tracker uses the December 4 AECI fit, the November 5 Epoch ECI snapshot and METR's TH1.1 results. The [Task horizons](https://ai2027tracker.com/#horizons) view shows the estimates in hours. [AECI to 300](https://ai2027tracker.com/#aeci) shows Anthropic’s models and projections in points. The [analysis output](data/horizon-analysis.json) contains the calibration and validation results.
+Updated December 17, 2026. The tracker uses the December 4 AECI fit, the December 17 Epoch ECI snapshot and METR's TH1.1 results. The [Task horizons](https://ai2027tracker.com/#horizons) view shows the estimates in hours. [AECI to 300](https://ai2027tracker.com/#aeci) shows Anthropic’s models and projections in points. The [analysis output](data/horizon-analysis.json) contains the calibration and validation results.
 
 ## Summary
 
-A p80 horizon is the amount of human work in a software task an agent can complete with 80% success. METR's last published TH1.1 p80 is 3.10 h for Claude Mythos Preview (early). The tracker estimates later models from capability indexes. The Claude scores are approximate readings from the December paper. Anthropic published the GPT-6.2 Astra score directly.
+A p80 horizon is the amount of human work in a software task an agent can complete with 80% success. METR's last published TH1.1 p80 is 3.10 h for Claude Mythos Preview (early). On the Task horizons chart, the tracker follows a strict source priority: **METR published p80** first, **Epoch ECI** for released models without a METR p80, and **Anthropic AECI** for internal models and releases without an Epoch score (Mythos Preview). The [AECI to 300](https://ai2027tracker.com/#aeci) view keeps Anthropic's full AECI series, including GPT-6.2 Astra.
 
 | Model | Index | Score | p80 estimate | 90% range |
 |---|---|---|---:|---:|
-| GPT-6 Astra | Epoch ECI | 169.07 | 9.0 h | 4.2–18.0 h |
+| GPT-6 Astra | Epoch ECI | 168.71 | 8.6 h | 4.1–17.0 h |
+| GPT-6.3 Astra | Epoch ECI | 175.08 | 21.6 h | 9.4–47.9 h |
 | Claude Mythos Preview | AECI | 167.95 | 6.7 h | 2.9–17.3 h |
 | Claude Mythos 5 | AECI | 169.91 | 8.9 h | 3.9–21.1 h |
 | Anthropic Model 2 early (internal) | AECI | 172.05 | 12.0 h | 5.2–29.4 h |
@@ -23,10 +24,10 @@ A p80 horizon is the amount of human work in a software task an agent can comple
 | Anthropic Model 7 (internal) | AECI | 186.32 | 89.8 h | 32.3–297 h |
 | GPT-6.2 Astra | AECI | 176.4 | 22.1 h | 9.2–53.1 h |
 
-The AI 2027 scenario reaches 67.9 h on December 10 after scaling to TH1.1. The comparison for each model uses the curve at that model's date.
+The AI 2027 scenario reaches 77.8 h on December 17 after scaling to TH1.1. The comparison for each model uses the curve at that model's date.
 
 1. **Model 7 is about six weeks ahead at the central estimate.** Its 90% range includes the scenario curve. All AECI estimates share one calibration, so they provide correlated evidence.
-2. **ECI and AECI diverge for recent models.** They differ by less than two points on the seven measured Claude models both score. The difference grows to nine points for Opus 5.5.
+2. **ECI and AECI diverge for recent models.** They differ by less than two points on the seven measured Claude models both score. The difference grows to ten points for Opus 5.5.
 3. **Coding coverage alone does not explain the gap.** Indexes using only software or agentic benchmarks predicted METR worse than the full ECI.
 4. **The validation set is small.** The ECI ranges held 11 of 12 forward tests. Three of five AECI results fell inside their ranges.
 
@@ -52,7 +53,7 @@ The three optional uneven-progress paths illustrate slower improvement on certai
 
 **Fit.** Ordinary least squares of ln(p80 hours) on Epoch ECI, for the 20 models released since 2023 that have both a published METR p80 and an Epoch score:
 
-ln(p80) = −22.2044 + 0.14433 × ECI, with R² 0.971, residual SD 0.313, and a leave-one-out error factor of 1.40.
+ln(p80) = −22.1910 + 0.14429 × ECI, with R² 0.970, residual SD 0.317, and a leave-one-out error factor of 1.40.
 
 The fit is descriptive, and it depends on one snapshot of Epoch's scores. Epoch refits all scores jointly, so a refresh must replace every row at once.
 
@@ -187,7 +188,8 @@ A constant factor is an approximation. The TH1.1 ÷ TH1.0 ratio across 15 models
 | Point | Central | From its range | With authors' 2/3 |
 |---|---:|---:|---:|
 | Mythos Preview (early), measured | 3.0 ahead | 13.1 ahead to 7.3 behind | 5.3 ahead |
-| GPT-6 Astra, ECI | 4.6 behind | 2.7 ahead to 13.9 behind | 2.7 behind |
+| GPT-6 Astra, ECI | 5.0 behind | 2.3 ahead to 14.3 behind | 3.2 behind |
+| GPT-6.3 Astra, ECI | 9.7 behind | 2.7 behind to 18.1 behind | 8.1 behind |
 | Mythos Preview, AECI | 13.3 ahead | 23.6 ahead to 2.0 ahead | 15.3 ahead |
 | Mythos 5, AECI | 7.6 ahead | 16.6 ahead to 2.7 behind | 9.4 ahead |
 | Model 2 early, AECI | 6.4 ahead | 15.1 ahead to 3.4 behind | 8.1 ahead |
@@ -263,8 +265,8 @@ The extraction script checks the source PDF's SHA-256 before using its drawing o
 |---|---|
 | `metr-benchmark-results-1_1.yaml.gz`, `metr-benchmark-results-1_0.yaml.gz` | METR's published results |
 | `metr-task-results-2026-09-07.json.gz`, `metr-task-bootstrap-source.json` | METR's task-level results, with the model mapping |
-| `epoch-eci-draws-2026-11-05.json.gz` | Epoch's ECI scores and 500 posterior draws |
-| `epoch-eci-observations-2026-11-05.json.gz` | Epoch's benchmark parameters and observations |
+| `epoch-eci-draws-2026-12-17.json.gz` | Epoch's ECI scores and 500 posterior draws |
+| `epoch-eci-observations-2026-12-17.json.gz` | Epoch's benchmark parameters and observations |
 | `aeci-fits.json` | Earlier July, September and October AECI fits used for sensitivity checks |
 | `aeci-2026-12-04.json` | December scores, dates, calibration matches and local uncertainty estimates |
 

@@ -1,7 +1,7 @@
 // Frozen source data for the task-horizon chart. See docs/methodology.md. METR rows are unchanged since
 // 2026-09-07; Epoch jointly refits its scores, so every Epoch row below comes from one snapshot.
 export default {
-  "asOf": "2026-11-05",
+  "asOf": "2026-12-17",
   "sources": {
     "metr": {
       "url": "https://metr.org/assets/benchmark_results_1_1.yaml",
@@ -12,7 +12,7 @@ export default {
     },
     "epoch": {
       "url": "https://epoch.ai/data/benchmarked_models.csv",
-      "sha256": "ac6280d25ad9749d2f377a2d8d445e6df05409ce6dfc84511558392a8406fa0f",
+      "sha256": "cd74e155f37fcbfd763d8e8b6a0f38ea95748ae6bc63716eecee1cc8e68627e2",
       "ciLevel": 0.9
     }
   },
@@ -40,7 +40,7 @@ export default {
     },
     {
       "id": "gpt_5_3_codex",
-      "reason": "Epoch published no ECI for GPT-5.3 Codex in the 2026-11-05 snapshot; no substitute version used."
+      "reason": "Epoch published no ECI for GPT-5.3 Codex in the 2026-12-17 snapshot; no substitute version used."
     }
   ],
   "measurements": [
@@ -463,7 +463,7 @@ export default {
   "epoch": [
     {
       "model": "Claude 3.5 Sonnet",
-      "eci": 130,
+      "eci": 130.0,
       "ciLow": null,
       "ciHigh": null,
       "ciLevel": 0.9,
@@ -471,119 +471,119 @@ export default {
     },
     {
       "model": "Claude 3.5 Sonnet (October 2024)",
-      "eci": 133.42,
-      "ciLow": 131.07,
-      "ciHigh": 135.62,
+      "eci": 133.21,
+      "ciLow": 131.06,
+      "ciHigh": 135.3,
       "ciLevel": 0.9,
       "releaseDate": "2024-10-22"
     },
     {
       "model": "Claude 3.7 Sonnet",
-      "eci": 140.99,
-      "ciLow": 139.32,
-      "ciHigh": 142.54,
+      "eci": 141.06,
+      "ciLow": 139.45,
+      "ciHigh": 142.59,
       "ciLevel": 0.9,
       "releaseDate": "2025-02-24"
     },
     {
       "model": "Claude 3 Opus",
-      "eci": 125.63,
-      "ciLow": 122.56,
-      "ciHigh": 128.36,
+      "eci": 125.71,
+      "ciLow": 122.91,
+      "ciHigh": 128.34,
       "ciLevel": 0.9,
       "releaseDate": "2024-02-29"
     },
     {
       "model": "Claude Opus 4.1",
-      "eci": 144.74,
-      "ciLow": 142.89,
-      "ciHigh": 146.51,
+      "eci": 144.64,
+      "ciLow": 143.0,
+      "ciHigh": 146.3,
       "ciLevel": 0.9,
       "releaseDate": "2025-08-05"
     },
     {
       "model": "Claude Opus 4",
-      "eci": 142.83,
-      "ciLow": 141.2,
-      "ciHigh": 144.45,
+      "eci": 142.78,
+      "ciLow": 141.19,
+      "ciHigh": 144.33,
       "ciLevel": 0.9,
       "releaseDate": "2025-05-22"
     },
     {
       "model": "Claude Opus 4.5",
-      "eci": 151.82,
-      "ciLow": 150.21,
-      "ciHigh": 153.41,
+      "eci": 151.68,
+      "ciLow": 150.18,
+      "ciHigh": 153.24,
       "ciLevel": 0.9,
       "releaseDate": "2025-11-24"
     },
     {
       "model": "Claude Opus 4.6",
-      "eci": 156.3,
-      "ciLow": 154.58,
-      "ciHigh": 158.15,
+      "eci": 156.13,
+      "ciLow": 154.49,
+      "ciHigh": 157.97,
       "ciLevel": 0.9,
       "releaseDate": "2026-02-05"
     },
     {
       "model": "Gemini 3 Pro",
-      "eci": 152.88,
-      "ciLow": 151.35,
-      "ciHigh": 154.55,
+      "eci": 152.98,
+      "ciLow": 151.42,
+      "ciHigh": 154.62,
       "ciLevel": 0.9,
       "releaseDate": "2025-11-18"
     },
     {
       "model": "Gemini 3.1 Pro",
-      "eci": 156.24,
-      "ciLow": 154.57,
-      "ciHigh": 158.09,
+      "eci": 156.02,
+      "ciLow": 154.37,
+      "ciHigh": 157.83,
       "ciLevel": 0.9,
       "releaseDate": "2026-02-19"
     },
     {
       "model": "GPT-4 (Mar 2023)",
-      "eci": 121.87,
-      "ciLow": 118.02,
-      "ciHigh": 125.22,
+      "eci": 121.6,
+      "ciLow": 117.97,
+      "ciHigh": 124.88,
       "ciLevel": 0.9,
       "releaseDate": "2023-03-14"
     },
     {
       "model": "GPT-4 Turbo (Nov 2023)",
-      "eci": 124.85,
-      "ciLow": 121.59,
-      "ciHigh": 127.85,
+      "eci": 124.87,
+      "ciLow": 121.7,
+      "ciHigh": 127.72,
       "ciLevel": 0.9,
       "releaseDate": "2024-01-25"
     },
     {
       "model": "GPT-4 Turbo (Apr 2024)",
-      "eci": 125.84,
-      "ciLow": 122.67,
-      "ciHigh": 128.65,
+      "eci": 125.95,
+      "ciLow": 122.95,
+      "ciHigh": 128.63,
       "ciLevel": 0.9,
       "releaseDate": "2024-04-09"
     },
     {
       "model": "GPT-4o (May 2024)",
-      "eci": 128.23,
-      "ciLow": 125.49,
-      "ciHigh": 130.76,
+      "eci": 128.14,
+      "ciLow": 125.4,
+      "ciHigh": 130.6,
       "ciLevel": 0.9,
       "releaseDate": "2024-05-13"
     },
     {
       "model": "GPT-5.2",
-      "eci": 154.42,
-      "ciLow": 152.84,
-      "ciHigh": 156.15,
+      "eci": 154.48,
+      "ciLow": 152.93,
+      "ciHigh": 156.16,
       "ciLevel": 0.9,
       "releaseDate": "2025-12-11"
     },
     {
       "model": "GPT-5",
-      "eci": 150,
+      "eci": 150.0,
       "ciLow": null,
       "ciHigh": null,
       "ciLevel": 0.9,
@@ -591,43 +591,99 @@ export default {
     },
     {
       "model": "GPT-5.4",
-      "eci": 157.82,
-      "ciLow": 155.98,
-      "ciHigh": 159.87,
+      "eci": 157.71,
+      "ciLow": 155.96,
+      "ciHigh": 159.63,
       "ciLevel": 0.9,
       "releaseDate": "2026-03-05"
     },
     {
       "model": "o1",
-      "eci": 141.16,
-      "ciLow": 139.47,
-      "ciHigh": 142.81,
+      "eci": 141.24,
+      "ciLow": 139.6,
+      "ciHigh": 142.84,
       "ciLevel": 0.9,
       "releaseDate": "2024-12-17"
     },
     {
       "model": "o1-preview",
-      "eci": 133.86,
-      "ciLow": 131.25,
-      "ciHigh": 136.25,
+      "eci": 133.56,
+      "ciLow": 131.1,
+      "ciHigh": 135.83,
       "ciLevel": 0.9,
       "releaseDate": "2024-09-12"
     },
     {
       "model": "o3",
-      "eci": 146.99,
-      "ciLow": 145.55,
-      "ciHigh": 148.5,
+      "eci": 147.04,
+      "ciLow": 145.63,
+      "ciHigh": 148.48,
       "ciLevel": 0.9,
       "releaseDate": "2025-04-16"
     },
     {
       "model": "GPT-6 Astra",
-      "eci": 169.07,
-      "ciLow": 166.16,
-      "ciHigh": 172.28,
+      "eci": 168.71,
+      "ciLow": 166.02,
+      "ciHigh": 171.79,
       "ciLevel": 0.9,
       "releaseDate": "2026-09-03"
+    },
+    {
+      "model": "GPT-6.3 Astra",
+      "eci": 175.08,
+      "ciLow": 171.1,
+      "ciHigh": 179.63,
+      "ciLevel": 0.9,
+      "releaseDate": "2026-12-11"
+    },
+    {
+      "model": "Claude Fable 5",
+      "eci": 163.68,
+      "ciLow": 161.44,
+      "ciHigh": 166.21,
+      "ciLevel": 0.9,
+      "releaseDate": "2026-06-09"
+    },
+    {
+      "model": "Claude Opus 5",
+      "eci": 164.11,
+      "ciLow": 161.76,
+      "ciHigh": 166.76,
+      "ciLevel": 0.9,
+      "releaseDate": "2026-07-24"
+    },
+    {
+      "model": "Claude Fable 5.1",
+      "eci": 166.05,
+      "ciLow": 163.65,
+      "ciHigh": 168.8,
+      "ciLevel": 0.9,
+      "releaseDate": "2026-09-01"
+    },
+    {
+      "model": "Claude Opus 5.5",
+      "eci": 167.79,
+      "ciLow": 165.2,
+      "ciHigh": 170.73,
+      "ciLevel": 0.9,
+      "releaseDate": "2026-09-22"
+    },
+    {
+      "model": "Claude Fable 5.2",
+      "eci": 172.06,
+      "ciLow": 168.99,
+      "ciHigh": 175.57,
+      "ciLevel": 0.9,
+      "releaseDate": "2026-11-09"
+    },
+    {
+      "model": "GPT-6.2 Astra",
+      "eci": 170.54,
+      "ciLow": 167.53,
+      "ciHigh": 173.9,
+      "ciLevel": 0.9,
+      "releaseDate": "2026-11-17"
     }
   ]
 };

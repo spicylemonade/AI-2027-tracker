@@ -39,7 +39,7 @@ test('site estimates are the generated ones, as 90% ranges around their central 
 
 test('the score component of each interval uses local error widths around the December 4 fit', () => {
   const input = JSON.parse(readFileSync(new URL('../docs/data/aeci-2026-12-04.json', import.meta.url)));
-  assert.equal(input.published, analysis.asOf);
+  assert.ok(input.published <= analysis.asOf);
   for (const { model, localError, aeci } of input.models.filter(row => row.localError)) {
     const row = analysis.aeci.estimates[model];
     assert.equal(row.aeci, aeci);
@@ -74,9 +74,15 @@ test('caption claims still hold', () => {
   for (const label of estimated) {
     const [ahead, behind] = scenario.lagWeeksFromRange[label];
     const includesCurve = ahead < 0 && behind > 0;
-    assert.equal(includesCurve, !['Claude Mythos Preview, AECI', 'Anthropic Model 4, AECI'].includes(label), `${label}: ${ahead} to ${behind}`);
+    const outsideCurve = [
+      'Claude Mythos Preview, AECI', 'Anthropic Model 4, AECI',
+      'Claude Fable 5.1, ECI', 'Claude Opus 5.5, ECI',
+      'Claude Fable 5.2, ECI', 'GPT-6.2 Astra, ECI', 'GPT-6.3 Astra, ECI',
+    ];
+    assert.equal(includesCurve, !outsideCurve.includes(label), `${label}: ${ahead} to ${behind}`);
   }
   assert.equal(Math.round(scenario.lagWeeks['GPT-6 Astra, ECI']), 5);
+  assert.equal(Math.round(scenario.lagWeeks['GPT-6.3 Astra, ECI']), 10);
   assert.equal(Math.round(-scenario.lagWeeks['Claude Mythos Preview, AECI']), 13);
   assert.equal(Math.round(-scenario.lagWeeks['Anthropic Model 7, AECI']), 6);
   assert.equal(Math.round(scenario.lagWeeks['Claude Mythos 5.2, AECI']), 1);
@@ -90,20 +96,22 @@ test('caption claims still hold', () => {
   assert.equal(Math.round(backtest.eci.coverageMonteCarlo * backtest.tests), 11);
   assert.equal(backtest.eci.rmseFactor.toFixed(1), '1.4');
   assert.equal(backtest.lastSevenBelowPrediction, 7);
-  close(s.withBridgedMythos.mythosActualOverPredicted, 1.35, 0.01);
+  close(s.withBridgedMythos.mythosActualOverPredicted, 1.39, 0.01);
   const variants = [s.pooledLinear, s.quadratic.hours, s.quadraticWithMythos.hours, s.withBridgedMythos.hours,
     s.last10Models, s.theilSen, s.openAiOnly, s.claudeOnly];
   assert.equal(Math.round(Math.min(...variants)), 4);
-  assert.equal(Math.round(Math.max(...variants)), 14);
+  assert.equal(Math.round(Math.max(...variants)), 13);
   assert.equal(aeci.forwardTests.length, 5);
   assert.equal(aeci.forwardTests.filter(t => t.inside).length, 3);
 
   const gaps = aeci.aeciMinusEci;
   assert.ok(gaps.slice(0, 7).every(g => Math.abs(g.gap) <= 2));
-  assert.equal(Math.round(Math.max(...gaps.map(g => g.gap))), 9);
-  assert.equal(coverage['GPT-6 Astra'].benchmarks, 24);
-  assert.equal(coverage['GPT-6 Astra'].agentic.length, 7);
+  assert.equal(Math.round(Math.max(...gaps.map(g => g.gap))), 10);
+  assert.equal(coverage['GPT-6 Astra'].benchmarks, 28);
+  assert.equal(coverage['GPT-6 Astra'].agentic.length, 8);
   assert.ok(['MirrorCode', 'FrontierSWE'].every(b => coverage['GPT-6 Astra'].agentic.includes(b)));
+  assert.equal(coverage['GPT-6.3 Astra'].benchmarks, 11);
+  assert.equal(coverage['GPT-6.3 Astra'].agentic.length, 2);
   for (const row of indexComparison.slice(1)) assert.ok(row.looFactor > row.publishedEciSameModels.looFactor);
   const fits = Object.values(aeci.acrossFits);
   assert.equal(fits.length, 4);

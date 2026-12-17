@@ -126,9 +126,16 @@ export const ECI_CALIBRATION_POINTS = PUBLISHED_METR_P80_POINTS
 
 export const ECI_FIT = fitLogHorizon(ECI_CALIBRATION_POINTS);
 
-// Claude models appear on the AECI series instead, so only the non-Anthropic frontier model is shown here.
+// Task horizons use METR > Epoch ECI > AECI priority: released models without a METR p80 use Epoch ECI when available.
 const extrapolationModels = [
-  { model: 'GPT-6 Astra', label: 'GPT-6 Astra', labelDx: 8, labelDy: 14 },
+  { model: 'Claude Fable 5', label: 'Fable 5', showInOverview: false, labelDx: -6, labelDy: 24, anchor: 'end' },
+  { model: 'Claude Opus 5', label: 'Opus 5', showInOverview: false, labelDx: 6, labelDy: 24, anchor: 'start' },
+  { model: 'Claude Fable 5.1', label: 'Fable 5.1', showInOverview: false, labelDx: -8, labelDy: 28, anchor: 'end' },
+  { model: 'GPT-6 Astra', label: 'GPT-6 Astra', showInOverview: true, labelDx: -4, labelDy: 46, anchor: 'middle', zoomDx: 10, zoomDy: -8, zoomAnchor: 'start' },
+  { model: 'Claude Opus 5.5', label: 'Opus 5.5', showInOverview: false, labelDx: 6, labelDy: 26, anchor: 'start' },
+  { model: 'Claude Fable 5.2', label: 'Fable 5.2', showInOverview: true, labelDx: -4, labelDy: 52, anchor: 'middle', zoomDx: -8, zoomDy: -12, zoomAnchor: 'end' },
+  { model: 'GPT-6.2 Astra', label: 'GPT-6.2 Astra', showInOverview: false, labelDx: 0, labelDy: 30, anchor: 'middle' },
+  { model: 'GPT-6.3 Astra', label: 'GPT-6.3 Astra', showInOverview: true, labelDx: 0, labelDy: 46, anchor: 'middle', zoomDx: 0, zoomDy: 24, zoomAnchor: 'middle' },
 ];
 
 export const ECI_EXTRAPOLATED_P80_POINTS = extrapolationModels.map(({ model, ...display }) => {
@@ -152,5 +159,5 @@ export const METR_PROGRESS_SNAPSHOT = {
   },
   bestPublished: PUBLISHED_METR_P80_POINTS.reduce((best, point) =>
     point.hours > best.hours ? point : best),
-  frontierExtrapolation: ECI_EXTRAPOLATED_P80_POINTS[0],
+  frontierExtrapolation: ECI_EXTRAPOLATED_P80_POINTS.at(-1),
 };

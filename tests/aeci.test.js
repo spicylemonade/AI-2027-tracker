@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
-  AECI_CALIBRATION_POINTS, AECI_EXTRAPOLATED_P80_POINTS, AECI_MODELS,
+  AECI_CALIBRATION_POINTS, AECI_EXTRAPOLATED_P80_POINTS, AECI_HORIZON_FALLBACK_POINTS, AECI_MODELS,
   AECI_FIT, AECI_SOURCE, AECI_BASELINE, AECI_MEDIANS, AECI_UNEVEN, AECI_PACE, HORIZON_PROJECTION,
   aeciFromLogHours, aeciLogHours,
 } from '../src/data/aeciProgress.js';
@@ -55,6 +55,18 @@ test('GPT-6.2 Astra uses the public AECI observation without changing the Claude
   assert.equal(astra.provider, 'OpenAI');
   close(astra.hours, 22.14862039111642);
   assert.ok(!AECI_CALIBRATION_POINTS.some(p => p.provider === 'OpenAI'));
+});
+
+test('Task horizons AECI fallback excludes released models that have Epoch ECI scores', () => {
+  assert.deepEqual(AECI_HORIZON_FALLBACK_POINTS.map(p => p.model), [
+    'Claude Mythos Preview',
+    'Anthropic Model 2 early (internal)',
+    'Anthropic Model 2 (internal)',
+    'Anthropic Model 4 (internal)',
+    'Anthropic Model 5 (internal)',
+    'Anthropic Model 6 (internal)',
+    'Anthropic Model 7 (internal)',
+  ]);
 });
 
 test('Task horizons selects only the rising elasticity projection', () => {
